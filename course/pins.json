@@ -1,0 +1,70 @@
+{
+  "1c21c3ae9c7991b73044fe16807b70d1cac61e0b": {
+    "more_itertools/__init__.py": "e45ec4ff3a6819c1015bf4ffdd613459862df23fa0268748ba205c389c6b3aff",
+    "more_itertools/more.py": "ad220813c9c668f1752b069e83e6be1dc8464599c8d0fc21e77c14f5832c141f",
+    "more_itertools/recipes.py": "ef1d898ffadcd9e701dc7d98328b48db2cacd71f98fbe6109acf2c52d7137a38",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_more.py": "f17401c24c5809b8520815ff3f833de3b6258583751a51330a92feb4088d4978"
+  },
+  "3bbe636e23bdfa359d80e6851e0c37abbc860d4c": {
+    "more_itertools/__init__.py": "e45ec4ff3a6819c1015bf4ffdd613459862df23fa0268748ba205c389c6b3aff",
+    "more_itertools/more.py": "bdf3c9361d11776b6dccf3780b997d47d2b4bf1e63e9a58c069d5050345b11b1",
+    "more_itertools/recipes.py": "ef1d898ffadcd9e701dc7d98328b48db2cacd71f98fbe6109acf2c52d7137a38",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_more.py": "1a3e7a2ce915bd13a11bace353b1fc39dca3aaceaf9de253f2f095b970d18394"
+  },
+  "247e15b3a489d5805375c95dfa79486c9bd0eb1b": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "d4f4133e2c5b904ca0fa4f4a45063c50a5b5e2260f8e10670397afab4ca34cd7",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_more.py": "8f8b0869ff322c41392ce41fcb0e7a8dd4dbbdec1efc867a0f12308d14c13267"
+  },
+  "1806a75b836b9eff4a7885a96ece6183f5fb6409": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "ba7159b4dbb69ddd0a4836369012ae26f4106d7570326c24d25774cd32173be2",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/test_more.py": "05b32af369bd258e41a4e7f08ddfedc8e7b5b745542dc8728f4c1d0bca911cb4"
+  },
+  "531188650a16ec32a2480965a0ad794da9848223": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "e9c1de9f50f7d647e4281c0986ff654a021599aa41191dc8940b50fd2ded079b",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  },
+  "d0ad0879e78ecc96ca90a0a647348332cbec1f08": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "488612682d62c2e55541b307cd219c9bc164bb4f45eac714daf1e4d00f07a87a",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  },
+  "fb1d18d438c3e70f230e2bc36ceaac8058113299": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  },
+  "27fa81a7c57d80cae2285336bab9e437a3b35f3f": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "fbb0427dc005e7ffaf5babe58bf99c1da7b5a332c04e919f360e3f895efd4b47",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  },
+  "5541ab06ba3d3529b5a298d2c541c7f735e43acf": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "5b4c29c70259ed2e12bbc1419b240332691590706e3e32809998cefd2beff04b",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  },
+  "2ac3eebcead74256b811ee96b68a9a5b6705666f": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  },
+  "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "62d217ec659634560669e224d2a51e46aae985c4a6f1468e49b81efbf49c38d2",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  },
+  "82bc3a8c6ae19d5852f1253d1b2a69142d27f292": {
+    "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+    "more_itertools/more.py": "e4f433c06a3a57a25ca12138c49bc5ec5fe1a5fdf0c5bba83a327263e873558b",
+    "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+  }
+}

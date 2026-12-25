@@ -1,0 +1,20 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 2843272..1bdc8e4 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2402,12 +2402,9 @@ class numeric_range(Sequence):
+         )
+ 
+     def __reversed__(self):
+-        # Empty iterator
+-        try:
+-            start = self._get_by_index(-1)
+-        except IndexError:
+-            return iter([])
+-
++        if not self:
++            return iter(())
++        start = self._get_by_index(-1)
+         return iter(
+             numeric_range(start, self._start - self._step, -self._step)
+         )

@@ -1,0 +1,20 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 2843272..a52342c 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2347,10 +2347,12 @@ class numeric_range(Sequence):
+             return self._get_by_index(key)
+         elif isinstance(key, slice):
+             start_idx, stop_idx, step_idx = key.indices(self._len)
++
++            def position(index):
++                return self._start + index * self._step
++
+             return numeric_range(
+-                self._start + start_idx * self._step,
+-                self._start + stop_idx * self._step,
+-                self._step * step_idx,
++                position(start_idx), position(stop_idx), self._step * step_idx
+             )
+         else:
+             raise TypeError(

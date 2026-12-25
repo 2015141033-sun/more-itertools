@@ -1,0 +1,14 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 2843272..e2c0c4f 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2346,7 +2346,8 @@ class numeric_range(Sequence):
+         if isinstance(key, int):
+             return self._get_by_index(key)
+         elif isinstance(key, slice):
+-            start_idx, stop_idx, step_idx = key.indices(self._len)
++            normalized = slice(key.start, key.stop or None, key.step)
++            start_idx, stop_idx, step_idx = normalized.indices(self._len)
+             return numeric_range(
+                 self._start + start_idx * self._step,
+                 self._start + stop_idx * self._step,

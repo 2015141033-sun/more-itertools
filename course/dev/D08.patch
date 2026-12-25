@@ -1,0 +1,17 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 2843272..4cb516a 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2408,9 +2408,9 @@ class numeric_range(Sequence):
+         except IndexError:
+             return iter([])
+ 
+-        return iter(
+-            numeric_range(start, self._start - self._step, -self._step)
+-        )
++        step = -self._step
++        stop = self._start + step
++        return iter(numeric_range(start, stop, step))
+ 
+     def count(self, value):
+         return int(value in self)

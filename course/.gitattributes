@@ -1,0 +1,7 @@
+*.py text eol=lf
+*.patch -text
+*.csv -text
+*.json text eol=lf
+*.zip binary
+*.cmd text eol=crlf
+*.bundle binary
