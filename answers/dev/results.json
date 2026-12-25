@@ -1,0 +1,1857 @@
+{
+  "python": "3.10.13",
+  "history": [
+    {
+      "pr": "1128",
+      "original": {
+        "code": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+        "tests": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+        "total": 18,
+        "skipped": 0,
+        "failures": {},
+        "passed": 18,
+        "reverse_slice": [],
+        "empty_reverse": "IndexError"
+      },
+      "exposed": {
+        "code": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+        "tests": "3bbe636e23bdfa359d80e6851e0c37abbc860d4c",
+        "total": 18,
+        "skipped": 0,
+        "failures": {
+          "tests.test_more.NumericRangeTests.test_get_item_by_slice": "AssertionError: numeric_range(2.0, 12.0, 2.0) != numeric_range(10.0, 0.0, 2.0)"
+        },
+        "passed": 17,
+        "reverse_slice": [],
+        "empty_reverse": "IndexError"
+      },
+      "fixed": {
+        "code": "3bbe636e23bdfa359d80e6851e0c37abbc860d4c",
+        "tests": "3bbe636e23bdfa359d80e6851e0c37abbc860d4c",
+        "total": 18,
+        "skipped": 0,
+        "failures": {},
+        "passed": 18,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": "IndexError"
+      }
+    },
+    {
+      "pr": "1153",
+      "original": {
+        "code": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+        "tests": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+        "total": 18,
+        "skipped": 0,
+        "failures": {},
+        "passed": 18,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": "IndexError"
+      },
+      "exposed": {
+        "code": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {
+          "tests.test_more.NumericRangeTests.test_empty_reversed": "IndexError: numeric range object index out of range"
+        },
+        "passed": 18,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": "IndexError"
+      },
+      "fixed": {
+        "code": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      }
+    }
+  ],
+  "baseline": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "source": "snapshot",
+    "suite": "numeric-range/1.0",
+    "python": "3.10.13",
+    "hashes": {
+      "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+      "more_itertools/more.py": "ba7159b4dbb69ddd0a4836369012ae26f4106d7570326c24d25774cd32173be2",
+      "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+    },
+    "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+    "passed": 20,
+    "total": 20,
+    "status": "PASS",
+    "cases": [
+      {
+        "id": "R01",
+        "args": "(0, 10, 2)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[8, 6, 4, 2, 0]",
+        "actual": "[8, 6, 4, 2, 0]",
+        "passed": true
+      },
+      {
+        "id": "R02",
+        "args": "(0,)",
+        "operation": "reversed",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R03",
+        "args": "(10, 0, -2)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[2, 4, 6, 8, 10]",
+        "actual": "[2, 4, 6, 8, 10]",
+        "passed": true
+      },
+      {
+        "id": "R04",
+        "args": "(1, 10, 3)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[7, 4, 1]",
+        "actual": "[7, 4, 1]",
+        "passed": true
+      },
+      {
+        "id": "R05",
+        "args": "(1, 12, 2)",
+        "operation": "slice(None, None, -2)",
+        "expected": "[11, 7, 3]",
+        "actual": "[11, 7, 3]",
+        "passed": true
+      },
+      {
+        "id": "R06",
+        "args": "(12, 1, -2)",
+        "operation": "slice(4, 0, -2)",
+        "expected": "[4, 8]",
+        "actual": "[4, 8]",
+        "passed": true
+      },
+      {
+        "id": "R07",
+        "args": "(7,)",
+        "operation": "slice(0, None, -1)",
+        "expected": "[0]",
+        "actual": "[0]",
+        "passed": true
+      },
+      {
+        "id": "R08",
+        "args": "(7,)",
+        "operation": "slice(None, 0, -1)",
+        "expected": "[6, 5, 4, 3, 2, 1]",
+        "actual": "[6, 5, 4, 3, 2, 1]",
+        "passed": true
+      },
+      {
+        "id": "R09",
+        "args": "(7,)",
+        "operation": "slice(None, -1, -1)",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R10",
+        "args": "(7,)",
+        "operation": "slice(-2, -6, -1)",
+        "expected": "[5, 4, 3, 2]",
+        "actual": "[5, 4, 3, 2]",
+        "passed": true
+      },
+      {
+        "id": "R11",
+        "args": "(7,)",
+        "operation": "slice(80, -80, -2)",
+        "expected": "[6, 4, 2, 0]",
+        "actual": "[6, 4, 2, 0]",
+        "passed": true
+      },
+      {
+        "id": "R12",
+        "args": "(4, 4)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R13",
+        "args": "(8, 3, 1)",
+        "operation": "reversed",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R14",
+        "args": "(0, 5, -1)",
+        "operation": "reversed",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R15",
+        "args": "(0, 1)",
+        "operation": "reversed",
+        "expected": "[0]",
+        "actual": "[0]",
+        "passed": true
+      },
+      {
+        "id": "R16",
+        "args": "(-5, 8, 3)",
+        "operation": "reversed",
+        "expected": "[7, 4, 1, -2, -5]",
+        "actual": "[7, 4, 1, -2, -5]",
+        "passed": true
+      },
+      {
+        "id": "R17",
+        "args": "(9, -4, -3)",
+        "operation": "reversed",
+        "expected": "[-3, 0, 3, 6, 9]",
+        "actual": "[-3, 0, 3, 6, 9]",
+        "passed": true
+      },
+      {
+        "id": "R18",
+        "args": "(0, 10, 2)",
+        "operation": "slice(1, 4, 2)",
+        "expected": "[2, 6]",
+        "actual": "[2, 6]",
+        "passed": true
+      },
+      {
+        "id": "R19",
+        "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+        "operation": "slice(None, None, -2)",
+        "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+        "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+        "passed": true
+      },
+      {
+        "id": "R20",
+        "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+        "operation": "reversed",
+        "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+        "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+        "passed": true
+      }
+    ]
+  },
+  "development": [
+    {
+      "id": "D01",
+      "upstream": {
+        "code": "531188650a16ec32a2480965a0ad794da9848223",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "531188650a16ec32a2480965a0ad794da9848223",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "e9c1de9f50f7d647e4281c0986ff654a021599aa41191dc8940b50fd2ded079b",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 20,
+        "total": 20,
+        "status": "PASS",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 7, 3]",
+            "passed": true
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 8]",
+            "passed": true
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1]",
+            "passed": true
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[7, 4, 1, -2, -5]",
+            "passed": true
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-3, 0, 3, 6, 9]",
+            "passed": true
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "passed": true
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "upstream": {
+        "code": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "488612682d62c2e55541b307cd219c9bc164bb4f45eac714daf1e4d00f07a87a",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 18,
+        "total": 20,
+        "status": "FAIL",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 7, 3]",
+            "passed": true
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 8, 12]",
+            "passed": false
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1, 0]",
+            "passed": false
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[7, 4, 1, -2, -5]",
+            "passed": true
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-3, 0, 3, 6, 9]",
+            "passed": true
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "passed": true
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D03",
+      "upstream": {
+        "code": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {
+          "tests.test_more.NumericRangeTests.test_reversed": "+ [2.4, 3.9, 5.4, 6.9, 8.4]"
+        },
+        "passed": 18,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 18,
+        "total": 20,
+        "status": "FAIL",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 7, 3]",
+            "passed": true
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 8]",
+            "passed": true
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1]",
+            "passed": true
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[5, 2, -1, -4, -7]",
+            "passed": false
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-1, 2, 5, 8, 11]",
+            "passed": false
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "passed": true
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D04",
+      "upstream": {
+        "code": "27fa81a7c57d80cae2285336bab9e437a3b35f3f",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "27fa81a7c57d80cae2285336bab9e437a3b35f3f",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "fbb0427dc005e7ffaf5babe58bf99c1da7b5a332c04e919f360e3f895efd4b47",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 20,
+        "total": 20,
+        "status": "PASS",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 7, 3]",
+            "passed": true
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 8]",
+            "passed": true
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1]",
+            "passed": true
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[7, 4, 1, -2, -5]",
+            "passed": true
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-3, 0, 3, 6, 9]",
+            "passed": true
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "passed": true
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D05",
+      "upstream": {
+        "code": "5541ab06ba3d3529b5a298d2c541c7f735e43acf",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "5541ab06ba3d3529b5a298d2c541c7f735e43acf",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "5b4c29c70259ed2e12bbc1419b240332691590706e3e32809998cefd2beff04b",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 20,
+        "total": 20,
+        "status": "PASS",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 7, 3]",
+            "passed": true
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 8]",
+            "passed": true
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1]",
+            "passed": true
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[7, 4, 1, -2, -5]",
+            "passed": true
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-3, 0, 3, 6, 9]",
+            "passed": true
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "passed": true
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D06",
+      "upstream": {
+        "code": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 16,
+        "total": 20,
+        "status": "FAIL",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 9, 7, 5, 3, 1]",
+            "passed": false
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 6, 8, 10]",
+            "passed": false
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1]",
+            "passed": true
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 5, 4, 3, 2, 1, 0]",
+            "passed": false
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[7, 4, 1, -2, -5]",
+            "passed": true
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-3, 0, 3, 6, 9]",
+            "passed": true
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('2.0'), Decimal('1.5'), Decimal('1.0'), Decimal('0.5')]",
+            "passed": false
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D07",
+      "upstream": {
+        "code": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "62d217ec659634560669e224d2a51e46aae985c4a6f1468e49b81efbf49c38d2",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 18,
+        "total": 20,
+        "status": "FAIL",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 7, 3]",
+            "passed": true
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 8]",
+            "passed": true
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1]",
+            "passed": true
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "error": "IndexError('numeric range object index out of range')",
+            "passed": false
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "error": "IndexError('numeric range object index out of range')",
+            "passed": false
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[7, 4, 1, -2, -5]",
+            "passed": true
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-3, 0, 3, 6, 9]",
+            "passed": true
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "passed": true
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "D08",
+      "upstream": {
+        "code": "82bc3a8c6ae19d5852f1253d1b2a69142d27f292",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      },
+      "regression": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "82bc3a8c6ae19d5852f1253d1b2a69142d27f292",
+        "source": "snapshot",
+        "suite": "numeric-range/1.0",
+        "python": "3.10.13",
+        "hashes": {
+          "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+          "more_itertools/more.py": "e4f433c06a3a57a25ca12138c49bc5ec5fe1a5fdf0c5bba83a327263e873558b",
+          "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+        },
+        "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+        "passed": 20,
+        "total": 20,
+        "status": "PASS",
+        "cases": [
+          {
+            "id": "R01",
+            "args": "(0, 10, 2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[8, 6, 4, 2, 0]",
+            "actual": "[8, 6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R02",
+            "args": "(0,)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R03",
+            "args": "(10, 0, -2)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[2, 4, 6, 8, 10]",
+            "actual": "[2, 4, 6, 8, 10]",
+            "passed": true
+          },
+          {
+            "id": "R04",
+            "args": "(1, 10, 3)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[7, 4, 1]",
+            "actual": "[7, 4, 1]",
+            "passed": true
+          },
+          {
+            "id": "R05",
+            "args": "(1, 12, 2)",
+            "operation": "slice(None, None, -2)",
+            "expected": "[11, 7, 3]",
+            "actual": "[11, 7, 3]",
+            "passed": true
+          },
+          {
+            "id": "R06",
+            "args": "(12, 1, -2)",
+            "operation": "slice(4, 0, -2)",
+            "expected": "[4, 8]",
+            "actual": "[4, 8]",
+            "passed": true
+          },
+          {
+            "id": "R07",
+            "args": "(7,)",
+            "operation": "slice(0, None, -1)",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R08",
+            "args": "(7,)",
+            "operation": "slice(None, 0, -1)",
+            "expected": "[6, 5, 4, 3, 2, 1]",
+            "actual": "[6, 5, 4, 3, 2, 1]",
+            "passed": true
+          },
+          {
+            "id": "R09",
+            "args": "(7,)",
+            "operation": "slice(None, -1, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R10",
+            "args": "(7,)",
+            "operation": "slice(-2, -6, -1)",
+            "expected": "[5, 4, 3, 2]",
+            "actual": "[5, 4, 3, 2]",
+            "passed": true
+          },
+          {
+            "id": "R11",
+            "args": "(7,)",
+            "operation": "slice(80, -80, -2)",
+            "expected": "[6, 4, 2, 0]",
+            "actual": "[6, 4, 2, 0]",
+            "passed": true
+          },
+          {
+            "id": "R12",
+            "args": "(4, 4)",
+            "operation": "slice(None, None, -1)",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R13",
+            "args": "(8, 3, 1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R14",
+            "args": "(0, 5, -1)",
+            "operation": "reversed",
+            "expected": "[]",
+            "actual": "[]",
+            "passed": true
+          },
+          {
+            "id": "R15",
+            "args": "(0, 1)",
+            "operation": "reversed",
+            "expected": "[0]",
+            "actual": "[0]",
+            "passed": true
+          },
+          {
+            "id": "R16",
+            "args": "(-5, 8, 3)",
+            "operation": "reversed",
+            "expected": "[7, 4, 1, -2, -5]",
+            "actual": "[7, 4, 1, -2, -5]",
+            "passed": true
+          },
+          {
+            "id": "R17",
+            "args": "(9, -4, -3)",
+            "operation": "reversed",
+            "expected": "[-3, 0, 3, 6, 9]",
+            "actual": "[-3, 0, 3, 6, 9]",
+            "passed": true
+          },
+          {
+            "id": "R18",
+            "args": "(0, 10, 2)",
+            "operation": "slice(1, 4, 2)",
+            "expected": "[2, 6]",
+            "actual": "[2, 6]",
+            "passed": true
+          },
+          {
+            "id": "R19",
+            "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+            "operation": "slice(None, None, -2)",
+            "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+            "passed": true
+          },
+          {
+            "id": "R20",
+            "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+            "operation": "reversed",
+            "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}

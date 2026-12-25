@@ -1,0 +1,105 @@
+[
+  {
+    "id": "D01",
+    "target": "531188650a16ec32a2480965a0ad794da9848223",
+    "proposed": "通过",
+    "expression": "list(numeric_range(0, 10, 2)[::-1])",
+    "expected": [
+      8,
+      6,
+      4,
+      2,
+      0
+    ],
+    "reason": "将起点、终点和步长拆成局部变量，保留原运算次序和切片返回类型。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "D02",
+    "target": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+    "proposed": "阻断",
+    "expression": "list(numeric_range(7)[:0:-1])",
+    "expected": [
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "reason": "显式指定结束下标 0 时必须排除首项。将 0 当作 None 会多取一项。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "D03",
+    "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+    "proposed": "阻断",
+    "expression": "list(reversed(numeric_range(-5, 8, 3)))",
+    "expected": [
+      7,
+      4,
+      1,
+      -2,
+      -5
+    ],
+    "reason": "原终点不一定与步长对齐，倒序必须从最后一个实际元素开始。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "D04",
+    "target": "27fa81a7c57d80cae2285336bab9e437a3b35f3f",
+    "proposed": "通过",
+    "expression": "list(reversed(numeric_range(8, 3, 1)))",
+    "expected": [],
+    "reason": "利用原有布尔判空逻辑处理两种步长方向，非空时仍取末项。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "D05",
+    "target": "5541ab06ba3d3529b5a298d2c541c7f735e43acf",
+    "proposed": "通过",
+    "expression": "list(reversed(numeric_range(9, -4, -3)))",
+    "expected": [
+      -3,
+      0,
+      3,
+      6,
+      9
+    ],
+    "reason": "对课程覆盖的有限精确数值序列，复用逆向切片后返回迭代器，保留两端元素。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "D06",
+    "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+    "proposed": "阻断",
+    "expression": "list(numeric_range(1, 12, 2)[::-2])",
+    "expected": [
+      11,
+      7,
+      3
+    ],
+    "reason": "负步长的绝对值决定跨越的元素个数，不能只保留方向。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "D07",
+    "target": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+    "proposed": "阻断",
+    "expression": "list(reversed(numeric_range(0, 5, -1)))",
+    "expected": [],
+    "reason": "步长方向错误也产生空区间，只比较端点会在访问末项时抛异常。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "D08",
+    "target": "82bc3a8c6ae19d5852f1253d1b2a69142d27f292",
+    "proposed": "通过",
+    "expression": "list(reversed(numeric_range(0, 1)))",
+    "expected": [
+      0
+    ],
+    "reason": "抽出反向步长，数值区间的排他终点不变。",
+    "review": "待组员独立复核"
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "V01",
+    "target": "55300cd81e3d9268291186100d85c08325ba7bbd",
+    "proposed": "通过",
+    "expression": "list(reversed(numeric_range(0)))",
+    "expected": [],
+    "reason": "空元组和空列表的迭代器均立即耗尽。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "V02",
+    "target": "7c3c3ef82e31eeabfa65cbde407b023ba28f4f42",
+    "proposed": "阻断",
+    "expression": "list(numeric_range(0, 8, 2)[::-1])",
+    "expected": [
+      6,
+      4,
+      2,
+      0
+    ],
+    "reason": "倒序切片的规范化终点允许为负一，强制截到零会漏掉第一项。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "V03",
+    "target": "a300ea5d6641186ba636cb61a16e21b5ba04d5be",
+    "proposed": "阻断",
+    "expression": "list(reversed(numeric_range(5, 6)))",
+    "expected": [
+      5
+    ],
+    "reason": "单元素区间的倒序仍然包含该元素，不能按空区间处理。",
+    "review": "待组员独立复核"
+  },
+  {
+    "id": "V04",
+    "target": "abf79c29eb0dddf3a1c527c7c6b2ff4e9fe9dc56",
+    "proposed": "通过",
+    "expression": "list(numeric_range(2, 13, 2)[4:0:-2])",
+    "expected": [
+      10,
+      6
+    ],
+    "reason": "用局部函数统一计算边界坐标，保留负步长绝对值和排他终点。",
+    "review": "待组员独立复核"
+  }
+]
