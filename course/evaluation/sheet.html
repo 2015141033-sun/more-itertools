@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开发集独立复核 · numeric_range</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132941;background:#f3f6f9;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1330px;margin:auto;padding:30px}h1{font-size:26px;margin:5px 0 9px}
+small,footer{color:#536982}strong{color:#006e65}header,nav,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+nav{margin:18px 0}nav button{flex:1;min-width:70px}button,input,textarea,select{font:inherit;padding:9px 12px;border-radius:7px;border:1px solid #cad5e1;background:white;color:inherit}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#07786e}button.active,.go{background:#006b62;color:white;border-color:#006b62}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(325px,1fr);gap:20px}
+article,aside{padding:22px;min-width:0;background:white;border:1px solid #dfe6eb;border-radius:12px}
+h2{font-size:18px;margin:0 0 10px}pre{font:14px/1.65 Consolas,monospace;overflow:auto;background:#f7f9fc;padding:10px 0;border-radius:6px}
+pre span{display:block;min-width:max-content;padding:0 12px}.plus{color:#065536;background:#ddf5e9}.minus{color:#8f2834;background:#fce8e6}.meta{color:#50698e}
+label{display:block;font-weight:600;margin-top:12px}textarea,input,select{width:100%;margin-top:5px}textarea{resize:vertical;min-height:140px}
+summary{cursor:pointer;color:#125373}#source{max-height:440px;padding:12px}progress{accent-color:#007368;display:block;width:170px}
+footer{margin-top:20px;font-size:13px;overflow-wrap:anywhere}#save{display:block;margin-top:13px}#msg{color:#963924}
+@media(max-width:920px){.grid{grid-template-columns:1fr}main{padding:14px}article,aside{padding:14px}}
+</style>
+<main>
+<header><div><small>MORE-ITERTOOLS　 /　 NUMERIC_RANGE　　 开发集 D01–D09</small>
+<h1>代码变更独立复核</h1></div><div><strong id="count"></strong><progress max="9" value="0"></progress></div></header>
+<div>按有限整数、精确 Decimal 与 Fraction 序列的切片和倒序行为判断。比较元素、顺序与异常。每题从同一基线独立修改。</div>
+<nav></nav>
+<div class="grid"><article><h2 id="title"></h2><small>more_itertools/more.py　　− 删除　 + 新增</small><pre id="diff"></pre>
+<details><summary>展开共同基线源码（含行号）</summary><pre id="source"></pre></details>
+<footer id="sha"></footer></article>
+<aside><h2>我的判断</h2>
+<label for="who">复核人</label><input id="who" placeholder="实际复核人姓名" autocomplete="off">
+<label for="choice">独立结论</label><select id="choice"><option value="">请选择</option><option>应通过</option><option>应阻断</option><option>待讨论</option></select>
+<label for="why">见证输入及理由</label>
+<textarea id="why" placeholder="记录反例、预期与实际结果，或说明改动前后行为等价的依据。存疑时记录需验证的问题。"></textarea>
+<div class="actions"><button id="prev">上一题</button><button id="next">下一题</button><button class="go" id="export">导出 CSV</button></div>
+<small id="save"></small><div id="msg" role="status"></div>
+</aside></div>
+<footer>本页离线运行。导出后保留原始判断，再与组员核对。CSV 最后一列留给交叉复核。<details><summary>源码许可</summary><pre id="license"></pre></details></footer>
+</main>
+<script>
+const data=/*DATA*/null, $=s=>document.querySelector(s),rows=data.rows
+const key='numeric-review:'+rows.map(x=>x.target).join('/')
+let state={person:'',answers:rows.map(()=>({label:'',note:'',date:''}))},i=0
+try{const x=localStorage.getItem(key);if(x)state=JSON.parse(x)}catch{}
+$('#who').value=state.person
+$('#source').textContent=data.code
+$('#license').textContent=data.license
+const ready=a=>a.label&&a.note.trim()
+function progress(){
+ const n=state.answers.filter(ready).length
+ $('#count').textContent='已填写 '+n+' / 9';$('progress').value=n
+ $('nav').replaceChildren()
+ rows.forEach((x,j)=>{let b=document.createElement('button');b.textContent=x.id+(ready(state.answers[j])?' ✓':'');b.className=j===i?'active':'';b.onclick=()=>openRow(j);$('nav').append(b)})
+}
+function openRow(j){
+ i=(j+rows.length)%rows.length
+ const row=rows[i],a=state.answers[i]
+ $('#title').textContent=row.id+'　变更内容'
+ $('#sha').textContent='基线 '+data.base+'  ·  目标 '+row.target
+ $('#choice').value=a.label;$('#why').value=a.note;$('#msg').textContent=''
+ $('#diff').replaceChildren()
+ for(const line of row.diff.trimEnd().split('\n').slice(4)){
+  let el=document.createElement('span');el.textContent=line||' ';el.className=({'+':'plus','-':'minus','@':'meta'})[line[0]]||'';$('#diff').append(el)
+ }
+ progress()
+}
+function save(e){
+ state.person=$('#who').value.trim()
+ if(e.target.id!=='who'){
+  const now=new Date()
+  state.answers[i]={label:$('#choice').value,note:$('#why').value,date:new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+ }
+ try{localStorage.setItem(key,JSON.stringify(state));$('#save').textContent='已暂存于此浏览器，请及时导出备份。'}catch{$('#save').textContent='浏览器无法暂存，关闭前请导出 CSV。'}
+ $('#msg').textContent='';progress()
+}
+for(const s of ['#choice','#why','#who'])$(s).oninput=save
+$('#prev').onclick=()=>openRow(i-1);$('#next').onclick=()=>openRow(i+1)
+$('#export').onclick=()=>{
+ const done=state.person&&state.answers.every(ready)
+ const lines=[data.fields,...rows.map((x,j)=>{const a=state.answers[j];return [x.id,data.base,x.target,a.label,a.note,state.person,a.date,'']})]
+ const cell=v=>'"'+(/^\s*[=+\-@]/.test(v)?"'":"")+v.replaceAll('"','""')+'"'
+ const text='\ufeff'+lines.map(r=>r.map(cell).join(',')).join('\r\n')+'\r\n'
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}))
+ a.download='D01-D09_'+(done?'独立复核':'未完成草稿')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ $('#msg').textContent=done?'已导出个人记录，请保留原件。':'已导出草稿，请补齐姓名和各题判断及理由。'
+}
+openRow(0)
+</script></html>
