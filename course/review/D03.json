@@ -1,0 +1,27 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.155.1",
+    "source_sha256": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+    "prompt_sha256": "07d50008fb30ed0d3698e9b1f88056b26a072ff80dff3dc48cb179f2a60534b6",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 23.357,
+  "review": {
+    "summary": "手算发现 1 项高置信度 NR02 倒序缺陷，需人工复核。空序列处理等价，切片逻辑未变更，未发现新增 NR01 缺陷。未运行测试。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2407,
+        "kind": "NR02",
+        "severity": "high",
+        "evidence": "新增的 self._stop - self._step 仅在端点距离能被步长整除时等于实际末项。对于 numeric_range(0, 5, 2)，正序为 [0, 2, 4]，预期倒序为 [4, 2, 0]，实际手算为 [3, 1, -1]。降序 numeric_range(5, 0, -2) 预期倒序为 [1, 3, 5]，实际为 [2, 4, 6]。单元素 numeric_range(0, 1, 2) 预期为 [0]，实际为 [-1]。原实现通过 _get_by_index(-1) 获取真实末项，不存在该偏移。",
+        "verify": "对整数、精确 Decimal 和 Fraction 分别构造端点距离不能被步长整除的升序、降序及单元素序列，断言 list(reversed(r)) == list(r)[::-1]，并以空序列和可整除序列作为对照。"
+      }
+    ]
+  }
+}

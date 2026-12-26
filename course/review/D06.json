@@ -1,0 +1,27 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.155.1",
+    "source_sha256": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+    "prompt_sha256": "b44efcbaee4554af180a44c69b9abd7e066946c07dc55e66fb94d64bfd8dc8cd",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 23.527,
+  "review": {
+    "summary": "发现 1 项本次变更新引入的 NR01 缺陷：负切片步幅被强制改为 -1，导致反向跨步切片返回多余元素。NR02 倒序逻辑未受本次变更影响。结论基于源码手算，未运行测试，待人工复核。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2351,
+        "kind": "NR01",
+        "severity": "high",
+        "evidence": "设 r = numeric_range(5)，list(r)[::-2] 预期为 [4, 2, 0]。第 2349 行将切片规范化为 (4, -1, -2)，新增的第 2351 行却将步幅覆盖为 -1，导致 list(r[::-2]) 实际为 [4, 3, 2, 1, 0]。变更前保留原步幅，结果正确。该缺陷同样影响精确 Decimal 和 Fraction 序列。",
+        "verify": "人工对照 list(r[s]) 与 list(r)[s]，覆盖升序、降序及整数、Decimal、Fraction 序列，重点检查 [::-2]、[4:0:-2]、[-1:-5:-3] 和 [99:-99:-2]，并确认 [::-1] 与正步幅切片保持正确。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "531188650a16ec32a2480965a0ad794da9848223",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.155.1",
+    "source_sha256": "e9c1de9f50f7d647e4281c0986ff654a021599aa41191dc8940b50fd2ded079b",
+    "prompt_sha256": "01e83866776d438052531e12b220fba9e726023d8bcd30f7f5e72ace30afcf4d",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 24.389,
+  "review": {
+    "summary": "未发现本次变更新引入的缺陷。第 2350–2353 行仅将原有构造参数提取为局部变量，计算表达式及求值顺序均保持不变。手算核对了省略边界与显式零、负下标、越界裁剪、不同大小及方向的步幅，以及空序列、单元素、升降序和端点不能整除时的倒序行为，均未发现行为差异。反向迭代逻辑未修改。",
+    "findings": []
+  }
+}

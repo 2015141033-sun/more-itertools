@@ -1,0 +1,27 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.155.1",
+    "source_sha256": "62d217ec659634560669e224d2a51e46aae985c4a6f1468e49b81efbf49c38d2",
+    "prompt_sha256": "d8b4c0806563d5e897f66713d654946a4401166920b208c4ccac1d14fe98cdf5",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 24.239,
+  "review": {
+    "summary": "手算发现 1 项新增的 NR02 高置信度缺陷：起止值不相等但步幅方向不匹配的空序列，倒序时会意外抛出 IndexError。切片逻辑未变，未发现新增 NR01 缺陷。建议人工复核。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2405,
+        "kind": "NR02",
+        "severity": "high",
+        "evidence": "新条件仅判断 self._start == self._stop，遗漏步幅方向不匹配的空序列。例如 list(reversed(numeric_range(3, 1, 1))) 和 list(reversed(numeric_range(1, 3, -1))) 均预期返回 []，实际均会抛出 IndexError。两例的 _len 均为 0，第 2407 行调用 _get_by_index(-1) 后下标仍为 -1，触发第 2433 行的异常。原实现会捕获该异常并返回空迭代器。",
+        "verify": "分别构造正步幅且起点大于终点、负步幅且起点小于终点的空序列，使用整数、精确 Decimal 和 Fraction 验证 list(reversed(r)) == list(r)[::-1] == []，且不抛出异常。同时回归起止值相等、单元素及端点不能整除的升降序序列。"
+      }
+    ]
+  }
+}

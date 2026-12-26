@@ -1,0 +1,34 @@
+name: Numeric range review
+on:
+  push:
+    branches: [course/part2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.12'
+      - name: 导入开发集并验证门禁
+        run: |
+          git bundle verify course/dev/samples.bundle
+          git fetch --no-tags course/dev/samples.bundle 'refs/heads/samples/*:refs/heads/samples/*'
+          python -B course/test_review.py
+      - name: 重跑开发集并核对审查证据
+        run: python -B course/ci.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: course-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: course-output/
+          if-no-files-found: error

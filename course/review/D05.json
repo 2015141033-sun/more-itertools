@@ -1,0 +1,27 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "5541ab06ba3d3529b5a298d2c541c7f735e43acf",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.155.1",
+    "source_sha256": "5b4c29c70259ed2e12bbc1419b240332691590706e3e32809998cefd2beff04b",
+    "prompt_sha256": "d420a2d663eb6174d957182e25f5554c95b2350f8cd322a00038125ea7db4364",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 25.469,
+  "review": {
+    "summary": "手算发现 1 处 NR02 异常回归，需人工复核。普通整数、Fraction 及运算不溢出的精确 Decimal 序列倒序等价，但空序列新增的边界运算可能触发 Decimal 溢出。NR01 切片实现未变更。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2405,
+        "kind": "NR02",
+        "severity": "high",
+        "evidence": "在默认 Decimal 上下文中，令 a = Decimal('-9E+999999')，s = Decimal('9E+999999')，r = numeric_range(a, a, s)。原序列为空，预期 list(reversed(r)) 为 []，旧实现也直接返回空迭代器。新实现中，[::-1] 的归一化索引为 (-1, -1, -1)，第 2351 行计算 a + (-1) * s，数学结果为 -1.8E+1000000，超过默认 Emax，实际会抛出 decimal.Overflow。所有输入均为有限且精确的 Decimal。",
+        "verify": "在默认 Decimal 上下文中构造该空序列，对比 list(reversed(r)) 与 list(r)[::-1]，确认两者均返回 [] 且不抛出异常；同时复核负步长的对称情形。"
+      }
+    ]
+  }
+}
