@@ -1,0 +1,11 @@
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2402,6 +2402,8 @@
+         )
+ 
+     def __reversed__(self):
++        if not self:
++            return iter(())
+         return iter(self[::-1])
+ 
+     def count(self, value):

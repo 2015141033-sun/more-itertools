@@ -1,0 +1,10 @@
+﻿id,target,provider,cli,mode,baseline,improved,final,upstream_passed,regression_passed,failed_cases,findings
+D01,531188650a16ec32a2480965a0ad794da9848223,codex,codex-cli 0.155.1,replay,PASS,PASS,PASS,19,20,,0
+D02,d0ad0879e78ecc96ca90a0a647348332cbec1f08,codex,codex-cli 0.155.1,replay,PASS,BLOCK,BLOCK,19,18,R06 R08,1
+D03,fb1d18d438c3e70f230e2bc36ceaac8058113299,codex,codex-cli 0.155.1,replay,BLOCK,BLOCK,BLOCK,18,18,R16 R17,1
+D04,27fa81a7c57d80cae2285336bab9e437a3b35f3f,codex,codex-cli 0.155.1,replay,PASS,PASS,PASS,19,20,,0
+D05,5541ab06ba3d3529b5a298d2c541c7f735e43acf,codex,codex-cli 0.155.1,replay,PASS,REVIEW,REVIEW,19,20,,1
+D06,2ac3eebcead74256b811ee96b68a9a5b6705666f,codex,codex-cli 0.155.1,replay,PASS,BLOCK,BLOCK,19,16,R05 R06 R11 R19,1
+D07,d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c,codex,codex-cli 0.155.1,replay,PASS,BLOCK,BLOCK,19,18,R13 R14,1
+D08,82bc3a8c6ae19d5852f1253d1b2a69142d27f292,codex,codex-cli 0.155.1,replay,PASS,PASS,PASS,19,20,,0
+D09,f78cfd6146eca3a4a98600d4e4f04d2d1beb4dfe,codex,codex-cli 0.155.1,replay,PASS,PASS,PASS,19,20,,0

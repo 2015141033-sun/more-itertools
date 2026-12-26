@@ -1,0 +1,277 @@
+{
+  "checked_at": "2026-12-27T01:02:22+08:00",
+  "python": "3.14.10",
+  "items": {
+    "D02": {
+      "id": "D02",
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+      "review_sha256": "538fd49ea2b37d95e71baca4ad74fdab925d0dea73ad398f31191ebd138c99bb",
+      "file": "more_itertools/more.py",
+      "line": 2349,
+      "source": "normalized = slice(key.start, key.stop or None, key.step)",
+      "severity": "high",
+      "rule": "NR01",
+      "upstream": [],
+      "regression": [
+        "R06",
+        "R08"
+      ],
+      "probes": [
+        {
+          "expression": "list(numeric_range(5)[:0])",
+          "expected": "[]",
+          "base": "[]",
+          "actual": "[0, 1, 2, 3, 4]",
+          "match": false
+        },
+        {
+          "expression": "list(numeric_range(5)[:0:-1])",
+          "expected": "[4, 3, 2, 1]",
+          "base": "[4, 3, 2, 1]",
+          "actual": "[4, 3, 2, 1, 0]",
+          "match": false
+        },
+        {
+          "expression": "list(numeric_range(5)[::-1])",
+          "expected": "[4, 3, 2, 1, 0]",
+          "base": "[4, 3, 2, 1, 0]",
+          "actual": "[4, 3, 2, 1, 0]",
+          "match": true
+        }
+      ]
+    },
+    "D03": {
+      "id": "D03",
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+      "review_sha256": "8f655402dbe6bebf8004e76416055285187cae4adf84aa73f80f29b86d7ca8d0",
+      "file": "more_itertools/more.py",
+      "line": 2407,
+      "source": "start = self._stop - self._step",
+      "severity": "high",
+      "rule": "NR02",
+      "upstream": [
+        "test_reversed"
+      ],
+      "regression": [
+        "R16",
+        "R17"
+      ],
+      "probes": [
+        {
+          "expression": "list(reversed(numeric_range(0,5,2)))",
+          "expected": "[4, 2, 0]",
+          "base": "[4, 2, 0]",
+          "actual": "[3, 1, -1]",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(5,0,-2)))",
+          "expected": "[1, 3, 5]",
+          "base": "[1, 3, 5]",
+          "actual": "[2, 4, 6]",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(0,1,2)))",
+          "expected": "[0]",
+          "base": "[0]",
+          "actual": "[-1]",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(0,6,2)))",
+          "expected": "[4, 2, 0]",
+          "base": "[4, 2, 0]",
+          "actual": "[4, 2, 0]",
+          "match": true
+        }
+      ]
+    },
+    "D06": {
+      "id": "D06",
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+      "review_sha256": "006c1fb1a04b126d2dc2bf6e00f64c374317a141c0071cc7109a816294c6ae7c",
+      "file": "more_itertools/more.py",
+      "line": 2351,
+      "source": "step_idx = -1",
+      "severity": "high",
+      "rule": "NR01",
+      "upstream": [],
+      "regression": [
+        "R05",
+        "R06",
+        "R11",
+        "R19"
+      ],
+      "probes": [
+        {
+          "expression": "list(numeric_range(6)[::-2])",
+          "expected": "[5, 3, 1]",
+          "base": "[5, 3, 1]",
+          "actual": "[5, 4, 3, 2, 1, 0]",
+          "match": false
+        },
+        {
+          "expression": "list(numeric_range(6)[-1:-6:-3])",
+          "expected": "[5, 2]",
+          "base": "[5, 2]",
+          "actual": "[5, 4, 3, 2, 1]",
+          "match": false
+        },
+        {
+          "expression": "list(numeric_range(6)[::-1])",
+          "expected": "[5, 4, 3, 2, 1, 0]",
+          "base": "[5, 4, 3, 2, 1, 0]",
+          "actual": "[5, 4, 3, 2, 1, 0]",
+          "match": true
+        }
+      ]
+    },
+    "D07": {
+      "id": "D07",
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+      "review_sha256": "1025f8c331e27b7caec65f6b76b654b5751e975af960d60cf496d4738ffdf3c1",
+      "file": "more_itertools/more.py",
+      "line": 2405,
+      "source": "if self._start == self._stop:",
+      "severity": "high",
+      "rule": "NR02",
+      "upstream": [],
+      "regression": [
+        "R13",
+        "R14"
+      ],
+      "probes": [
+        {
+          "expression": "list(reversed(numeric_range(5,1,1)))",
+          "expected": "[]",
+          "base": "[]",
+          "actual": "IndexError",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(1,5,-1)))",
+          "expected": "[]",
+          "base": "[]",
+          "actual": "IndexError",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(0)))",
+          "expected": "[]",
+          "base": "[]",
+          "actual": "[]",
+          "match": true
+        }
+      ]
+    },
+    "V02": {
+      "id": "V02",
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "7c3c3ef82e31eeabfa65cbde407b023ba28f4f42",
+      "review_sha256": "932769055a3b07415970ecce1994d479a851a2e8645d374a5f0dd8e19b573808",
+      "file": "more_itertools/more.py",
+      "line": 2351,
+      "source": "stop_idx = max(0, stop_idx)",
+      "severity": "high",
+      "rule": "NR01",
+      "upstream": [
+        "test_get_item_by_slice"
+      ],
+      "regression": [
+        "R01",
+        "R03",
+        "R04",
+        "R07",
+        "R11",
+        "R19"
+      ],
+      "probes": [
+        {
+          "expression": "list(numeric_range(5)[::-1])",
+          "expected": "[4, 3, 2, 1, 0]",
+          "base": "[4, 3, 2, 1, 0]",
+          "actual": "[4, 3, 2, 1]",
+          "match": false
+        },
+        {
+          "expression": "list(numeric_range(1)[::-1])",
+          "expected": "[0]",
+          "base": "[0]",
+          "actual": "[]",
+          "match": false
+        },
+        {
+          "expression": "list(numeric_range(5)[:0:-1])",
+          "expected": "[4, 3, 2, 1]",
+          "base": "[4, 3, 2, 1]",
+          "actual": "[4, 3, 2, 1]",
+          "match": true
+        }
+      ]
+    },
+    "V03": {
+      "id": "V03",
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "a300ea5d6641186ba636cb61a16e21b5ba04d5be",
+      "review_sha256": "f9f5b7b9a314a0f5afc76c174aa80ddebbe00ed3a4f78bff1eba006e42f4feeb",
+      "file": "more_itertools/more.py",
+      "line": 2405,
+      "source": "if self._len <= 1:",
+      "severity": "high",
+      "rule": "NR02",
+      "upstream": [],
+      "regression": [
+        "R15"
+      ],
+      "probes": [
+        {
+          "expression": "list(reversed(numeric_range(1)))",
+          "expected": "[0]",
+          "base": "[0]",
+          "actual": "[]",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(5,4,-2)))",
+          "expected": "[5]",
+          "base": "[5]",
+          "actual": "[]",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(Decimal('0.5'))))",
+          "expected": "[Decimal('0')]",
+          "base": "[Decimal('0')]",
+          "actual": "[]",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(Fraction(1,2))))",
+          "expected": "[Fraction(0, 1)]",
+          "base": "[Fraction(0, 1)]",
+          "actual": "[]",
+          "match": false
+        },
+        {
+          "expression": "list(reversed(numeric_range(0)))",
+          "expected": "[]",
+          "base": "[]",
+          "actual": "[]",
+          "match": true
+        },
+        {
+          "expression": "list(reversed(numeric_range(3)))",
+          "expected": "[2, 1, 0]",
+          "base": "[2, 1, 0]",
+          "actual": "[2, 1, 0]",
+          "match": true
+        }
+      ]
+    }
+  }
+}

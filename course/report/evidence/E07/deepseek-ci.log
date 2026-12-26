@@ -1,0 +1,172 @@
+### 🟢 D01 · PASS · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `531188650a16ec32a2480965a0ad794da9848223` ｜ 变更 `more_itertools/more.py`
+
+本次变更仅把 __getitem__ 中切片分支的三项参数计算提取为局部变量 first、end、stride，再以相同顺序、相同表达式传给 numeric_range，属纯等价重构：first = start_idx * self._step 与原来一致，end = stop_idx * self._step 与原来一致，stride = self._step * step_idx 与原来一致，且 int 与数值类型的乘法顺序与原先乘数顺序相同（原为 start_idx * self._step，新代码保持同序），不改变任何返回对象、迭代顺序或异常。按 NR01 核对了 slice.indices(self._len) 后的省略边界与显式零（start_idx/stop_idx 为 0 时 first 等于 _start、end 等于 _start 或端点）、负下标（indices 已用长度归一化，first/end 落在原序列范围内）、越界裁剪（indices 自动裁剪到 [0, self._len]，传入的 end 不会超过迭代上界）、负步幅（step_idx 为负时 stride 与 _step 异号，numeric_range 的 _growing 与 __iter__ 相应翻转，与列表切片反向展开序列一致）；按 NR02 核对倒序路径 __reversed__ 未在本次改动范围内，空序列返回 iter([])、单元素以 get_by_index(-1) 始、_start - _step 作为开区间端点在升降序及端点不能整除时均由 takewhile 的 gt/lt 判定终止，未发现新增的意外取值或异常。序列为有限整数、Decimal、Fraction 时上述等价性成立。无发现。
+
+复验测试 `python -B course/run.py --test regression --sha 531188650a16ec32a2480965a0ad794da9848223`
+
+
+### 🔴 D02 · BLOCK · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `d0ad0879e78ecc96ca90a0a647348332cbec1f08` ｜ 变更 `more_itertools/more.py`
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R06 `(12, 1, -2) slice(4, 0, -2)` 预期 [4, 8]，实际 [4, 8, 12]
+
+- R08 `(7,) slice(None, 0, -1)` 预期 [6, 5, 4, 3, 2, 1]，实际 [6, 5, 4, 3, 2, 1, 0]
+
+本次变更在切片归一化时用 `key.stop or None`，会错误地将显式零上界改为 None，改变 NR01 切片结果；已核对其余省略边界、负下标、越界裁剪、步幅方向及 NR02 倒序路径，未发现本次变更引入的其他问题。存在高严重度缺陷，需人工复核。
+
+- NR01 · high · L2349 当切片显式使用 stop=0 时，原逻辑 `slice(key.start, key.stop, key.step).indices(self._len)` 会保留 0 作为边界；新增的 `key.stop or None` 将其替换为 None。反例：`nr = numeric_range(5)`，执行 `list(nr[:0])`，预期是 `[]`，实际得到 `[0, 1, 2, 3, 4]`。同理，`list(nr[4:0:-1])` 预期为 `[4, 3, 2, 1]`，实际会得到 `[4, 3, 2, 1, 0]`，意外包含索引 0。 建议：人工复核该归一化逻辑，并针对 `stop=0` 添加切片用例，至少覆盖 `nr[:0]` 与 `nr[4:0:-1]`，核对结果分别等价于列表切片 `[]` 和 `[4, 3, 2, 1]`。
+
+请对照源码和反例填写 `pending/D02.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha d0ad0879e78ecc96ca90a0a647348332cbec1f08`
+
+
+### 🔴 D03 · BLOCK · NR-1.0 · deepseek-flash · replay
+
+基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `fb1d18d438c3e70f230e2bc36ceaac8058113299` ｜ 变更 `more_itertools/more.py`
+
+upstream 测试失败
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R16 `(-5, 8, 3) reversed` 预期 [7, 4, 1, -2, -5]，实际 [5, 2, -1, -4, -7]
+
+- R17 `(9, -4, -3) reversed` 预期 [-3, 0, 3, 6, 9]，实际 [-1, 2, 5, 8, 11]
+
+本次仅变更 __reversed__ 的空序列判断和首个元素计算。空序列时，`if not self` 等价于原先通过 `_get_by_index(-1)` 捕获 `IndexError` 的处理。但对于有限整数、Decimal、Fraction 序列，如果终点不能被步长整除，或者序列只有单个元素，`self._stop - self._step` 就不等于最后一个元素。例如 `numeric_range(0, 10, 3)` 的末项是 9，而 `10 - 3 = 7`。这是新增的 NR02 缺陷。本次未改动切片逻辑，因此未发现 NR01 相关问题。未运行测试。
+
+- NR02 · high · L2407 新增代码把 `self._stop - self._step` 当作最后一个元素，但只有在 `(stop - start)` 能被步长整除，或者最后一步恰好落在 stop 上时，它才等于 `_get_by_index(-1)`。可复现示例 1：`nr = numeric_range(0, 10, 3)`，`list(reversed(nr))` 预期为 `[9, 6, 3, 0]`。实际进入 `numeric_range(7, -3, -3)`，得到 `[7, 4, 1, -2]`：起点错误，元素个数也错误。示例 2（单元素）：`numeric_range(0, 1, 3)` 预期为 `[0]`，实际进入 `numeric_range(-2, -3, -3)`，得到 `[-2]`。负步长方向同样受影响，例如 `numeric_range(10, 0, -3)` 的预期值为 `[10, 7, 4, 1]`，但新起点为 `0 - (-3) = 3`。 建议：在非空分支中恢复使用 `self._get_by_index(-1)` 作为倒序起点，或者直接对比 `list(reversed(nr))` 与 `list(nr)[::-1]`。至少覆盖：终止值不能被步长整除的整数、Decimal、Fraction 序列；升序与降序；单元素序列；空序列。无需声称已经运行测试。
+
+请对照源码和反例填写 `pending/D03.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha fb1d18d438c3e70f230e2bc36ceaac8058113299`
+
+
+### 🟢 D04 · PASS · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `27fa81a7c57d80cae2285336bab9e437a3b35f3f` ｜ 变更 `more_itertools/more.py`
+
+本次变更仅将 __reversed__ 的空序列判断从捕获 _get_by_index(-1) 的 IndexError 改为使用 if not self，并返回空迭代器。对有限整数、精确 Decimal 和 Fraction 序列，__bool__ 的非空条件分别等价于升序时 _start < _stop、降序时 _start > _stop，而 _len 为 0 恰对应相同条件，因此空序列分支等价。非空时仍由 _get_by_index(-1) 取得末项并构造反向 numeric_range；已核对空序列、单元素、升序、降序及端点不能整除时末项索引，未发现本次变更新引入的返回值、顺序或异常缺陷。
+
+复验测试 `python -B course/run.py --test regression --sha 27fa81a7c57d80cae2285336bab9e437a3b35f3f`
+
+
+### 🟢 D05 · PASS · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `5541ab06ba3d3529b5a298d2c541c7f735e43acf` ｜ 变更 `more_itertools/more.py`
+
+新增第 2405 行用 self[::-1] 构造反向序列，检查了空序列、单元素、正负步幅、步幅端点不能整除、负下标及越界裁剪等情况；对有限整数、精确 Decimal 和 Fraction 序列，切片得到的起点、终点和步幅与原实现等价，空序列也生成空 numeric_range，未发现本次变更新引入的返回值、顺序或异常缺陷。
+
+复验测试 `python -B course/run.py --test regression --sha 5541ab06ba3d3529b5a298d2c541c7f735e43acf`
+
+
+### 🔴 D06 · BLOCK · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 16/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `2ac3eebcead74256b811ee96b68a9a5b6705666f` ｜ 变更 `more_itertools/more.py`
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R05 `(1, 12, 2) slice(None, None, -2)` 预期 [11, 7, 3]，实际 [11, 9, 7, 5, 3, 1]
+
+- R06 `(12, 1, -2) slice(4, 0, -2)` 预期 [4, 8]，实际 [4, 6, 8, 10]
+
+- R11 `(7,) slice(80, -80, -2)` 预期 [6, 4, 2, 0]，实际 [6, 5, 4, 3, 2, 1, 0]
+
+- R19 `(Decimal('0.5'), Decimal('3'), Decimal('0.5')) slice(None, None, -2)` 预期 [Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]，实际 [Decimal('2.5'), Decimal('2.0'), Decimal('1.5'), Decimal('1.0'), Decimal('0.5')]
+
+新增行把负的切片步幅统一改成 -1，导致所有步幅绝对值大于 1 的负向切片按 -1 取值，返回的元素数量与顺序均与列表切片不一致；步幅为 -1 的普通倒序切片以及非负步幅切片不受影响。未发现其他本次变更引入的缺陷。
+
+- NR01 · high · L2351 对 numeric_range(5)（元素 [0,1,2,3,4]）执行切片 [::-2]，slice(None,None,-2).indices(5) 得到 (4,-1,-2)。第 2350-2351 行将 step_idx 从 -2 改为 -1，随后构造 numeric_range(4, -1, -1)，逐项展开为 [4,3,2,1,0]；而列表逐项切片 [0,1,2,3,4][::-2] 的预期结果为 [4,2,0]。类似地，numeric_range(5)[3:0:-2] 预期为 [3,1]，实际因步幅被改为 -1 得到 [3,2,1]。显式负步幅的降序 numeric_range 同样受影响。 建议：人工复核第 2350-2351 行的钳制逻辑，并补充负步幅切片用例：分别验证 [::-2]、[::-3]、[3:0:-2] 在升序与降序 numeric_range 上与对应 list 切片逐项相等。
+
+请对照源码和反例填写 `pending/D06.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha 2ac3eebcead74256b811ee96b68a9a5b6705666f`
+
+
+### 🔴 D07 · BLOCK · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c` ｜ 变更 `more_itertools/more.py`
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R13 `(8, 3, 1) reversed` 预期 []，实际 IndexError('numeric range object index out of range')
+
+- R14 `(0, 5, -1) reversed` 预期 []，实际 IndexError('numeric range object index out of range')
+
+变更将“空序列”判断从捕获索引异常改为 `self._start == self._stop`，但该条件只覆盖起止相等的空范围，无法覆盖方向与步长不一致的空范围。此时 `__reversed__` 会继续调用 `_get_by_index(-1)` 并抛出 `IndexError`，不再等价于返回空迭代器。其他新增逻辑本身未改变非空范围的反向构造。
+
+- NR02 · high · L2405 对空但起止不相等的范围，条件 `self._start == self._stop` 为假，随后第 2407 行调用 `_get_by_index(-1)`。由于 `_len == 0`，`_get_by_index` 中 `i += self._len` 后 `i` 仍为 `-1`，从而抛出 `IndexError`。可复现输入：`numeric_range(5, 1)`（升序空范围）或 `numeric_range(1, 5, -1)`（降序空范围）。预期：`list(reversed(numeric_range(5, 1))) == []`；实际：调用 `reversed(...)` 时抛出 `IndexError: numeric range object index out of range`。旧实现通过捕获 `IndexError` 返回空迭代器，因此这是本次变更新引入的异常行为。 建议：补充反向迭代测试：覆盖 `numeric_range(5, 1)`、`numeric_range(1, 5, -1)`、`numeric_range(0, 0)` 等空范围，确认均返回空迭代器而不抛异常；同时验证非空升降序、单元素及端点不能整除时反向结果与列表倒序一致。
+
+请对照源码和反例填写 `pending/D07.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c`
+
+
+### 🟢 D08 · PASS · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `82bc3a8c6ae19d5852f1253d1b2a69142d27f292` ｜ 变更 `more_itertools/more.py`
+
+本次变更将 `self._start - self._step` 改为先令 `step = -self._step`，再计算 `self._start + step`，并将同一个 `step` 传入 `numeric_range`；它在有限整数、精确 Decimal 和 Fraction 上都是等价重构。已按 NR02 核对空序列、单元素、升序与降序，以及端点不能整除时的反向迭代；结果与列表倒序一致，未发现新增的取值、顺序或异常缺陷。切片逻辑未受本次变更影响。
+
+复验测试 `python -B course/run.py --test regression --sha 82bc3a8c6ae19d5852f1253d1b2a69142d27f292`
+
+
+### 🟢 D09 · PASS · NR-1.0 · deepseek-flash · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `f78cfd6146eca3a4a98600d4e4f04d2d1beb4dfe` ｜ 变更 `more_itertools/more.py`
+
+新增行 2409 将 `iter([])` 改为 `iter(())`，两者都立即返回空迭代器，均无元素、顺序无变化且不会触发异常。就是一个等价重构。已核对空序列倒序、单元素及正常序列倒序的边界，均不受该行影响。
+
+复验测试 `python -B course/run.py --test regression --sha f78cfd6146eca3a4a98600d4e4f04d2d1beb4dfe`
+
+
+deepseek 9 份审查证据有效。实际状态 ['BLOCK', 'PASS'] 自检成功不代表全部允许合并。

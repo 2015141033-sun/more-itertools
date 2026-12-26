@@ -1,0 +1,24 @@
+test_formal_cli (__main__.FormalTests.test_formal_cli) ... ok
+test_mixed_or_missing (__main__.FormalTests.test_mixed_or_missing) ... ok
+test_provider (__main__.FormalTests.test_provider) ... ok
+test_backend_isolation (__main__.ReviewTests.test_backend_isolation) ... ok
+test_bad_line (__main__.ReviewTests.test_bad_line) ... ok
+test_blind (__main__.ReviewTests.test_blind) ... ok
+test_codex_dispatch (__main__.ReviewTests.test_codex_dispatch) ... ok
+test_codex_event_binding (__main__.ReviewTests.test_codex_event_binding) ... ok
+test_human (__main__.ReviewTests.test_human) ... ok
+test_inconsistent_execution_record (__main__.ReviewTests.test_inconsistent_execution_record) ... ok
+test_invalid_tests (__main__.ReviewTests.test_invalid_tests) ... ok
+test_legacy_receipt_cannot_be_used_as_live (__main__.ReviewTests.test_legacy_receipt_cannot_be_used_as_live) ... ok
+test_missing_key (__main__.ReviewTests.test_missing_key) ... ok
+test_mixed_batch_stops_before_tests (__main__.ReviewTests.test_mixed_batch_stops_before_tests) ... ok
+test_pass (__main__.ReviewTests.test_pass) ... ok
+test_replay_version (__main__.ReviewTests.test_replay_version) ... ok
+test_stale_or_missing (__main__.ReviewTests.test_stale_or_missing) ... ok
+test_wrong_installed_version (__main__.ReviewTests.test_wrong_installed_version) ... ok
+test_wrong_response_model (__main__.ReviewTests.test_wrong_response_model) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 1.980s
+
+OK

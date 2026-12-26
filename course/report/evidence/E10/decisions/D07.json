@@ -1,0 +1,8 @@
+{
+  "target": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+  "review_sha256": "1025f8c331e27b7caec65f6b76b654b5751e975af960d60cf496d4738ffdf3c1",
+  "reviewer": "李斯",
+  "at": "2026-12-27T01:03:28+08:00",
+  "decision": "BLOCK",
+  "reason": "more_itertools/more.py 第 2405 行。仅用起止值相等判断空区间，遗漏步长方向与区间方向相反的情况。空序列访问末项引发越界，应按实际长度判空。输入 list(reversed(numeric_range(5,1,1)))，预期 []，目标提交实测 IndexError。回归测试 R13、R14 失败。"
+}

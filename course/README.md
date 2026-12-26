@@ -1,4 +1,8 @@
-# 第一部分 · numeric_range 反向切片与倒序迭代
+# numeric_range 回归检测与代码审查
+
+[实验报告](report/README.md)　[证据索引](report/evidence/README.md)　[统计复算与绘图](report/analysis/README.md)　[正式配对实验](evaluation/正式配对实验.md)
+
+## 历史缺陷与测试样例
 
 课程项目 4 的 Python 测试与样例。共同基线为 more-itertools 11.0.2 的 `1806a75b836b9eff4a7885a96ece6183f5fb6409`。所有改动都以该提交为唯一父提交，不要把补丁叠加。先单独查看 dev 和 holdout 目录内的 .patch 文件，填写各自的独立复核表，完成独立判断后再运行测试、核对初标。
 

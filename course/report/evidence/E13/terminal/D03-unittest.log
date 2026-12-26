@@ -1,0 +1,21 @@
+.................F.
+======================================================================
+FAIL: test_reversed (tests.test_more.NumericRangeTests.test_reversed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<TEMP>\D03\tests\test_more.py", line 3024, in test_reversed
+    self.assertEqual(expected, list(reversed(mi.numeric_range(*args))))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [1.0, 2.5, 4.0, 5.5, 7.0] != [2.4, 3.9, 5.4, 6.9, 8.4]
+
+First differing element 0:
+1.0
+2.4
+
+- [1.0, 2.5, 4.0, 5.5, 7.0]
++ [2.4, 3.9, 5.4, 6.9, 8.4]
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.006s
+
+FAILED (failures=1)

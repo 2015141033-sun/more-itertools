@@ -1,0 +1,8 @@
+{
+  "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+  "review_sha256": "006c1fb1a04b126d2dc2bf6e00f64c374317a141c0071cc7109a816294c6ae7c",
+  "reviewer": "李斯",
+  "at": "2026-12-27T01:03:28+08:00",
+  "decision": "BLOCK",
+  "reason": "more_itertools/more.py 第 2351 行。将所有负步幅强制改为 −1，导致跨步切片返回多余元素。应保留规范化切片中的原步幅。输入 list(numeric_range(6)[::-2])，预期 [5, 3, 1]，目标提交实测 [5, 4, 3, 2, 1, 0]。回归测试 R05、R06、R11、R19 失败。"
+}

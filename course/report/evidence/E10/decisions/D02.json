@@ -1,0 +1,8 @@
+{
+  "target": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+  "review_sha256": "538fd49ea2b37d95e71baca4ad74fdab925d0dea73ad398f31191ebd138c99bb",
+  "reviewer": "李斯",
+  "at": "2026-12-27T01:03:28+08:00",
+  "decision": "BLOCK",
+  "reason": "more_itertools/more.py 第 2349 行。切片将显式停止下标 0 转换为 None，改变了排他边界。保留原始切片的停止下标，区分 0 与省略终点。输入 list(numeric_range(5)[:0])，预期 []，目标提交实测 [0, 1, 2, 3, 4]。回归测试 R06、R08 失败。"
+}

@@ -1,0 +1,7 @@
+*.md text eol=lf
+*.png binary
+# Preserve hashed evidence, original line endings and diff context markers.
+evidence/** -text whitespace=cr-at-eol
+evidence/**/*.diff whitespace=cr-at-eol,-blank-at-eol
+evidence/**/summary.md whitespace=cr-at-eol,-blank-at-eof
+evidence/**/*.log whitespace=cr-at-eol,-blank-at-eof

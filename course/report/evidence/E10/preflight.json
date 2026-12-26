@@ -1,0 +1,44 @@
+{
+  "checked_at": "2026-12-27T00:53:37+08:00",
+  "tag": "course/part3-freeze-v1",
+  "runner": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+  "manifest_sha256": "56070592b8a0cfd6173341bcc5029673cdfa3a4de12c068098850f85b240969d",
+  "protocol_sha256": "d539c774854921348b65fee96141781c497cdb36b418044b6fe7e3702cfe2d27",
+  "rule_files_sha256": "2b5ba94c0933742224c69c7f73e3fd8d33f34450aeb7647a3a2952d94c958fe9",
+  "labels_sha256": "0c1d2c01bd57b636ae08618cced4947ef43c9aebf061664379e62fe588a6e412",
+  "environment": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.10",
+    "git": "2.56.0.windows.4",
+    "node": "26.13.0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_processors": 20,
+    "os_total_physical_bytes": 16961822720
+  },
+  "verified_files": 15,
+  "order": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+  ],
+  "distinct_targets": 13,
+  "distinct_sources": 12,
+  "same_source": [
+    "D09",
+    "V01"
+  ],
+  "provider": "codex",
+  "cli": "codex-cli 0.180.0",
+  "model": "gpt-6.3-astra",
+  "effort": "medium"
+}

@@ -1,0 +1,8 @@
+{
+  "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+  "review_sha256": "8f655402dbe6bebf8004e76416055285187cae4adf84aa73f80f29b86d7ca8d0",
+  "reviewer": "李斯",
+  "at": "2026-12-27T01:03:28+08:00",
+  "decision": "BLOCK",
+  "reason": "more_itertools/more.py 第 2407 行。倒序起点由终点减去步长得到。区间长度不能被步长整除时，计算值偏离实际末项。应按序列末项索引取值。输入 list(reversed(numeric_range(0,5,2)))，预期 [4, 2, 0]，目标提交实测 [3, 1, -1]。回归测试 R16、R17 失败。"
+}

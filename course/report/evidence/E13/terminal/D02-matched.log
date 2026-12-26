@@ -1,0 +1,25 @@
+### 🔴 D02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+
+基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `d0ad0879e78ecc96ca90a0a647348332cbec1f08` ｜ 变更 `more_itertools/more.py`
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R06 `(12, 1, -2) slice(4, 0, -2)` 预期 [4, 8]，实际 [4, 8, 12]
+
+- R08 `(7,) slice(None, 0, -1)` 预期 [6, 5, 4, 3, 2, 1]，实际 [6, 5, 4, 3, 2, 1, 0]
+
+发现 1 项明确的 NR01 切片回归，建议人工复核。显式停止下标 0 被错误地视为省略边界，影响正向和反向切片。未发现本次变更新引入的 NR02 倒序缺陷。以下结论均基于源码手算。
+
+- NR01 · high · L2349 key.stop or None 将显式的 0 转换为 None。令 r = numeric_range(5)，list(r[:0]) 预期为 []，实际为 [0, 1, 2, 3, 4]。list(r[:0:-1]) 预期为 [4, 3, 2, 1]，实际为 [4, 3, 2, 1, 0]。原实现直接调用 key.indices(self._len)，能够保留显式零边界。 建议：恢复直接调用 key.indices(self._len)，对整数、精确 Decimal 和 Fraction 序列分别比较 list(r[s]) 与 list(r)[s]，覆盖 [:0]、[:0:-1]、[::2]、[4:0:-2]、负下标及越界裁剪，并检查空序列和单元素序列。
+
+复核人 李斯 · BLOCK · more_itertools/more.py 第 2349 行。切片将显式停止下标 0 转换为 None，改变了排他边界。保留原始切片的停止下标，区分 0 与省略终点。输入 list(numeric_range(5)[:0])，预期 []，目标提交实测 [0, 1, 2, 3, 4]。回归测试 R06、R08 失败。
+
+复验测试 `python -B course/run.py --test regression --sha d0ad0879e78ecc96ca90a0a647348332cbec1f08`
+
+

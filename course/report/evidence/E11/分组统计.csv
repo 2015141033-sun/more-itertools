@@ -1,0 +1,7 @@
+﻿split,group,PASS,BLOCK,REVIEW,should_block,should_pass,n,TP,FP,TN,FN,miss_rate,false_block_rate,review_count,review_rate,median_seconds,agent_median_seconds
+all,baseline,11,2,0,7,6,13,2,0,6,5,0.7142857142857142857142857143,0,0,0,0.5907,
+all,improved,7,6,0,7,6,13,6,0,6,1,0.1428571428571428571428571429,0,0,0,14.6998,13.784
+dev,baseline,8,1,0,5,4,9,1,0,4,4,0.8,0,0,0,0.5907,
+dev,improved,5,4,0,5,4,9,4,0,4,1,0.2,0,0,0,14.6998,13.784
+holdout,baseline,3,1,0,2,2,4,1,0,2,1,0.5,0,0,0,0.5974,
+holdout,improved,2,2,0,2,2,4,2,0,2,0,0,0,0,0,14.10355,13.1545

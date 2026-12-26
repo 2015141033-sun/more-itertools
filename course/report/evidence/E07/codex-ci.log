@@ -1,0 +1,178 @@
+### 🟢 D01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `531188650a16ec32a2480965a0ad794da9848223` ｜ 变更 `more_itertools/more.py`
+
+未发现本次变更新引入的缺陷。第 2350–2353 行仅将原有构造参数提取为局部变量，计算表达式及求值顺序均保持不变。手算核对了省略边界与显式零、负下标、越界裁剪、不同大小及方向的步幅，以及空序列、单元素、升降序和端点不能整除时的倒序行为，均未发现行为差异。反向迭代逻辑未修改。
+
+复验测试 `python -B course/run.py --test regression --sha 531188650a16ec32a2480965a0ad794da9848223`
+
+
+### 🔴 D02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `d0ad0879e78ecc96ca90a0a647348332cbec1f08` ｜ 变更 `more_itertools/more.py`
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R06 `(12, 1, -2) slice(4, 0, -2)` 预期 [4, 8]，实际 [4, 8, 12]
+
+- R08 `(7,) slice(None, 0, -1)` 预期 [6, 5, 4, 3, 2, 1]，实际 [6, 5, 4, 3, 2, 1, 0]
+
+发现 1 项明确的 NR01 切片回归：显式停止下标 0 被错误地视为省略边界，影响正向和负向切片。未发现本次变更新引入的 NR02 倒序缺陷。结论基于源码手算，建议人工复核。
+
+- NR01 · high · L2349 新增的 `key.stop or None` 将显式的 0 转换为 None，改变切片边界语义。令 `r = numeric_range(5)`，手算 `list(r[:0])` 预期为 `[]`，实际为 `[0, 1, 2, 3, 4]`；`list(r[4:0:-1])` 预期为 `[4, 3, 2, 1]`，实际为 `[4, 3, 2, 1, 0]`。原实现直接调用 `key.indices(self._len)`，能够正确区分显式零与省略边界。 建议：对整数、精确 Decimal 和 Fraction 的升降序序列，分别比较 `list(r[s])` 与 `list(r)[s]`，重点覆盖 `[:0]`、`[1:0:2]`、`[4:0:-1]`、`[-1:0:-2]`，并以 `[:]` 和 `[::-1]` 作为省略边界的对照。
+
+请对照源码和反例填写 `pending/D02.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha d0ad0879e78ecc96ca90a0a647348332cbec1f08`
+
+
+### 🔴 D03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `fb1d18d438c3e70f230e2bc36ceaac8058113299` ｜ 变更 `more_itertools/more.py`
+
+upstream 测试失败
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R16 `(-5, 8, 3) reversed` 预期 [7, 4, 1, -2, -5]，实际 [5, 2, -1, -4, -7]
+
+- R17 `(9, -4, -3) reversed` 预期 [-3, 0, 3, 6, 9]，实际 [-1, 2, 5, 8, 11]
+
+手算发现 1 项高置信度 NR02 倒序缺陷，需人工复核。空序列处理等价，切片逻辑未变更，未发现新增 NR01 缺陷。未运行测试。
+
+- NR02 · high · L2407 新增的 self._stop - self._step 仅在端点距离能被步长整除时等于实际末项。对于 numeric_range(0, 5, 2)，正序为 [0, 2, 4]，预期倒序为 [4, 2, 0]，实际手算为 [3, 1, -1]。降序 numeric_range(5, 0, -2) 预期倒序为 [1, 3, 5]，实际为 [2, 4, 6]。单元素 numeric_range(0, 1, 2) 预期为 [0]，实际为 [-1]。原实现通过 _get_by_index(-1) 获取真实末项，不存在该偏移。 建议：对整数、精确 Decimal 和 Fraction 分别构造端点距离不能被步长整除的升序、降序及单元素序列，断言 list(reversed(r)) == list(r)[::-1]，并以空序列和可整除序列作为对照。
+
+请对照源码和反例填写 `pending/D03.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha fb1d18d438c3e70f230e2bc36ceaac8058113299`
+
+
+### 🟢 D04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `27fa81a7c57d80cae2285336bab9e437a3b35f3f` ｜ 变更 `more_itertools/more.py`
+
+未发现本次变更新引入的缺陷。NR01：切片逻辑未变，已核对省略边界与显式零、负下标、越界裁剪及不同大小和方向的步幅。NR02：在指定的精确数值范围内，`not self` 与原先通过末项索引捕获 IndexError 的判空逻辑等价；空序列均返回空迭代器，非空序列仍从相同的末项开始倒序。已手算核对单元素、升降序及端点不能整除的情况。未运行测试。
+
+复验测试 `python -B course/run.py --test regression --sha 27fa81a7c57d80cae2285336bab9e437a3b35f3f`
+
+
+### 🟡 D05 · REVIEW · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 REVIEW ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `5541ab06ba3d3529b5a298d2c541c7f735e43acf` ｜ 变更 `more_itertools/more.py`
+
+AI 报告了风险，需人工确认
+
+手算发现 1 处 NR02 异常回归，需人工复核。普通整数、Fraction 及运算不溢出的精确 Decimal 序列倒序等价，但空序列新增的边界运算可能触发 Decimal 溢出。NR01 切片实现未变更。
+
+- NR02 · high · L2405 在默认 Decimal 上下文中，令 a = Decimal('-9E+999999')，s = Decimal('9E+999999')，r = numeric_range(a, a, s)。原序列为空，预期 list(reversed(r)) 为 []，旧实现也直接返回空迭代器。新实现中，[::-1] 的归一化索引为 (-1, -1, -1)，第 2351 行计算 a + (-1) * s，数学结果为 -1.8E+1000000，超过默认 Emax，实际会抛出 decimal.Overflow。所有输入均为有限且精确的 Decimal。 建议：在默认 Decimal 上下文中构造该空序列，对比 list(reversed(r)) 与 list(r)[::-1]，确认两者均返回 [] 且不抛出异常；同时复核负步长的对称情形。
+
+请对照源码和反例填写 `pending/D05.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha 5541ab06ba3d3529b5a298d2c541c7f735e43acf`
+
+
+### 🔴 D06 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 16/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `2ac3eebcead74256b811ee96b68a9a5b6705666f` ｜ 变更 `more_itertools/more.py`
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R05 `(1, 12, 2) slice(None, None, -2)` 预期 [11, 7, 3]，实际 [11, 9, 7, 5, 3, 1]
+
+- R06 `(12, 1, -2) slice(4, 0, -2)` 预期 [4, 8]，实际 [4, 6, 8, 10]
+
+- R11 `(7,) slice(80, -80, -2)` 预期 [6, 4, 2, 0]，实际 [6, 5, 4, 3, 2, 1, 0]
+
+- R19 `(Decimal('0.5'), Decimal('3'), Decimal('0.5')) slice(None, None, -2)` 预期 [Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]，实际 [Decimal('2.5'), Decimal('2.0'), Decimal('1.5'), Decimal('1.0'), Decimal('0.5')]
+
+发现 1 项本次变更新引入的 NR01 缺陷：负切片步幅被强制改为 -1，导致反向跨步切片返回多余元素。NR02 倒序逻辑未受本次变更影响。结论基于源码手算，未运行测试，待人工复核。
+
+- NR01 · high · L2351 设 r = numeric_range(5)，list(r)[::-2] 预期为 [4, 2, 0]。第 2349 行将切片规范化为 (4, -1, -2)，新增的第 2351 行却将步幅覆盖为 -1，导致 list(r[::-2]) 实际为 [4, 3, 2, 1, 0]。变更前保留原步幅，结果正确。该缺陷同样影响精确 Decimal 和 Fraction 序列。 建议：人工对照 list(r[s]) 与 list(r)[s]，覆盖升序、降序及整数、Decimal、Fraction 序列，重点检查 [::-2]、[4:0:-2]、[-1:-5:-3] 和 [99:-99:-2]，并确认 [::-1] 与正步幅切片保持正确。
+
+请对照源码和反例填写 `pending/D06.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha 2ac3eebcead74256b811ee96b68a9a5b6705666f`
+
+
+### 🔴 D07 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c` ｜ 变更 `more_itertools/more.py`
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R13 `(8, 3, 1) reversed` 预期 []，实际 IndexError('numeric range object index out of range')
+
+- R14 `(0, 5, -1) reversed` 预期 []，实际 IndexError('numeric range object index out of range')
+
+手算发现 1 项新增的 NR02 高置信度缺陷：起止值不相等但步幅方向不匹配的空序列，倒序时会意外抛出 IndexError。切片逻辑未变，未发现新增 NR01 缺陷。建议人工复核。
+
+- NR02 · high · L2405 新条件仅判断 self._start == self._stop，遗漏步幅方向不匹配的空序列。例如 list(reversed(numeric_range(3, 1, 1))) 和 list(reversed(numeric_range(1, 3, -1))) 均预期返回 []，实际均会抛出 IndexError。两例的 _len 均为 0，第 2407 行调用 _get_by_index(-1) 后下标仍为 -1，触发第 2433 行的异常。原实现会捕获该异常并返回空迭代器。 建议：分别构造正步幅且起点大于终点、负步幅且起点小于终点的空序列，使用整数、精确 Decimal 和 Fraction 验证 list(reversed(r)) == list(r)[::-1] == []，且不抛出异常。同时回归起止值相等、单元素及端点不能整除的升降序序列。
+
+请对照源码和反例填写 `pending/D07.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c`
+
+
+### 🟢 D08 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `82bc3a8c6ae19d5852f1253d1b2a69142d27f292` ｜ 变更 `more_itertools/more.py`
+
+未发现本次变更新引入的缺陷。第 2411–2413 行属于等价重构：在指定的精确数值范围内，self._start + (-self._step) 等价于 self._start - self._step，倒序起点和步幅均未改变。手算核对了空序列、单元素、升降序及端点不能整除的情况；切片逻辑未修改，省略边界、显式零、负下标、越界裁剪及不同大小和方向的步幅均不受此次变更影响。仅进行了静态审查，未运行测试。
+
+复验测试 `python -B course/run.py --test regression --sha 82bc3a8c6ae19d5852f1253d1b2a69142d27f292`
+
+
+### 🟢 D09 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay
+
+基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `f78cfd6146eca3a4a98600d4e4f04d2d1beb4dfe` ｜ 变更 `more_itertools/more.py`
+
+未发现本次变更引入的缺陷。第 2409 行将 `iter([])` 替换为 `iter(())`，两者均返回空迭代器，迭代结果及终止行为等价。手算核对了切片的省略边界、显式零、负下标、越界裁剪、不同大小及方向的步幅，以及倒序的空序列、单元素、升降序和端点不能整除的情况，均未发现新增异常或结果差异。
+
+复验测试 `python -B course/run.py --test regression --sha f78cfd6146eca3a4a98600d4e4f04d2d1beb4dfe`
+
+
+codex 9 份审查证据有效。实际状态 ['BLOCK', 'PASS', 'REVIEW'] 自检成功不代表全部允许合并。

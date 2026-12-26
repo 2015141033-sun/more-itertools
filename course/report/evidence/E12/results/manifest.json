@@ -1,0 +1,35 @@
+{
+  "version": "decimal-empty/1.0",
+  "freeze": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+  "data_commit": "eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+  "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+  "started_utc": "2026-12-26T22:25:13.011096+00:00",
+  "python": "3.14.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "mode": "offline-dev-only",
+  "online_calls": 0,
+  "scripts_sha256": {
+    "guard.py": "4824df08c313a3abc11482623287ab5b68ab73d5546e6fbd65c8b41a75d9b8db",
+    "verify.py": "e4a974623a2c73677ce3cd95710b750954d76069fa8b5a552de323fada8e0259"
+  },
+  "finished_utc": "2026-12-26T22:25:29.310636+00:00",
+  "verified": true,
+  "files_sha256": {
+    "D01.json": "7f7baef7357763a9b7c51e4f0264636839f76b9699724c74df144d9eee0807f5",
+    "D02.diff": "bb7b75d2ae65097bf8deb9e28b2a19f97215c545ca3f425fc514f605f026d8c7",
+    "D02.json": "1288a590e5d1f474a2eacceec2cf956a13b0563f430c9696bb74bac6e39d341c",
+    "D03.json": "007e0e7de08c2638fa40028b0900dbab8a4bb0b26669a519e4af9f6c0b10793c",
+    "D04.json": "0a98b16e026ce4b6d14344d1709bec9262fa4a156f0bb3176990fc8f0e1e35e5",
+    "D05.diff": "0af18602f102c8e2bbde83d7a5bc1cbf444e3a8a38c8f5770a2ae47c6ea529af",
+    "D05.json": "f0f8a17dda0f1b3e70aa485417e25cbed25c02780152e490ca0fb20f3047feb7",
+    "D06.json": "b71933e5bbdd0cf3cc9492e1370a80ba610a61b5cc5676b933912a696fcb2f15",
+    "D07.json": "470d5b3caea9dc00539de023785e06975ba15ecf63c68899971875ed9e961928",
+    "D08.json": "299cd9bb9b011656b01c64beba5ee64ed2ba298ef250c93bac6171a783ac8c5e",
+    "D09.json": "691826eeb0892b6cf613a1ec15823dd603c9b3f6fbe94068da1de15d3508ffda",
+    "guard.diff": "8f9a53a0d42a6adc412b0df93367fd4ccae3d04fd5e9a97814c8bdd4ea7f0526",
+    "parent.json": "a00e0265bc50da1c92c26e89d8234fe205991edb3d194d56143f56da18ccd6b3",
+    "repair.diff": "fd2a675ba1520da2ab565b14db079c463057d61251006d430354e5c4cb63e739",
+    "repair.json": "9fb5504126c733a3815192b23b52fc019f30b00032e58afcc3addbbe84f10705",
+    "results.csv": "4d053d347b8f6383c2ca235ca24271fc4c9beed623a6ca9d38eb47edce51c73a"
+  }
+}

@@ -1,0 +1,27 @@
+### 🔴 D03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+
+基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20
+
+基线 `1806a75b836b9eff4a7885a96ece6183f5fb6409` ｜ AI 证据有效
+
+目标 `fb1d18d438c3e70f230e2bc36ceaac8058113299` ｜ 变更 `more_itertools/more.py`
+
+upstream 测试失败
+
+regression 测试失败
+
+AI 报告了风险，需人工确认
+
+- R16 `(-5, 8, 3) reversed` 预期 [7, 4, 1, -2, -5]，实际 [5, 2, -1, -4, -7]
+
+- R17 `(9, -4, -3) reversed` 预期 [-3, 0, 3, 6, 9]，实际 [-1, 2, 5, 8, 11]
+
+发现 1 项新增的 NR02 高置信度缺陷，端点不能整除时倒序取值错误。空序列处理等价，切片逻辑未变更，未发现新增 NR01 缺陷。结论基于源码手算，未运行测试，建议人工复核。
+
+- NR02 · high · L2407 倒序起点直接取 self._stop - self._step，端点不能整除时该值并非原序列末项。手算 list(reversed(numeric_range(0, 5, 2)))，预期 [4, 2, 0]，实际 [3, 1, -1]。降序 numeric_range(5, 0, -2) 倒序预期 [1, 3, 5]，实际 [2, 4, 6]。单元素 numeric_range(0, 1, 2) 倒序预期 [0]，实际 [-1]。原实现通过 _get_by_index(-1) 正确取得末项。 建议：分别使用上述升序、降序和单元素输入，断言 list(reversed(r)) == list(r)[::-1]，并补充精确 Decimal、Fraction 的非整除端点用例，以及空序列和端点整除的对照用例。
+
+请对照源码和反例填写 `pending/D03.json`。人工放行不能覆盖失败测试。
+
+复验测试 `python -B course/run.py --test regression --sha fb1d18d438c3e70f230e2bc36ceaac8058113299`
+
+

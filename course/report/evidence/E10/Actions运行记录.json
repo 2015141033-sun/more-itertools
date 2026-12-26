@@ -1,0 +1,657 @@
+{
+  "repository": "2015141033-sun/more-itertools",
+  "branch": "course/part3",
+  "commit": "eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+  "event": "push",
+  "runs": [
+    {
+      "workflow": "Numeric range review",
+      "run_id": 51980336344,
+      "run_number": 7,
+      "url": "https://github.com/2015141033-sun/more-itertools/actions/runs/51980336344",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 160715100350,
+          "name": "development (codex)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "导入开发集并验证门禁",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "重跑开发集并核对审查证据",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "识别正式实验使用的后端",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "在对应后端复验正式配对实验",
+              "conclusion": "success"
+            },
+            {
+              "number": 8,
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-26T17:09:28.6503929Z eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+            "2026-12-26T17:09:28.6924945Z [command]/usr/bin/git log -1 --format=%H",
+            "2026-12-26T17:09:28.6958726Z eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+            "2026-12-26T17:09:38.2660407Z Ran 19 tests in 0.572s",
+            "2026-12-26T17:09:39.4776282Z ### 🟢 D01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:39.4777492Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:40.3997813Z ### 🔴 D02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:40.3999161Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:41.3082695Z ### 🔴 D03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:41.3083645Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:42.2186139Z ### 🟢 D04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:42.2187336Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:43.1329878Z ### 🟡 D05 · REVIEW · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:43.1330581Z 基线判断 PASS ｜ 自动判断 REVIEW ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:44.0295568Z ### 🔴 D06 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:44.0296358Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 16/20",
+            "2026-12-26T17:09:44.9333983Z ### 🔴 D07 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:44.9334916Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:45.8966111Z ### 🟢 D08 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:45.8966944Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:46.8236878Z ### 🟢 D09 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.155.1 · replay",
+            "2026-12-26T17:09:46.8237755Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:46.8251006Z codex 9 份审查证据有效。实际状态 ['BLOCK', 'PASS', 'REVIEW'] 自检成功不代表全部允许合并。",
+            "2026-12-26T17:09:47.0220057Z python -B course/ci.py --formal --provider codex",
+            "2026-12-26T17:09:47.0366151Z 55300cd81e3d9268291186100d85c08325ba7bbd refs/heads/samples/V01",
+            "2026-12-26T17:09:47.0367094Z 7c3c3ef82e31eeabfa65cbde407b023ba28f4f42 refs/heads/samples/V02",
+            "2026-12-26T17:09:47.0367774Z a300ea5d6641186ba636cb61a16e21b5ba04d5be refs/heads/samples/V03",
+            "2026-12-26T17:09:47.0368223Z abf79c29eb0dddf3a1c527c7c6b2ff4e9fe9dc56 refs/heads/samples/V04",
+            "2026-12-26T17:09:48.0604264Z ### 🟢 D01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:48.0604842Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:48.9592323Z ### 🔴 D02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:48.9592915Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:49.8588472Z ### 🔴 D03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:49.8589035Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:50.7596544Z ### 🟢 D04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:50.7597970Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:51.6577732Z ### 🟢 D05 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:51.6578322Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:52.5590480Z ### 🔴 D06 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:52.5591391Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 16/20",
+            "2026-12-26T17:09:53.4575430Z ### 🔴 D07 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:53.4576350Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:54.3554130Z ### 🟢 D08 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:54.3554690Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:55.2607043Z ### 🟢 D09 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:55.2608041Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:56.1598312Z ### 🟢 V01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:56.1598875Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:57.0673265Z ### 🔴 V02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:57.0674169Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 14/20",
+            "2026-12-26T17:09:57.9650508Z ### 🔴 V03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:57.9651420Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 19/20",
+            "2026-12-26T17:09:58.8647685Z ### 🟢 V04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay",
+            "2026-12-26T17:09:58.8648571Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:58.8691831Z codex 13 份审查证据有效。实际状态 ['BLOCK', 'PASS'] 自检成功不代表全部允许合并。",
+            "2026-12-26T17:09:59.0770490Z Artifact name is valid!",
+            "2026-12-26T17:09:59.3827596Z SHA256 digest of uploaded artifact zip is 37dcf9eb53b1b1cd933cedc61d40f5972610410e4910d84b38fd2150d05325d1",
+            "2026-12-26T17:09:59.8917435Z Artifact download URL: https://github.com/2015141033-sun/more-itertools/actions/runs/51980336344/artifacts/17925035153"
+          ]
+        },
+        {
+          "id": 160715100627,
+          "name": "development (deepseek)",
+          "conclusion": "success",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "导入开发集并验证门禁",
+              "conclusion": "success"
+            },
+            {
+              "number": 5,
+              "name": "重跑开发集并核对审查证据",
+              "conclusion": "success"
+            },
+            {
+              "number": 6,
+              "name": "识别正式实验使用的后端",
+              "conclusion": "success"
+            },
+            {
+              "number": 7,
+              "name": "在对应后端复验正式配对实验",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 8,
+              "name": "Run actions/upload-artifact@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 15,
+              "name": "Post Run actions/setup-python@v5",
+              "conclusion": "success"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-26T17:09:30.6035424Z eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+            "2026-12-26T17:09:30.6358126Z [command]/usr/bin/git log -1 --format=%H",
+            "2026-12-26T17:09:30.6378035Z eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+            "2026-12-26T17:09:39.5461336Z Ran 19 tests in 0.410s",
+            "2026-12-26T17:09:40.4215837Z ### 🟢 D01 · PASS · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:40.4216651Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:41.0718271Z ### 🔴 D02 · BLOCK · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:41.0718996Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:41.7191716Z ### 🔴 D03 · BLOCK · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:41.7192335Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:42.3736464Z ### 🟢 D04 · PASS · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:42.3737062Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:43.0170876Z ### 🟢 D05 · PASS · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:43.0172291Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:43.6651487Z ### 🔴 D06 · BLOCK · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:43.6652105Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 16/20",
+            "2026-12-26T17:09:44.3054832Z ### 🔴 D07 · BLOCK · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:44.3055427Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20",
+            "2026-12-26T17:09:44.9494207Z ### 🟢 D08 · PASS · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:44.9495003Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:45.5911338Z ### 🟢 D09 · PASS · NR-1.0 · deepseek-flash · replay",
+            "2026-12-26T17:09:45.5912308Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20",
+            "2026-12-26T17:09:45.5922380Z deepseek 9 份审查证据有效。实际状态 ['BLOCK', 'PASS'] 自检成功不代表全部允许合并。",
+            "2026-12-26T17:09:45.8800614Z Artifact name is valid!",
+            "2026-12-26T17:09:46.2362616Z SHA256 digest of uploaded artifact zip is 566c9c4959a7de8ea91e7e7713aed22f8a2e42c993c2d5358c7c46bf1305344c",
+            "2026-12-26T17:09:46.5873010Z Artifact download URL: https://github.com/2015141033-sun/more-itertools/actions/runs/51980336344/artifacts/17924562827"
+          ]
+        }
+      ]
+    },
+    {
+      "workflow": "Python package",
+      "run_id": 51980336313,
+      "run_number": 8,
+      "url": "https://github.com/2015141033-sun/more-itertools/actions/runs/51980336313",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 160715100236,
+          "name": "build (3.13)",
+          "conclusion": "cancelled",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Set up Python 3.13",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run tests",
+              "conclusion": "cancelled"
+            },
+            {
+              "number": 5,
+              "name": "Static checks",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Build docs with sphinx",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 7,
+              "name": "Build packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 8,
+              "name": "Upload packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 15,
+              "name": "Post Set up Python 3.13",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160715100482,
+          "name": "build (3.12)",
+          "conclusion": "cancelled",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Set up Python 3.12",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run tests",
+              "conclusion": "cancelled"
+            },
+            {
+              "number": 5,
+              "name": "Static checks",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Build docs with sphinx",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 7,
+              "name": "Build packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 8,
+              "name": "Upload packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 15,
+              "name": "Post Set up Python 3.12",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160715100493,
+          "name": "build (3.10)",
+          "conclusion": "cancelled",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Set up Python 3.10",
+              "conclusion": "cancelled"
+            },
+            {
+              "number": 4,
+              "name": "Run tests",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 5,
+              "name": "Static checks",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Build docs with sphinx",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 7,
+              "name": "Build packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 8,
+              "name": "Upload packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 15,
+              "name": "Post Set up Python 3.10",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160715100507,
+          "name": "build (3.11)",
+          "conclusion": "cancelled",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Set up Python 3.11",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run tests",
+              "conclusion": "cancelled"
+            },
+            {
+              "number": 5,
+              "name": "Static checks",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Build docs with sphinx",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 7,
+              "name": "Build packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 8,
+              "name": "Upload packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 15,
+              "name": "Post Set up Python 3.11",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 160715100591,
+          "name": "build (3.14.0-rc.2)",
+          "conclusion": "failure",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Set up Python 3.14.0-rc.2",
+              "conclusion": "failure"
+            },
+            {
+              "number": 4,
+              "name": "Run tests",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 5,
+              "name": "Static checks",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Build docs with sphinx",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 7,
+              "name": "Build packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 8,
+              "name": "Upload packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 15,
+              "name": "Post Set up Python 3.14.0-rc.2",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ],
+          "log_extract": [
+            "2026-12-26T17:09:32.8092463Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +eddac83e362e407c0ebc7eb8f02ff599c1507f9c:refs/remotes/origin/course/part3",
+            "2026-12-26T17:09:33.1128630Z  * [new ref]         eddac83e362e407c0ebc7eb8f02ff599c1507f9c -> origin/course/part3",
+            "2026-12-26T17:09:33.1471423Z [command]/usr/bin/git log -1 --format=%H",
+            "2026-12-26T17:09:33.1494516Z eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+            "2026-12-26T17:09:34.5633868Z ##[error]The version '3.14.0-rc.2' with architecture 'x64' was not found for Ubuntu 26.04."
+          ]
+        },
+        {
+          "id": 160715100631,
+          "name": "build (pypy-3.10)",
+          "conclusion": "cancelled",
+          "steps": [
+            {
+              "number": 1,
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "number": 2,
+              "name": "Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 3,
+              "name": "Set up Python pypy-3.10",
+              "conclusion": "success"
+            },
+            {
+              "number": 4,
+              "name": "Run tests",
+              "conclusion": "cancelled"
+            },
+            {
+              "number": 5,
+              "name": "Static checks",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 6,
+              "name": "Build docs with sphinx",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 7,
+              "name": "Build packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 8,
+              "name": "Upload packages",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 15,
+              "name": "Post Set up Python pypy-3.10",
+              "conclusion": "skipped"
+            },
+            {
+              "number": 16,
+              "name": "Post Run actions/checkout@v4",
+              "conclusion": "success"
+            },
+            {
+              "number": 17,
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17925035153,
+      "name": "course-codex-51980336344-1",
+      "size_in_bytes": 75377,
+      "url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/artifacts/17925035153",
+      "archive_download_url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/artifacts/17925035153/zip",
+      "expired": false,
+      "created_at": "2026-12-26T17:09:59Z",
+      "expires_at": "2027-03-26T17:09:23Z",
+      "updated_at": "2026-12-26T17:09:59Z",
+      "digest": "sha256:37dcf9eb53b1b1cd933cedc61d40f5972610410e4910d84b38fd2150d05325d1",
+      "workflow_run": {
+        "id": 51980336344,
+        "repository_id": 1511054720,
+        "head_repository_id": 1511054720,
+        "head_branch": "course/part3",
+        "head_sha": "eddac83e362e407c0ebc7eb8f02ff599c1507f9c"
+      }
+    },
+    {
+      "id": 17924562827,
+      "name": "course-deepseek-51980336344-1",
+      "size_in_bytes": 34615,
+      "url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/artifacts/17924562827",
+      "archive_download_url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/artifacts/17924562827/zip",
+      "expired": false,
+      "created_at": "2026-12-26T17:09:46Z",
+      "expires_at": "2027-03-26T17:09:23Z",
+      "updated_at": "2026-12-26T17:09:46Z",
+      "digest": "sha256:566c9c4959a7de8ea91e7e7713aed22f8a2e42c993c2d5358c7c46bf1305344c",
+      "workflow_run": {
+        "id": 51980336344,
+        "repository_id": 1511054720,
+        "head_repository_id": 1511054720,
+        "head_branch": "course/part3",
+        "head_sha": "eddac83e362e407c0ebc7eb8f02ff599c1507f9c"
+      }
+    }
+  ]
+}

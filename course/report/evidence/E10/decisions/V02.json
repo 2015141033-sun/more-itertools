@@ -1,0 +1,8 @@
+{
+  "target": "7c3c3ef82e31eeabfa65cbde407b023ba28f4f42",
+  "review_sha256": "932769055a3b07415970ecce1994d479a851a2e8645d374a5f0dd8e19b573808",
+  "reviewer": "李斯",
+  "at": "2026-12-27T01:03:28+08:00",
+  "decision": "BLOCK",
+  "reason": "more_itertools/more.py 第 2351 行。负步幅切片将规范化终点 −1 截为 0，使省略终点的倒序切片漏掉下标 0。应保留切片规范化后的边界。输入 list(numeric_range(5)[::-1])，预期 [4, 3, 2, 1, 0]，目标提交实测 [4, 3, 2, 1]。回归测试 R01、R03、R04、R07、R11、R19 失败。"
+}

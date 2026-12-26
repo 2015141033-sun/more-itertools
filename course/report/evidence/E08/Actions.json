@@ -1,0 +1,449 @@
+[
+  {
+    "run_id": 51946771741,
+    "url": "https://github.com/2015141033-sun/more-itertools/actions/runs/51946771741",
+    "jobs": [
+      {
+        "id": 160609411707,
+        "name": "development (deepseek)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "导入开发集并验证门禁",
+            "conclusion": "success"
+          },
+          {
+            "name": "重跑开发集并核对审查证据",
+            "conclusion": "success"
+          },
+          {
+            "name": "识别正式实验使用的后端",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "在对应后端复验正式配对实验",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "extract": [
+          "2026-12-26T12:20:04.3140334Z Ran 19 tests in 0.381s",
+          "2026-12-26T12:20:10.0430556Z deepseek 9 份审查证据有效。实际状态 ['BLOCK', 'PASS'] 自检成功不代表全部允许合并。"
+        ]
+      },
+      {
+        "id": 160609412118,
+        "name": "development (codex)",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "导入开发集并验证门禁",
+            "conclusion": "success"
+          },
+          {
+            "name": "重跑开发集并核对审查证据",
+            "conclusion": "success"
+          },
+          {
+            "name": "识别正式实验使用的后端",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "在对应后端复验正式配对实验",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "extract": [
+          "2026-12-26T12:20:12.6903115Z Ran 19 tests in 0.474s",
+          "2026-12-26T12:20:19.6370706Z codex 9 份审查证据有效。实际状态 ['BLOCK', 'PASS', 'REVIEW'] 自检成功不代表全部允许合并。"
+        ]
+      }
+    ],
+    "workflow": "Numeric range review",
+    "commit_sha": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+    "conclusion": "success"
+  },
+  {
+    "run_id": 51946771718,
+    "url": "https://github.com/2015141033-sun/more-itertools/actions/runs/51946771718",
+    "jobs": [
+      {
+        "id": 160609411778,
+        "name": "build (3.14.0-rc.2)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Set up Python 3.14.0-rc.2",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Run tests",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Static checks",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build docs with sphinx",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Set up Python 3.14.0-rc.2",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "extract": [
+          "2026-12-26T12:19:57.1299839Z ##[error]The version '3.14.0-rc.2' with architecture 'x64' was not found for Ubuntu 26.04."
+        ]
+      },
+      {
+        "id": 160609412017,
+        "name": "build (pypy-3.10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Set up Python pypy-3.10",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run tests",
+            "conclusion": "cancelled"
+          },
+          {
+            "name": "Static checks",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build docs with sphinx",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Set up Python pypy-3.10",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 160609412045,
+        "name": "build (3.11)",
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160609412066,
+        "name": "build (3.12)",
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160609412095,
+        "name": "build (3.10)",
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160609412209,
+        "name": "build (3.13)",
+        "status": "completed",
+        "conclusion": "cancelled"
+      }
+    ],
+    "workflow": "Python package",
+    "commit_sha": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+    "conclusion": "failure"
+  },
+  {
+    "run_id": 51946771797,
+    "url": "https://github.com/2015141033-sun/more-itertools/actions/runs/51946771797",
+    "jobs": [
+      {
+        "id": 160609411590,
+        "name": "build (3.14.0-rc.2)",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Set up Python 3.14.0-rc.2",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Run tests",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Static checks",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build docs with sphinx",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Set up Python 3.14.0-rc.2",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "extract": [
+          "2026-12-26T12:19:58.5651663Z ##[error]The version '3.14.0-rc.2' with architecture 'x64' was not found for Ubuntu 26.04."
+        ]
+      },
+      {
+        "id": 160609411760,
+        "name": "build (3.10)",
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160609411842,
+        "name": "build (pypy-3.10)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Set up Python pypy-3.10",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run tests",
+            "conclusion": "cancelled"
+          },
+          {
+            "name": "Static checks",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build docs with sphinx",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Set up Python pypy-3.10",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 160609411871,
+        "name": "build (3.12)",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Set up Python 3.12",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run tests",
+            "conclusion": "cancelled"
+          },
+          {
+            "name": "Static checks",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build docs with sphinx",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Build packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Upload packages",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Set up Python 3.12",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 160609411881,
+        "name": "build (3.13)",
+        "status": "completed",
+        "conclusion": "cancelled"
+      },
+      {
+        "id": 160609411888,
+        "name": "build (3.11)",
+        "status": "completed",
+        "conclusion": "cancelled"
+      }
+    ],
+    "workflow": "Python package",
+    "commit_sha": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+    "conclusion": "failure"
+  }
+]

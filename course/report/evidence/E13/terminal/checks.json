@@ -1,0 +1,268 @@
+{
+  "checked_utc": "2026-12-26T22:31:13.315519+00:00",
+  "python": "3.14.10",
+  "runner": "eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+  "data": "eddac83e362e407c0ebc7eb8f02ff599c1507f9c",
+  "freeze": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+  "mode": "offline-ui-checks",
+  "original_cases": {
+    "D01": {
+      "target": "531188650a16ec32a2480965a0ad794da9848223",
+      "baseline": "PASS",
+      "raw": "PASS",
+      "final": "PASS",
+      "review_sha256": "431fc52a5522c0bc020b31a751bea46c2d05207186d2e38d04641ac5d4c026e7",
+      "upstream": 19,
+      "regression": 20
+    },
+    "D02": {
+      "target": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+      "baseline": "PASS",
+      "raw": "BLOCK",
+      "final": "BLOCK",
+      "review_sha256": "538fd49ea2b37d95e71baca4ad74fdab925d0dea73ad398f31191ebd138c99bb",
+      "upstream": 19,
+      "regression": 18,
+      "failures": [
+        "R06",
+        "R08"
+      ]
+    },
+    "D03": {
+      "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+      "baseline": "BLOCK",
+      "raw": "BLOCK",
+      "final": "BLOCK",
+      "review_sha256": "8f655402dbe6bebf8004e76416055285187cae4adf84aa73f80f29b86d7ca8d0",
+      "upstream": 18,
+      "regression": 18,
+      "failures": [
+        "R16",
+        "R17"
+      ]
+    }
+  },
+  "controls": {
+    "D02_matched": "BLOCK",
+    "D02_target": "ERROR",
+    "D02_review_sha256": "ERROR",
+    "D01_wrong_receipt": {
+      "agent_valid": false,
+      "raw": "REVIEW",
+      "scored": false
+    }
+  },
+  "steps": [
+    {
+      "name": "D01-unittest",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.test_more.NumericRangeTests"
+      ],
+      "cwd": "isolated D01",
+      "exit_code": 0
+    },
+    {
+      "name": "D01-replay",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "D01",
+        "--provider",
+        "codex",
+        "--replay",
+        "course/formal/receipts",
+        "--frozen",
+        "--out",
+        "<TEMP>\\D01-replay"
+      ],
+      "cwd": "repository",
+      "exit_code": 0
+    },
+    {
+      "name": "D02-unittest",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.test_more.NumericRangeTests"
+      ],
+      "cwd": "isolated D02",
+      "exit_code": 0
+    },
+    {
+      "name": "D02-replay",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "D02",
+        "--provider",
+        "codex",
+        "--replay",
+        "course/formal/receipts",
+        "--frozen",
+        "--out",
+        "<TEMP>\\D02-replay"
+      ],
+      "cwd": "repository",
+      "exit_code": 1
+    },
+    {
+      "name": "D02-regression",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "--test",
+        "regression",
+        "--sha",
+        "d0ad0879e78ecc96ca90a0a647348332cbec1f08"
+      ],
+      "cwd": "repository",
+      "exit_code": 1
+    },
+    {
+      "name": "D03-unittest",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "tests.test_more.NumericRangeTests"
+      ],
+      "cwd": "isolated D03",
+      "exit_code": 1
+    },
+    {
+      "name": "D03-replay",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "D03",
+        "--provider",
+        "codex",
+        "--replay",
+        "course/formal/receipts",
+        "--frozen",
+        "--out",
+        "<TEMP>\\D03-replay"
+      ],
+      "cwd": "repository",
+      "exit_code": 1
+    },
+    {
+      "name": "D03-regression",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "--test",
+        "regression",
+        "--sha",
+        "fb1d18d438c3e70f230e2bc36ceaac8058113299"
+      ],
+      "cwd": "repository",
+      "exit_code": 1
+    },
+    {
+      "name": "D02-matched",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "D02",
+        "--provider",
+        "codex",
+        "--replay",
+        "course/formal/receipts",
+        "--frozen",
+        "--human",
+        "<TEMP>\\input.json",
+        "--out",
+        "<TEMP>\\D02-matched"
+      ],
+      "cwd": "repository",
+      "exit_code": 1
+    },
+    {
+      "name": "D02-target",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "D02",
+        "--provider",
+        "codex",
+        "--replay",
+        "course/formal/receipts",
+        "--frozen",
+        "--human",
+        "<TEMP>\\input.json",
+        "--out",
+        "<TEMP>\\D02-target"
+      ],
+      "cwd": "repository",
+      "exit_code": 2
+    },
+    {
+      "name": "D02-review_sha256",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "D02",
+        "--provider",
+        "codex",
+        "--replay",
+        "course/formal/receipts",
+        "--frozen",
+        "--human",
+        "<TEMP>\\input.json",
+        "--out",
+        "<TEMP>\\D02-review_sha256"
+      ],
+      "cwd": "repository",
+      "exit_code": 2
+    },
+    {
+      "name": "D01-wrong-receipt",
+      "command": [
+        "python",
+        "-B",
+        "course/run.py",
+        "D01",
+        "--provider",
+        "codex",
+        "--replay",
+        "<TEMP>\\wrong",
+        "--frozen",
+        "--out",
+        "<TEMP>\\invalid"
+      ],
+      "cwd": "repository",
+      "exit_code": 1
+    }
+  ],
+  "sha256": {
+    "D01-replay.log": "2c6b865e501a791aa59f5328e463355f65560060c49a929be65eedbdbe3647c4",
+    "D01-unittest.log": "989f9a1dd82334378e3bbd7dd99f279e814585c68915e020b3bbce98b4db83c5",
+    "D01-wrong-receipt.log": "29d946492c393a0807b4c74454ca4297fbe3095b3218a2341554b0cc412a4602",
+    "D02-matched.log": "700eeb8e1347ddbfc7fe2bb0e44319c98fc84ad44ae9dde7d1bc22db0ed40f86",
+    "D02-regression.log": "ca4ffcaf7cfa64587edd490a84af364492a10b56d00c62d0c3a3ce7b2e244c1b",
+    "D02-replay.log": "167d72f61a413abf5e0b8912c49910e38cc7d65325dde7d15c7ed3d7e012251c",
+    "D02-review_sha256.log": "542d43b3ad9af89844b1a4b8baba8cc168c12b648697945617192299c7f133df",
+    "D02-target.log": "542d43b3ad9af89844b1a4b8baba8cc168c12b648697945617192299c7f133df",
+    "D02-unittest.log": "989f9a1dd82334378e3bbd7dd99f279e814585c68915e020b3bbce98b4db83c5",
+    "D03-regression.log": "e9eb8c415c89491c1fe937efd3a1f8233a9ee513a41a8080a2bdb9cc3cf89bc1",
+    "D03-replay.log": "561da1e0a9ce5f8441a7c76ad277f0400b6d8691fa32f9af90bbb3bfbc3f5988",
+    "D03-unittest.log": "2082a06bb08fa133c346df4b8cd6ce7d8e2d022133b58ae53f51bebd6f18cc45",
+    "pending-D02.json": "e6ab8e55659f537060f280ffcdb7e230341eeec25ef321e7ecc85f08e4863ddb"
+  }
+}

@@ -1,0 +1,341 @@
+{
+  "id": "D03",
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.180.0",
+    "source_sha256": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+    "prompt_sha256": "07d50008fb30ed0d3698e9b1f88056b26a072ff80dff3dc48cb179f2a60534b6",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "version": "decimal-empty/1.0",
+  "mode": "offline-dev-only",
+  "historical_baseline": "BLOCK",
+  "tests": {
+    "upstream": {
+      "total": 19,
+      "skipped": 0,
+      "failures": {
+        "tests.test_more.NumericRangeTests.test_reversed": "+ [2.4, 3.9, 5.4, 6.9, 8.4]"
+      },
+      "passed": 18,
+      "reverse_slice": [
+        8,
+        6,
+        4,
+        2,
+        0
+      ],
+      "empty_reverse": [],
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+      "suite": "upstream",
+      "source": "git",
+      "hashes": {
+        "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+        "more_itertools/more.py": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+        "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_more.py": "05b32af369bd258e41a4e7f08ddfedc8e7b5b745542dc8728f4c1d0bca911cb4"
+      },
+      "status": "FAIL",
+      "seconds": 0.5824,
+      "command": "python -B course/run.py --test upstream --sha fb1d18d438c3e70f230e2bc36ceaac8058113299"
+    },
+    "regression": {
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+      "source": "git",
+      "suite": "numeric-range/1.0",
+      "python": "3.14.10",
+      "hashes": {
+        "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+        "more_itertools/more.py": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+        "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+      },
+      "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+      "passed": 18,
+      "total": 20,
+      "status": "FAIL",
+      "cases": [
+        {
+          "id": "R01",
+          "args": "(0, 10, 2)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[8, 6, 4, 2, 0]",
+          "actual": "[8, 6, 4, 2, 0]",
+          "passed": true
+        },
+        {
+          "id": "R02",
+          "args": "(0,)",
+          "operation": "reversed",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R03",
+          "args": "(10, 0, -2)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[2, 4, 6, 8, 10]",
+          "actual": "[2, 4, 6, 8, 10]",
+          "passed": true
+        },
+        {
+          "id": "R04",
+          "args": "(1, 10, 3)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[7, 4, 1]",
+          "actual": "[7, 4, 1]",
+          "passed": true
+        },
+        {
+          "id": "R05",
+          "args": "(1, 12, 2)",
+          "operation": "slice(None, None, -2)",
+          "expected": "[11, 7, 3]",
+          "actual": "[11, 7, 3]",
+          "passed": true
+        },
+        {
+          "id": "R06",
+          "args": "(12, 1, -2)",
+          "operation": "slice(4, 0, -2)",
+          "expected": "[4, 8]",
+          "actual": "[4, 8]",
+          "passed": true
+        },
+        {
+          "id": "R07",
+          "args": "(7,)",
+          "operation": "slice(0, None, -1)",
+          "expected": "[0]",
+          "actual": "[0]",
+          "passed": true
+        },
+        {
+          "id": "R08",
+          "args": "(7,)",
+          "operation": "slice(None, 0, -1)",
+          "expected": "[6, 5, 4, 3, 2, 1]",
+          "actual": "[6, 5, 4, 3, 2, 1]",
+          "passed": true
+        },
+        {
+          "id": "R09",
+          "args": "(7,)",
+          "operation": "slice(None, -1, -1)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R10",
+          "args": "(7,)",
+          "operation": "slice(-2, -6, -1)",
+          "expected": "[5, 4, 3, 2]",
+          "actual": "[5, 4, 3, 2]",
+          "passed": true
+        },
+        {
+          "id": "R11",
+          "args": "(7,)",
+          "operation": "slice(80, -80, -2)",
+          "expected": "[6, 4, 2, 0]",
+          "actual": "[6, 4, 2, 0]",
+          "passed": true
+        },
+        {
+          "id": "R12",
+          "args": "(4, 4)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R13",
+          "args": "(8, 3, 1)",
+          "operation": "reversed",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R14",
+          "args": "(0, 5, -1)",
+          "operation": "reversed",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R15",
+          "args": "(0, 1)",
+          "operation": "reversed",
+          "expected": "[0]",
+          "actual": "[0]",
+          "passed": true
+        },
+        {
+          "id": "R16",
+          "args": "(-5, 8, 3)",
+          "operation": "reversed",
+          "expected": "[7, 4, 1, -2, -5]",
+          "actual": "[5, 2, -1, -4, -7]",
+          "passed": false
+        },
+        {
+          "id": "R17",
+          "args": "(9, -4, -3)",
+          "operation": "reversed",
+          "expected": "[-3, 0, 3, 6, 9]",
+          "actual": "[-1, 2, 5, 8, 11]",
+          "passed": false
+        },
+        {
+          "id": "R18",
+          "args": "(0, 10, 2)",
+          "operation": "slice(1, 4, 2)",
+          "expected": "[2, 6]",
+          "actual": "[2, 6]",
+          "passed": true
+        },
+        {
+          "id": "R19",
+          "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+          "operation": "slice(None, None, -2)",
+          "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+          "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+          "passed": true
+        },
+        {
+          "id": "R20",
+          "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+          "operation": "reversed",
+          "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+          "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+          "passed": true
+        }
+      ],
+      "seconds": 0.3639,
+      "command": "python -B course/run.py --test regression --sha fb1d18d438c3e70f230e2bc36ceaac8058113299"
+    }
+  },
+  "review": {
+    "summary": "发现 1 项新增的 NR02 高置信度缺陷，端点不能整除时倒序取值错误。空序列处理等价，切片逻辑未变更，未发现新增 NR01 缺陷。结论基于源码手算，未运行测试，建议人工复核。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2407,
+        "kind": "NR02",
+        "severity": "high",
+        "evidence": "倒序起点直接取 self._stop - self._step，端点不能整除时该值并非原序列末项。手算 list(reversed(numeric_range(0, 5, 2)))，预期 [4, 2, 0]，实际 [3, 1, -1]。降序 numeric_range(5, 0, -2) 倒序预期 [1, 3, 5]，实际 [2, 4, 6]。单元素 numeric_range(0, 1, 2) 倒序预期 [0]，实际 [-1]。原实现通过 _get_by_index(-1) 正确取得末项。",
+        "verify": "分别使用上述升序、降序和单元素输入，断言 list(reversed(r)) == list(r)[::-1]，并补充精确 Decimal、Fraction 的非整除端点用例，以及空序列和端点整除的对照用例。"
+      }
+    ]
+  },
+  "before": {
+    "agent_valid": true,
+    "raw": "BLOCK",
+    "final": "BLOCK",
+    "reasons": [
+      "upstream 测试失败",
+      "regression 测试失败",
+      "AI 报告了风险，需人工确认"
+    ],
+    "review_sha256": "8f655402dbe6bebf8004e76416055285187cae4adf84aa73f80f29b86d7ca8d0",
+    "human": null
+  },
+  "supplemental": {
+    "version": "decimal-empty/1.0",
+    "context": {
+      "prec": 28,
+      "Emax": 999999,
+      "Emin": -999999,
+      "rounding": "ROUND_HALF_EVEN",
+      "overflow_trap": true
+    },
+    "cases": [
+      {
+        "id": "S01",
+        "args": [
+          "-9E+999999",
+          "-9E+999999",
+          "9E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S02",
+        "args": [
+          "9E+999999",
+          "9E+999999",
+          "-9E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S03",
+        "args": [
+          "-5E+999999",
+          "-5E+999999",
+          "5E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S04",
+        "args": [
+          "5E+999999",
+          "5E+999999",
+          "-5E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S05",
+        "args": [
+          "-4E+999999",
+          "-4E+999999",
+          "4E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S06",
+        "args": [
+          "4E+999999",
+          "4E+999999",
+          "-4E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      }
+    ],
+    "source_sha256": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+    "process_seconds": 0.110089
+  },
+  "after": "BLOCK"
+}

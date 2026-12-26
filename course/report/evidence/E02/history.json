@@ -1,0 +1,99 @@
+{
+  "python": "3.14.10",
+  "runs": [
+    {
+      "pr": "1128",
+      "original": {
+        "code": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+        "tests": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+        "total": 18,
+        "skipped": 0,
+        "failures": {},
+        "passed": 18,
+        "reverse_slice": [],
+        "empty_reverse": "IndexError"
+      },
+      "exposed": {
+        "code": "1c21c3ae9c7991b73044fe16807b70d1cac61e0b",
+        "tests": "3bbe636e23bdfa359d80e6851e0c37abbc860d4c",
+        "total": 18,
+        "skipped": 0,
+        "failures": {
+          "tests.test_more.NumericRangeTests.test_get_item_by_slice": "AssertionError: numeric_range(2.0, 12.0, 2.0) != numeric_range(10.0, 0.0, 2.0)"
+        },
+        "passed": 17,
+        "reverse_slice": [],
+        "empty_reverse": "IndexError"
+      },
+      "fixed": {
+        "code": "3bbe636e23bdfa359d80e6851e0c37abbc860d4c",
+        "tests": "3bbe636e23bdfa359d80e6851e0c37abbc860d4c",
+        "total": 18,
+        "skipped": 0,
+        "failures": {},
+        "passed": 18,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": "IndexError"
+      }
+    },
+    {
+      "pr": "1153",
+      "original": {
+        "code": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+        "tests": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+        "total": 18,
+        "skipped": 0,
+        "failures": {},
+        "passed": 18,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": "IndexError"
+      },
+      "exposed": {
+        "code": "247e15b3a489d5805375c95dfa79486c9bd0eb1b",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {
+          "tests.test_more.NumericRangeTests.test_empty_reversed": "IndexError: numeric range object index out of range"
+        },
+        "passed": 18,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": "IndexError"
+      },
+      "fixed": {
+        "code": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "tests": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "total": 19,
+        "skipped": 0,
+        "failures": {},
+        "passed": 19,
+        "reverse_slice": [
+          8,
+          6,
+          4,
+          2,
+          0
+        ],
+        "empty_reverse": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "locked_at": "2026-12-27T00:52:09+08:00",
+  "freeze_tag": "course/part3-freeze-v1",
+  "runner": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+  "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+  "labels_sha256": "0c1d2c01bd57b636ae08618cced4947ef43c9aebf061664379e62fe588a6e412",
+  "counts": {
+    "dev": {
+      "PASS": 4,
+      "BLOCK": 5
+    },
+    "holdout": {
+      "PASS": 2,
+      "BLOCK": 2
+    },
+    "all": {
+      "PASS": 6,
+      "BLOCK": 7
+    }
+  },
+  "holdout_agreement": 4,
+  "holdout_disagreements": [],
+  "distinct_targets": 13,
+  "distinct_trees": 12,
+  "same_tree_groups": [
+    [
+      "D09",
+      "V01"
+    ]
+  ],
+  "scope": "按冻结协议保留全部 13 个提交。D09 与 V01 对应同一代码变更，V01 与开发集重叠。",
+  "review_basis": "复核判断参考了模型分析及实测结果。原始初标在个人复核表导出后核对。",
+  "files_sha256": {
+    "V01-V04_原始初标.json": "5f6b70989d99f2fa7d3abcf22e0ad4220847a590e87a0dda72b1252e2a077ac9",
+    "V01-V04_交叉复核与最终结论.csv": "3e15ae128e95cb742fc0af724a3d13ec755c05fd7fbc67d580e58e3f18c90641",
+    "labels.csv": "0c1d2c01bd57b636ae08618cced4947ef43c9aebf061664379e62fe588a6e412",
+    "V01-V04_独立复核.csv": "7f18dc210a4b378dadcc19656f4ea27b6aa72d27becde28ea290ae06aeb4ea6a",
+    "../C阶段一/dev_labels.csv": "b5cb7f87d70bbc704b4cfffda717baf7a1cebd13705ec88ce27dbececda99e88",
+    "../C阶段一/D01-D09_交叉复核与最终结论.csv": "8e77446f069f05416f409ef3f93076477c137917e959b9b64a80ba2aa1155f93"
+  }
+}
