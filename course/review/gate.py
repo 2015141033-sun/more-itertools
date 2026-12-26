@@ -1,5 +1,6 @@
 """课程门禁。所有原始判断先保留，再处理人工决定。"""
 import json
+from datetime import datetime
 import time
 
 import agent
@@ -72,6 +73,8 @@ def decide(binding, changed, reports, receipt, human=None):
                 or human["decision"] not in ("PASS", "BLOCK")
                 or not all(isinstance(human[k], str) and human[k].strip() for k in ("reviewer", "reason", "at"))):
             raise ValueError("人工决定缺失字段或与当前审查不符")
+        if datetime.fromisoformat(human["at"]).tzinfo is None:
+            raise ValueError("复核时间须包含时区")
         if raw == "REVIEW" or human["decision"] == "BLOCK":
             final = human["decision"]
     return dict(agent_valid=valid, raw=raw, final=final, reasons=reasons, review_sha256=key, human=human)

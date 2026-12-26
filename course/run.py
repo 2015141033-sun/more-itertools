@@ -36,7 +36,12 @@ def run(row, args):
     record = dict(id=name, binding=binding, file=agent.FILE, lines=sorted(changed),
                   started=datetime.now(timezone.utc).isoformat(), python=platform.python_version(),
                   system=platform.platform(), runner=check.git("rev-parse", "HEAD").decode().strip(),
-                  mode="live" if args.live else "replay", ci=os.getenv("GITHUB_RUN_ID", "local"))
+                  mode="live" if args.live else "replay", ci=os.getenv("GITHUB_RUN_ID", "local"),
+                  attempt=os.getenv("GITHUB_RUN_ATTEMPT"), rule_files={
+                      p.name: check.digest(p.read_text(encoding="utf8").encode())
+                      for p in [Path(__file__), Path(agent.__file__), Path(gate.__file__),
+                                Path(check.__file__), check.HERE / "worker.py", check.HERE / "cases.py",
+                                agent.ROOT / "SKILL.md"]})
     base = gate.tests(sha, "upstream")
     gate.verify(base, binding, "upstream")
     record["baseline"] = dict(raw="PASS" if base["status"] == "PASS" else "BLOCK",
@@ -54,6 +59,10 @@ def run(row, args):
         receipt = read(path) if path.exists() else {"error": "无审查记录"}
     human = read(args.human) if args.human else None
     decision = gate.decide(binding, changed, reports, receipt, human)
+    if decision["agent_valid"] and receipt["review"]["findings"] and not human:
+        save(args.out / "pending" / (name + ".json"),
+             dict(target=sha, review_sha256=decision["review_sha256"], reviewer="",
+                  at="", decision="", reason=""))
     record["improved"] = dict(**decision, **reports, agent=receipt,
                               seconds=round(time.monotonic()-start, 4))
     return record
@@ -65,6 +74,7 @@ def summary(data):
     icon = {"PASS": "🟢", "BLOCK": "🔴", "REVIEW": "🟡"}[a["final"]]
     lines = [f"### {icon} {data['id']} · {a['final']} · {b['rule']} · {data['mode']}",
              f"基线判断 {g['raw']} ｜ 自动判断 {a['raw']} ｜ 原测试 {a['upstream']['passed']}/19 ｜ 回归 {r['passed']}/20",
+             f"基线 `{b['base']}` ｜ AI 证据{'有效' if a['agent_valid'] else '无效'}",
              f"目标 `{b['target']}` ｜ 变更 `{data['file']}`",
              *a["reasons"]]
     for case in r["cases"]:
@@ -76,6 +86,8 @@ def summary(data):
         lines.append(f"- {item['kind']} · {item['severity']} · L{item['line']} {item['evidence']} 建议：{item['verify']}")
     if a["human"]:
         lines.append(f"复核人 {a['human']['reviewer']} · {a['human']['decision']} · {a['human']['reason']}")
+    elif review.get("findings"):
+        lines.append(f"请对照源码和反例填写 `pending/{data['id']}.json`。人工放行不能覆盖失败测试。")
     lines.append(f"复验测试 `{r['command']}`")
     return "\n\n".join(lines) + "\n\n"
 
@@ -99,18 +111,18 @@ def main():
         return int(report["status"] != "PASS")
     if args.test or args.sha:
         p.error("--test 和 --sha 必须同时指定")
-    ids = args.ids or [f"D{i:02}" for i in range(1, 9)]
+    ids = args.ids or [f"D{i:02}" for i in range(1, 10)]
     if len(set(ids)) != len(ids) or (args.human and len(ids) != 1):
         p.error("样例不能重复，人工决定只适用于单个样例")
     if args.out.exists():
         p.error("输出目录已存在，请指定新的 --out")
     for name in ids:
-        if not re.fullmatch("D0[1-8]|V0[1-4]" if args.frozen else "D0[1-8]", name):
+        if not re.fullmatch("D0[1-9]|V0[1-4]" if args.frozen else "D0[1-9]", name):
             p.error("样例无效或留出集尚未启用")
     code = 0
     for name in ids:
         try:
-            group = "dev" if name.startswith("D") else "holdout"
+            group = "review/extra" if name == "D09" else "dev" if name.startswith("D") else "holdout"
             row, = [r for r in check.load_json(group + "/index.json") if r["id"] == name]
             data = run(row, args)
             message = summary(data)

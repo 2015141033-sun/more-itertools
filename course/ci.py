@@ -10,7 +10,7 @@ if __name__ == "__main__":
     if main() == 2:
         sys.exit(2)
     states = set()
-    for i in range(1, 9):
+    for i in range(1, 10):
         name = f"D{i:02}"
         result = read(Path("course-output") / (name + ".json"))["improved"]
         if not result["agent_valid"]:
@@ -18,4 +18,4 @@ if __name__ == "__main__":
         states.add(result["raw"])
     if states != {"PASS", "BLOCK", "REVIEW"}:
         sys.exit("开发集回放未覆盖三种门禁状态")
-    print("8 份审查证据有效，已复现三种状态。课程自检成功不代表全部允许合并。")
+    print("9 份审查证据有效，已复现三种状态。课程自检成功不代表全部允许合并。")

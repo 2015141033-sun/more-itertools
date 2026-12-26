@@ -23,7 +23,9 @@ jobs:
         run: |
           git bundle verify course/dev/samples.bundle
           git fetch --no-tags course/dev/samples.bundle 'refs/heads/samples/*:refs/heads/samples/*'
+          git fetch --no-tags course/review/extra/samples.bundle 'refs/heads/samples/*:refs/heads/samples/*'
           python -B course/test_review.py
+          python -B course/probe.py
       - name: 重跑开发集并核对审查证据
         run: python -B course/ci.py
       - uses: actions/upload-artifact@v4
