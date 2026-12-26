@@ -1,0 +1,72 @@
+# B 部分 · numeric_range 审查与证据门禁
+
+**独立标注者请先停在这里。** 使用 A 的无答案包及补充样例 [D09](extra/D09.patch)，按一致的行为约定独立填写判断、反例或等价理由。交叉复核前不要阅读本页后文、审查记录或 Actions 摘要。检验集单独管理。不要把整个仓库交给模型。
+
+## 复验入口
+
+在团队 fork 的完整 Git 仓库根目录执行。首次使用可运行以下命令。已在 course/part2 分支时，从导入开发样例开始即可。仅运行可信的课程样例，独立子进程没有安全隔离作用。
+
+```sh
+git clone --branch course/part2 https://github.com/2015141033-sun/more-itertools.git
+cd more-itertools
+git fetch --no-tags course/dev/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
+git fetch --no-tags course/review/extra/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
+python -B course/test_review.py
+python -B course/run.py D01 --out pass-demo
+python -B course/run.py D02 --out block-demo
+python -B course/run.py D05 --out review-demo
+python -B course/probe.py
+```
+
+- D01 应通过。D02 的原测试 19/19，回归测试 18/20，R06 和 R08 显示多出一项。D05 两组测试都通过，AI 提出可复验风险。
+- 打开各输出目录的 summary.md，再按编号查看 JSON。退出码 0 允许放行，1 阻断或等候人工，2 配置或执行异常，禁止放行。重复执行须更换输出目录，防止覆盖历史证据。
+- 回放不需要模型密钥。每次重新加载目标 Git 代码运行两套流程，仅复用保存的 AI 审查。完整课程自检用 `python -B course/ci.py`，需要全新 course-output 目录。
+- 对应实现版本为 `3df7cfb055391a5933d1d9af41b56a399a822f49`，2026-12-26 15:48:56 +08:00。代码、Skill、测试、模型设置以该 Git 树为冻结候选，正式启用留出集前由团队确认并登记时间。上游固定为 more-itertools 11.0.2 的 `1806a75b836b9eff4a7885a96ece6183f5fb6409`。
+- 环境为 CPython 3.13.12、标准库、Git（Windows 实测 2.51.2），课程 CI 用 Ubuntu 24.04。在线审查另需 Node.js、`npm install -g @openai/codex@0.155.1`、`codex login` 和可调用 gpt-6.3-astra 的账号。用 `codex --version` 与 `codex login status` 核验。模型和推理强度固定为 gpt-6.3-astra / medium，使用本机认证及提供商配置。无权限时可回放，正式实验应使用同一有权限环境，切换模型须另立版本并重跑全部样例。不得提交凭证。
+
+## 数据如何流动
+
+1. 输入仅接受登记样例。每个目标必须是固定基线的直接子提交，唯一改动文件为 more_itertools/more.py，核对清单的完整提交号和源码 SHA-256。样例分支相互平行，不合并。目标代码只从 Git 读取。
+2. 基线组单独运行固定的 19 个 NumericRangeTests 方法，任一失败即 BLOCK。它模拟原有相关自动化测试对变更的判断。原项目完整构建、其他测试和人工维护者不在这个指标内。
+3. 改进组独立重跑 19 项，再运行 A 的 20 个回归用例，调用 [Agent](agent.py)。即使测试失败仍保留 AI 判断，以便分析贡献。CLI 在临时目录只读执行，输入是 [NR-1.0](SKILL.md)、零上下文 diff 和带行号的目标类。提示明确禁止调用工具。测试、初标、样例编号、历史结果均不拼入提示。模型输出受 JSON Schema 约束，逐条校验文件、新增行、类型、严重性、证据、验证建议。
+4. [门禁](gate.py) 检查 SHA、来源、测试版本、源文件摘要、明细和汇总。测试失败固定 BLOCK。测试通过但有发现或缺少有效 AI 证据则 REVIEW。缺失或过期的审查必须重跑；测试证据异常等 ERROR 一律停止放行。AI 无发现且测试通过才自动 PASS。记录绑定输入，能发现误用旧记录，不能防范有写权限的人恶意伪造。需审阅规则和证据文件的改动。
+5. [课程 CI](../../.github/workflows/course-review.yml) 在推送 course/part2 时通过只读权限检出代码，导入开发集，执行门禁测试、独立探针与 9 例回放。Actions 摘要显示逐例结论，Artifacts 保存 JSON、复核模板和摘要。全批 CI 成功表示证据齐全且覆盖三态；单个变更是否放行看该例 final 和 run.py 的退出码。这里未配置自动合并或仓库分支保护。GitHub 不接收本机 Codex 凭证。
+6. [首轮 8 例云端记录](https://github.com/2015141033-sun/more-itertools/actions/runs/51917385712)可查。同期[原仓库工作流](https://github.com/2015141033-sun/more-itertools/actions/runs/51917385666)在 Ubuntu 26.04 上找不到 Python 3.14.0-rc.2，未完成测试。此环境错误不计作样例缺陷。
+
+## 待人工复核与反馈
+
+复制 pending/D05.json，保留 target 和 review_sha256，填写 reviewer、at（带时区的 ISO 时间）、decision（PASS 或 BLOCK）和具体 reason。复核人应实际检查反例、明确适用范围。对本页的回放示例执行：
+
+```sh
+python -B course/run.py D05 --human decision.json --out checked-D05
+```
+
+对在线实验结果再加 `--replay formal/receipts`。新提交或新审查记录需要重新决定。人工批准不能覆盖测试失败。模型建议与人工判断分开保存，模板本身不算人工签字。正式结果保留原始目录，人工复核结果另存。
+
+**开发阶段的迭代案例**　D05 将 reversed 改为迭代逆向切片。两组测试均未覆盖空区间在极端有限 Decimal 下的额外运算。AI 指出切片仍要算起点；起点等于终点且为 -9E+999999，步长为 9E+999999 时，这步会越过默认 Decimal 最大指数。原实现遇空直接退出。B 新增 [双方向探针](../probe.py) 做独立复验。相同步长正负两种情况基线均得 []，D05 均抛 Overflow。修复建议是在构造倒序切片前先判断区间为空；D04 已有相似处理。探针验证反例并纳入课程自检，不参与 20 项回归计分，以免改变 A 的实验。AI 具有不确定性，正式运行可能得出不同意见。
+
+建议保留 D05 及初标，组员独立复核后按事先定义的范围裁定。若计入所有有限精确输入，建议将 D05 改判应阻断并记录理由；若难定则单列。补充 D09 仅替换空迭代器的构造，迭代值和终止行为等价，建议应通过。它与 A 的原 12 例分开登记，不改动 A 的文件。最终核实两类各至少 6 个、留出各至少 2 个，不能为了配平而调整判断。
+
+## 给 C 的正式实验流程
+
+1. 先完成独立标注、交叉复核与分歧记录。记录规则、测试、模型、输入范围、资源、Git 版本等冻结信息。确认冻结后才导入检验集并完成它的交叉复核。不要根据其结果调整规则。以下命令供这一阶段使用。
+2. 同一机器、同一账号、串行运行。在线试跑可用 `python -B course/run.py D02 --live --out pilot`。正式组以预先确认的样本清单为准，以下命令包括 13 例。若 D05 单列，在统计表中明确排除理由，保留原始记录。
+
+```sh
+git bundle verify course/holdout/samples.bundle
+git fetch --no-tags course/holdout/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
+python -B course/run.py D01 D02 D03 D04 D05 D06 D07 D08 D09 V01 V02 V03 V04 --frozen --live --out formal
+```
+
+3. 保存 formal 整个目录。每例的 baseline.raw 和 improved.raw 是两组原始判断，improved.final 是处理人工决定后的状态。自动流程把 REVIEW 和 BLOCK 都算拦截，另报 REVIEW 的比例。漏放率为应阻断中 PASS 的比例，误阻率为应通过中被拦截的比例。保留分子分母。ERROR 单独报告和排查，不能当作正确拦截。发现 agent_valid 为 false 要披露调用故障，保留原始轮次，按统一策略处理。
+4. 只统计 mode 为 live 的 baseline.seconds、improved.seconds 的中位数。前者计原测试，后者计两组测试、CLI 调用及门禁，不计人工等待、公共输入准备和 Actions 排队。两次测试均为独立进程，固定先基线后改进，缓存预热可能影响耗时。agent.seconds 仅为模型子进程耗时。回放用时不可代替在线成本。
+5. 逐例对照 improved.upstream、regression、agent.review.findings，区分原测试已发现、新测试独立发现及 AI 额外提示。binding、runner、rule_files、ci、attempt 对应证据来源。云端最终任务结论以 Actions 的 run ID 为准。正式复验用原命令去掉 --live，改加 --replay formal/receipts 和新的 --out。
+6. 此处交付的是开发期记录，人工签字、留出验证和正式统计由团队后续完成。报告需保留有效发现、难例、额外成本、适用范围和一次修正复验。小样本刻意构造，不能外推到整个仓库。
+
+## 体验评估素材
+
+| Nielsen 准则 | 基线痛点 | 改进和验收 |
+|---|---|---|
+| 系统状态可见 | 任务总状态无法表达哪些改动需人判断 | 打开 Actions 摘要即可按编号识别通过、阻断、待复核，文字配合颜色 |
+| 帮助识别、诊断和恢复错误 | 需从长日志中还原输入及错误位置 | D02 直接查看实际与期望、变更行、建议动作和可复制的单项测试命令 |
+| 错误预防 | 旧提交的测试或审查可能被误用 | 显示完整 SHA，对照版本摘要，替换证据后停止放行，复核模板预填目标和审查指纹 |
