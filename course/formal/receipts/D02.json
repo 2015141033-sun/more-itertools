@@ -1,0 +1,39 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.180.0",
+    "source_sha256": "488612682d62c2e55541b307cd219c9bc164bb4f45eac714daf1e4d00f07a87a",
+    "prompt_sha256": "71480cf0234c5ef557ab9bde1385104a8d96fb1fb8c970a56c4140d51d51fc53",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 13.857,
+  "review": {
+    "summary": "发现 1 项明确的 NR01 切片回归，建议人工复核。显式停止下标 0 被错误地视为省略边界，影响正向和反向切片。未发现本次变更新引入的 NR02 倒序缺陷。以下结论均基于源码手算。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2349,
+        "kind": "NR01",
+        "severity": "high",
+        "evidence": "key.stop or None 将显式的 0 转换为 None。令 r = numeric_range(5)，list(r[:0]) 预期为 []，实际为 [0, 1, 2, 3, 4]。list(r[:0:-1]) 预期为 [4, 3, 2, 1]，实际为 [4, 3, 2, 1, 0]。原实现直接调用 key.indices(self._len)，能够保留显式零边界。",
+        "verify": "恢复直接调用 key.indices(self._len)，对整数、精确 Decimal 和 Fraction 序列分别比较 list(r[s]) 与 list(r)[s]，覆盖 [:0]、[:0:-1]、[::2]、[4:0:-2]、负下标及越界裁剪，并检查空序列和单元素序列。"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 20902,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 310,
+    "reasoning_output_tokens": 0
+  },
+  "execution": {
+    "cli": "codex-cli 0.180.0",
+    "returncode": 0,
+    "event_matches_output": true
+  }
+}

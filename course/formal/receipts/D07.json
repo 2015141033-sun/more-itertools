@@ -1,0 +1,39 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.180.0",
+    "source_sha256": "62d217ec659634560669e224d2a51e46aae985c4a6f1468e49b81efbf49c38d2",
+    "prompt_sha256": "d8b4c0806563d5e897f66713d654946a4401166920b208c4ccac1d14fe98cdf5",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 15.752,
+  "review": {
+    "summary": "发现 1 项高置信度 NR02 回归，步幅方向与端点顺序不匹配的空序列在反向迭代时会抛出 IndexError。切片逻辑未变，未发现新增 NR01 缺陷。结论基于源码手算，未运行测试，建议人工复核。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2405,
+        "kind": "NR02",
+        "severity": "high",
+        "evidence": "输入 r = numeric_range(5, 1, 1)，list(reversed(r)) 预期为 []，实际抛出 IndexError。第 2405 行仅判断起止值相等，遗漏了起止值不等但步幅方向相反的空序列。此时 _len 为 0，第 2407 行调用 _get_by_index(-1)，负下标加上长度后仍为 -1，触发第 2433 行异常。原实现会捕获该异常并返回空迭代器。numeric_range(1, 5, -1) 同样受影响。",
+        "verify": "分别使用 numeric_range(5, 1, 1) 和 numeric_range(1, 5, -1)，验证 list(reversed(r)) == list(r)[::-1] == [] 且不抛出异常。补充等端点空序列、单元素序列及端点不能整除的升降序用例，并覆盖精确 Decimal 和 Fraction 参数。"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 20883,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 341,
+    "reasoning_output_tokens": 0
+  },
+  "execution": {
+    "cli": "codex-cli 0.180.0",
+    "returncode": 0,
+    "event_matches_output": true
+  }
+}

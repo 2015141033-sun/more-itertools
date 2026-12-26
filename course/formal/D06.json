@@ -1,0 +1,327 @@
+{
+  "id": "D06",
+  "provider": "codex",
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.180.0",
+    "source_sha256": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+    "prompt_sha256": "b44efcbaee4554af180a44c69b9abd7e066946c07dc55e66fb94d64bfd8dc8cd",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "file": "more_itertools/more.py",
+  "lines": [
+    2350,
+    2351
+  ],
+  "started": "2026-12-26T16:55:15.560246+00:00",
+  "python": "3.14.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "runner": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+  "mode": "live",
+  "ci": "local",
+  "attempt": null,
+  "rule_files": {
+    "run.py": "ba987bbae9c170365bb8c40399fcb4e7d8eb19771930474ef77e302dc76e7e2a",
+    "agent.py": "1e9fe7298a7710a3bbd2d8c4efbff3affe7ee3fc30160633d0613cf68515e961",
+    "gate.py": "58f9cb5afe02134cf977785d6d675f8ecc092ce31f62f38efca06511f251638b",
+    "check.py": "91f02b482eaa443addb520ee969cec3284aee79061f47b6e00f0aa3a7d955cd8",
+    "worker.py": "bf308232ccf57dd47ed4eb108d99c2ebc68026b0fb7dd8f0989439d6a4cd0106",
+    "cases.py": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+    "SKILL.md": "ae3d697c8f458700c6f2059951216f4dde1ba8a709bdeef96e19af608ee6b17d"
+  },
+  "baseline": {
+    "raw": "PASS",
+    "seconds": 0.5931,
+    "upstream": {
+      "total": 19,
+      "skipped": 0,
+      "failures": {},
+      "passed": 19,
+      "reverse_slice": [
+        8,
+        6,
+        4,
+        2,
+        0
+      ],
+      "empty_reverse": [],
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+      "suite": "upstream",
+      "source": "git",
+      "hashes": {
+        "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+        "more_itertools/more.py": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+        "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_more.py": "05b32af369bd258e41a4e7f08ddfedc8e7b5b745542dc8728f4c1d0bca911cb4"
+      },
+      "status": "PASS",
+      "seconds": 0.5931,
+      "command": "python -B course/run.py --test upstream --sha 2ac3eebcead74256b811ee96b68a9a5b6705666f"
+    }
+  },
+  "improved": {
+    "agent_valid": true,
+    "raw": "BLOCK",
+    "final": "BLOCK",
+    "reasons": [
+      "regression 测试失败",
+      "AI 报告了风险，需人工确认"
+    ],
+    "review_sha256": "006c1fb1a04b126d2dc2bf6e00f64c374317a141c0071cc7109a816294c6ae7c",
+    "human": null,
+    "upstream": {
+      "total": 19,
+      "skipped": 0,
+      "failures": {},
+      "passed": 19,
+      "reverse_slice": [
+        8,
+        6,
+        4,
+        2,
+        0
+      ],
+      "empty_reverse": [],
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+      "suite": "upstream",
+      "source": "git",
+      "hashes": {
+        "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+        "more_itertools/more.py": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+        "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/test_more.py": "05b32af369bd258e41a4e7f08ddfedc8e7b5b745542dc8728f4c1d0bca911cb4"
+      },
+      "status": "PASS",
+      "seconds": 0.6025,
+      "command": "python -B course/run.py --test upstream --sha 2ac3eebcead74256b811ee96b68a9a5b6705666f"
+    },
+    "regression": {
+      "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+      "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+      "source": "git",
+      "suite": "numeric-range/1.0",
+      "python": "3.14.10",
+      "hashes": {
+        "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+        "more_itertools/more.py": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+        "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+      },
+      "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+      "passed": 16,
+      "total": 20,
+      "status": "FAIL",
+      "cases": [
+        {
+          "id": "R01",
+          "args": "(0, 10, 2)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[8, 6, 4, 2, 0]",
+          "actual": "[8, 6, 4, 2, 0]",
+          "passed": true
+        },
+        {
+          "id": "R02",
+          "args": "(0,)",
+          "operation": "reversed",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R03",
+          "args": "(10, 0, -2)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[2, 4, 6, 8, 10]",
+          "actual": "[2, 4, 6, 8, 10]",
+          "passed": true
+        },
+        {
+          "id": "R04",
+          "args": "(1, 10, 3)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[7, 4, 1]",
+          "actual": "[7, 4, 1]",
+          "passed": true
+        },
+        {
+          "id": "R05",
+          "args": "(1, 12, 2)",
+          "operation": "slice(None, None, -2)",
+          "expected": "[11, 7, 3]",
+          "actual": "[11, 9, 7, 5, 3, 1]",
+          "passed": false
+        },
+        {
+          "id": "R06",
+          "args": "(12, 1, -2)",
+          "operation": "slice(4, 0, -2)",
+          "expected": "[4, 8]",
+          "actual": "[4, 6, 8, 10]",
+          "passed": false
+        },
+        {
+          "id": "R07",
+          "args": "(7,)",
+          "operation": "slice(0, None, -1)",
+          "expected": "[0]",
+          "actual": "[0]",
+          "passed": true
+        },
+        {
+          "id": "R08",
+          "args": "(7,)",
+          "operation": "slice(None, 0, -1)",
+          "expected": "[6, 5, 4, 3, 2, 1]",
+          "actual": "[6, 5, 4, 3, 2, 1]",
+          "passed": true
+        },
+        {
+          "id": "R09",
+          "args": "(7,)",
+          "operation": "slice(None, -1, -1)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R10",
+          "args": "(7,)",
+          "operation": "slice(-2, -6, -1)",
+          "expected": "[5, 4, 3, 2]",
+          "actual": "[5, 4, 3, 2]",
+          "passed": true
+        },
+        {
+          "id": "R11",
+          "args": "(7,)",
+          "operation": "slice(80, -80, -2)",
+          "expected": "[6, 4, 2, 0]",
+          "actual": "[6, 5, 4, 3, 2, 1, 0]",
+          "passed": false
+        },
+        {
+          "id": "R12",
+          "args": "(4, 4)",
+          "operation": "slice(None, None, -1)",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R13",
+          "args": "(8, 3, 1)",
+          "operation": "reversed",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R14",
+          "args": "(0, 5, -1)",
+          "operation": "reversed",
+          "expected": "[]",
+          "actual": "[]",
+          "passed": true
+        },
+        {
+          "id": "R15",
+          "args": "(0, 1)",
+          "operation": "reversed",
+          "expected": "[0]",
+          "actual": "[0]",
+          "passed": true
+        },
+        {
+          "id": "R16",
+          "args": "(-5, 8, 3)",
+          "operation": "reversed",
+          "expected": "[7, 4, 1, -2, -5]",
+          "actual": "[7, 4, 1, -2, -5]",
+          "passed": true
+        },
+        {
+          "id": "R17",
+          "args": "(9, -4, -3)",
+          "operation": "reversed",
+          "expected": "[-3, 0, 3, 6, 9]",
+          "actual": "[-3, 0, 3, 6, 9]",
+          "passed": true
+        },
+        {
+          "id": "R18",
+          "args": "(0, 10, 2)",
+          "operation": "slice(1, 4, 2)",
+          "expected": "[2, 6]",
+          "actual": "[2, 6]",
+          "passed": true
+        },
+        {
+          "id": "R19",
+          "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+          "operation": "slice(None, None, -2)",
+          "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+          "actual": "[Decimal('2.5'), Decimal('2.0'), Decimal('1.5'), Decimal('1.0'), Decimal('0.5')]",
+          "passed": false
+        },
+        {
+          "id": "R20",
+          "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+          "operation": "reversed",
+          "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+          "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+          "passed": true
+        }
+      ],
+      "seconds": 0.3674,
+      "command": "python -B course/run.py --test regression --sha 2ac3eebcead74256b811ee96b68a9a5b6705666f"
+    },
+    "agent": {
+      "binding": {
+        "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+        "target": "2ac3eebcead74256b811ee96b68a9a5b6705666f",
+        "rule": "NR-1.0",
+        "model": "gpt-6.3-astra",
+        "effort": "medium",
+        "cli": "codex-cli 0.180.0",
+        "source_sha256": "ad5206bbaecd9c5fe021b1f7daa459cbf56618f87f5ecfa10b06d622c8cf9d92",
+        "prompt_sha256": "b44efcbaee4554af180a44c69b9abd7e066946c07dc55e66fb94d64bfd8dc8cd",
+        "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+      },
+      "seconds": 16.956,
+      "review": {
+        "summary": "发现 1 项 high 级别的 NR01 切片缺陷，负步幅的绝对值被错误覆盖。NR02 倒序逻辑未变更，未发现新增缺陷。以上结论基于源码手算，未运行测试，建议人工复核。",
+        "findings": [
+          {
+            "file": "more_itertools/more.py",
+            "line": 2351,
+            "kind": "NR01",
+            "severity": "high",
+            "evidence": "新增代码将所有负步幅强制改为 -1。令 r = numeric_range(6)，则 list(r)[::-2] 预期为 [5, 3, 1]。手算可得 key.indices(6) 返回 (5, -1, -2)，第 2351 行将 -2 覆盖为 -1，导致 list(r[::-2]) 实际为 [5, 4, 3, 2, 1, 0]，产生多余元素。变更前保留原始步幅，结果正确。",
+            "verify": "人工核对 list(r[s]) 与 list(r)[s] 的结果，覆盖 [::-2]、[5:0:-2]、[-1:-6:-3] 和 [99:-99:-2]，并对升序、降序的整数、精确 Decimal 和 Fraction 序列重复验证。"
+          }
+        ]
+      },
+      "usage": {
+        "input_tokens": 20868,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 302,
+        "reasoning_output_tokens": 0
+      },
+      "execution": {
+        "cli": "codex-cli 0.180.0",
+        "returncode": 0,
+        "event_matches_output": true
+      }
+    },
+    "seconds": 17.9277
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "7c3c3ef82e31eeabfa65cbde407b023ba28f4f42",
+    "rule": "NR-1.0",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "cli": "codex-cli 0.180.0",
+    "source_sha256": "3d08b08d8e0adbfa8d50900fac20d8687a7eec77bef429f60783fb494ac3826e",
+    "prompt_sha256": "ebf124b3d7d34cbab3a9895024c7037715f22687918ce1a9700ca07bebae695b",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 14.748,
+  "review": {
+    "summary": "手算发现 1 项高置信度 NR01 缺陷。负步幅切片会错误遗漏原序列的首元素。NR02 倒序实现未受本次变更影响，未发现新增缺陷。建议人工复核。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2351,
+        "kind": "NR01",
+        "severity": "high",
+        "evidence": "设 r = numeric_range(5)。list(r)[::-1] 预期为 [4, 3, 2, 1, 0]。slice(None, None, -1).indices(5) 返回 (4, -1, -1)，新增代码将排他终点 -1 改为 0，导致 list(r[::-1]) 实际为 [4, 3, 2, 1]。这混淆了省略终点与显式终点 0。单元素序列 numeric_range(1)[::-1] 也会错误返回空序列。",
+        "verify": "对整数、Decimal 和 Fraction 的升序及降序序列，逐项比较 list(r[s]) 与 list(r)[s]，覆盖 [::-1]、[:0:-1]、[:-100:-1]、[::-2]、空序列和单元素序列，确认负步幅切片保留应包含的下标 0。"
+      }
+    ]
+  },
+  "usage": {
+    "input_tokens": 20876,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 312,
+    "reasoning_output_tokens": 0
+  },
+  "execution": {
+    "cli": "codex-cli 0.180.0",
+    "returncode": 0,
+    "event_matches_output": true
+  }
+}
