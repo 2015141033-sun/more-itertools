@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "protocol_version": "1.0",
+  "tag_name": "course/part3-freeze-v1",
+  "branch": "course/part3",
+  "code_reference": "52fc3e38585dc206887b033d9927143cc180be30",
+  "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+  "protocol_file": "course/evaluation/实验规则冻结协议.md",
+  "rule": "NR-1.0",
+  "provider": "codex",
+  "cli": "codex-cli 0.180.0",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6",
+  "environment": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.10",
+    "git": "2.56.0.windows.4",
+    "node": "26.13.0",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13700H",
+    "logical_processors": 20,
+    "os_total_physical_bytes": 16961822720
+  },
+  "rule_files": {
+    "run.py": "ba987bbae9c170365bb8c40399fcb4e7d8eb19771930474ef77e302dc76e7e2a",
+    "agent.py": "1e9fe7298a7710a3bbd2d8c4efbff3affe7ee3fc30160633d0613cf68515e961",
+    "gate.py": "58f9cb5afe02134cf977785d6d675f8ecc092ce31f62f38efca06511f251638b",
+    "check.py": "91f02b482eaa443addb520ee969cec3284aee79061f47b6e00f0aa3a7d955cd8",
+    "worker.py": "bf308232ccf57dd47ed4eb108d99c2ebc68026b0fb7dd8f0989439d6a4cd0106",
+    "cases.py": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+    "SKILL.md": "ae3d697c8f458700c6f2059951216f4dde1ba8a709bdeef96e19af608ee6b17d"
+  },
+  "rule_files_sha256": "2b5ba94c0933742224c69c7f73e3fd8d33f34450aeb7647a3a2952d94c958fe9",
+  "hash_format": "SHA-256 of UTF-8 text with LF line endings. rule_files_sha256 = SHA-256 of json.dumps(rule_files, sort_keys=True).encode(\"utf-8\")",
+  "files_sha256": {
+    "course/run.py": "ba987bbae9c170365bb8c40399fcb4e7d8eb19771930474ef77e302dc76e7e2a",
+    "course/review/agent.py": "1e9fe7298a7710a3bbd2d8c4efbff3affe7ee3fc30160633d0613cf68515e961",
+    "course/review/gate.py": "58f9cb5afe02134cf977785d6d675f8ecc092ce31f62f38efca06511f251638b",
+    "course/check.py": "91f02b482eaa443addb520ee969cec3284aee79061f47b6e00f0aa3a7d955cd8",
+    "course/worker.py": "bf308232ccf57dd47ed4eb108d99c2ebc68026b0fb7dd8f0989439d6a4cd0106",
+    "course/cases.py": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+    "course/review/SKILL.md": "ae3d697c8f458700c6f2059951216f4dde1ba8a709bdeef96e19af608ee6b17d",
+    "course/ci.py": "1ed48aca7f799de66337f049f38710cbd55a6038e9c53bcebc1eb679b4c94051",
+    "course/evaluation/analyze.py": "fa5de03e4b392971a09c02678b734a93dc4788b2acd4cd39262ae62ff64d6936",
+    ".github/workflows/course-review.yml": "353460324a93ce8912e82312f0e44d7aca0cbc68555726e11b1f7c2e0cd85629",
+    "course/test_review.py": "1e2f25a3fc18493b82fa3452e60a19ff87de35647582fb63ea7924f59142154d",
+    "course/evaluation/test_analysis.py": "925376f8c2a5e5666fae33c0ff0c3ab7439ebfb4f0048e2b3c5596d8c423f11a",
+    "course/probe.py": "28f545b1b954d3359bea5c684bed5a04af14bb34433244ff7bc5f2a12e7f0ec3",
+    "course/dev/index.json": "a83ca661159baf561e6285d224f7e386c135fd66f19ba2af919d7dfc829f5cb9",
+    "course/review/extra/index.json": "3cd1810453ae6b463a526a9371e44a4befe04352d30dc5f59dbeeca742404774"
+  },
+  "protocol_sha256": "d539c774854921348b65fee96141781c497cdb36b418044b6fe7e3702cfe2d27"
+}
