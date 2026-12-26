@@ -30,7 +30,7 @@ def save(path, data):
 
 def run(row, args, key):
     name, sha = row["id"], row["target"]
-    binding, prompt, changed = agent.inputs(sha, args.provider)
+    binding, prompt, changed = agent.inputs(sha, args.provider, replay_cli=args.replay_cli)
     if row["base"] != check.BASE or row["source_sha256"] != binding["source_sha256"]:
         raise ValueError("样例清单校验失败")
     record = dict(id=name, provider=args.provider, binding=binding, file=agent.FILE, lines=sorted(changed),
@@ -55,8 +55,7 @@ def run(row, args, key):
         except (RuntimeError, ValueError, OSError, TimeoutError, subprocess.SubprocessError) as error:
             receipt = {"error": str(error)}
     else:
-        path = args.replay / (name + ".json")
-        receipt = read(path) if path.exists() else {"error": "无审查记录"}
+        receipt = args.receipts.get(name, {"error": "无审查记录"})
     human = read(args.human) if args.human else None
     decision = gate.decide(binding, changed, reports, receipt, human)
     if decision["agent_valid"] and receipt["review"]["findings"] and not human:
@@ -72,7 +71,8 @@ def summary(data):
     b, a, g = data["binding"], data["improved"], data["baseline"]
     r = a["regression"]
     icon = {"PASS": "🟢", "BLOCK": "🔴", "REVIEW": "🟡"}[a["final"]]
-    lines = [f"### {icon} {data['id']} · {a['final']} · {b['rule']} · {b['model']} · {data['mode']}",
+    client = f" · {b['cli']}" if "cli" in b else ""
+    lines = [f"### {icon} {data['id']} · {a['final']} · {b['rule']} · {b['model']}{client} · {data['mode']}",
              f"基线判断 {g['raw']} ｜ 自动判断 {a['raw']} ｜ 原测试 {a['upstream']['passed']}/19 ｜ 回归 {r['passed']}/20",
              f"基线 `{b['base']}` ｜ AI 证据{'有效' if a['agent_valid'] else '无效'}",
              f"目标 `{b['target']}` ｜ 变更 `{data['file']}`",
@@ -141,6 +141,26 @@ def main(argv=None):
     for name in ids:
         if not re.fullmatch("D0[1-9]|V0[1-4]" if args.frozen else "D0[1-9]", name):
             p.error("样例无效或留出集尚未启用")
+    args.replay_cli = None
+    if not args.live:
+        try:
+            args.receipts = {name: read(path) for name in ids
+                             if (path := args.replay / (name + ".json")).is_file()}
+            if args.provider == "codex" and args.receipts:
+                args.replay_cli = agent.replay_version(
+                    [r["binding"]["cli"] for r in args.receipts.values()])
+                if (args.replay.resolve() == agent.ROOT.resolve()
+                        and args.replay_cli != agent.LEGACY_CLI):
+                    p.error("内置 Codex 开发集应使用原始 0.155.1 回执")
+                if args.frozen and args.replay_cli != agent.CLI:
+                    p.error("冻结实验只接受 " + agent.CLI)
+        except (KeyError, TypeError, ValueError, OSError) as error:
+            p.error(f"无法核验回执：{error}")
+    elif args.provider == "codex":
+        try:
+            agent.codex_command(Path.cwd())
+        except (ValueError, OSError, subprocess.SubprocessError) as error:
+            p.error(f"Codex 版本预检失败：{error}")
     code = 0
     for name in ids:
         try:

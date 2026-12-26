@@ -75,10 +75,13 @@ def evaluate(folder, out, labels=None):
                 name+' 记录异常或模式错误，请单独保留故障轮次')
         b, a = d['baseline'], d['improved']
         provider = d['provider']
-        binding, _, changed = agent.inputs(target,provider)
+        replay_cli = None
+        if provider == 'codex' and not live:
+            replay_cli = agent.replay_version([d['binding'].get('cli')])
+        binding, _, changed = agent.inputs(target,provider,replay_cli=replay_cli)
         require(d['binding']==binding and sample['base']==binding['base']
                 and sample['source_sha256']==binding['source_sha256'],name+' 提交或审查输入不一致')
-        settings.add((provider,d['runner'],d['python'],d['system'],json.dumps(d['rule_files'],sort_keys=True)))
+        settings.add((provider,binding.get('cli'),d['runner'],d['python'],d['system'],json.dumps(d['rule_files'],sort_keys=True)))
         require(gate.verify(b['upstream'],binding,'upstream') == ('PASS' if b['raw']=='PASS' else 'FAIL')
                 and b['raw'] in ('PASS','BLOCK'),name+' 基线判断不一致')
         require(b['upstream']['failures']==a['upstream']['failures'],name+' 两次上游测试不一致')
@@ -86,7 +89,7 @@ def evaluate(folder, out, labels=None):
         result = gate.decide(binding,changed,reports,a['agent'],a['human'])
         require(all(a[k]==v for k,v in result.items()) and result['agent_valid'],
                 name+' 审查证据异常，须保留故障并排查，禁止生成正式指标')
-        row = dict(id=name, target=target, provider=provider, mode=d['mode'],
+        row = dict(id=name, target=target, provider=provider, cli=binding.get('cli',''), mode=d['mode'],
                    baseline=b['raw'], improved=a['raw'], final=a['final'],
                    upstream_passed=b['upstream']['passed'],
                    regression_passed=a['regression']['passed'],

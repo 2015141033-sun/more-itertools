@@ -1,17 +1,31 @@
 """门禁的故障注入与集成测试，仅使用开发集。"""
 import copy
+from contextlib import redirect_stderr
+from io import StringIO
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import ci
-from run import agent, check, gate, read
+from run import agent, check, gate, main, read
 
 
 class FormalTests(unittest.TestCase):
     def test_provider(self):
         for provider in ci.PROVIDERS:
-            with patch.object(ci, "read", return_value={"provider": provider}):
+            record = {"provider": provider, "binding": {"cli": agent.CLI}}
+            with patch.object(ci, "read", return_value=record):
                 self.assertEqual(ci.formal_provider(), provider)
+
+    def test_formal_cli(self):
+        current = {"provider": "codex", "binding": {"cli": agent.CLI}}
+        for version in (None, agent.LEGACY_CLI, "codex-cli 0.180.0-alpha.5.1"):
+            rows = [current] * (len(ci.FORMAL) - 1) + [{"provider": "codex", "binding": {"cli": version}}]
+            with patch.object(ci, "read", side_effect=rows), self.assertRaises(SystemExit):
+                ci.formal_provider()
 
     def test_mixed_or_missing(self):
         for last in [{"provider": "deepseek"}, {}]:
@@ -40,7 +54,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_backend_isolation(self):
         codex = read(agent.ROOT / "D01.json")
-        binding, _, changed = agent.inputs(self.binding["target"], "codex")
+        binding, _, changed = agent.inputs(self.binding["target"], "codex", replay_cli=agent.LEGACY_CLI)
         agent.validate(codex, binding, changed)
         self.receipt = codex
         self.assertEqual(self.decide()["final"], "REVIEW")
@@ -60,7 +74,64 @@ class ReviewTests(unittest.TestCase):
         with patch.object(agent, "codex", return_value={"review": old["review"]}) as call:
             receipt = agent.review(*agent.inputs(self.binding["target"], "codex"), "")
             call.assert_called_once()
-            self.assertEqual(receipt["binding"], old["binding"])
+            self.assertEqual(receipt["binding"], dict(old["binding"], cli="codex-cli 0.180.0"))
+
+    def test_legacy_receipt_cannot_be_used_as_live(self):
+        old = read(agent.ROOT / "D01.json")
+        current, prompt, changed = agent.inputs(self.binding["target"], "codex")
+        with self.assertRaises(ValueError):
+            agent.validate(old, current, changed)
+        with patch.object(agent, "codex") as call, self.assertRaises(ValueError):
+            agent.review(old["binding"], prompt, changed, "")
+        call.assert_not_called()
+
+    def test_replay_version(self):
+        for version in (agent.LEGACY_CLI, agent.CLI):
+            self.assertEqual(agent.replay_version([version]*2), version)
+        for versions in ([], [None], ["0.180.0"], ["codex-cli 0.180.0-alpha.5.1"],
+                         [agent.CLI, agent.LEGACY_CLI]):
+            with self.assertRaises(ValueError):
+                agent.replay_version(versions)
+
+    def test_mixed_batch_stops_before_tests(self):
+        with TemporaryDirectory() as folder:
+            for name, version in (("D01", agent.LEGACY_CLI), ("D02", agent.CLI)):
+                path = Path(folder, name + ".json")
+                path.write_text(json.dumps({"binding": {"cli": version}}), encoding="utf8")
+            errors = StringIO()
+            out = Path(folder, "out")
+            with redirect_stderr(errors), self.assertRaises(SystemExit) as error:
+                main(["D01", "D02", "--provider", "codex", "--replay", folder, "--out", str(out)])
+            self.assertEqual(error.exception.code, 2)
+            self.assertIn("混用", errors.getvalue())
+            self.assertFalse(out.exists())
+
+    def test_wrong_installed_version(self):
+        with patch.dict(os.environ, COURSE_CODEX_BIN=__file__), patch.object(
+                agent.subprocess, "check_output", return_value=b"codex-cli 0.155.1\n"), patch.object(
+                agent.subprocess, "run") as execute:
+            with self.assertRaisesRegex(ValueError, "0.180.0"):
+                agent.codex("test")
+            execute.assert_not_called()
+
+    def test_codex_event_binding(self):
+        review = {"summary": "测试", "findings": []}
+
+        def respond(cmd, **kwargs):
+            Path(kwargs["cwd"],"result.json").write_text(json.dumps(review), encoding="utf8")
+            message = dict(type="agent_message", text=json.dumps({"summary": "内容不匹配"}))
+            events = [dict(type="item.completed",item=message),dict(type="turn.completed")]
+            return Mock(returncode=0, stdout=b"\n".join(json.dumps(e).encode() for e in events))
+
+        with patch.object(agent, "codex_command", return_value=["codex"]), patch.object(
+                agent.subprocess,"run",side_effect=respond), self.assertRaisesRegex(ValueError,"最终消息"):
+            agent.codex("test")
+
+    def test_inconsistent_execution_record(self):
+        old = read(agent.ROOT / "D01.json")
+        old["execution"] = dict(cli=agent.CLI,returncode=0,event_matches_output=True)
+        with self.assertRaisesRegex(ValueError,"CLI"):
+            agent.validate(old,old["binding"],self.changed)
 
     def test_blind(self):
         for word in ["D01", "labels.json", "results.json", "samples/", "R06", "holdout"]:

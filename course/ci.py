@@ -3,7 +3,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from run import main, read
+from run import agent, main, read
 
 PROVIDERS = ("deepseek", "codex")
 DEV = [f"D{i:02}" for i in range(1, 10)]
@@ -11,16 +11,21 @@ FORMAL = DEV + [f"V{i:02}" for i in range(1, 5)]
 
 
 def formal_provider():
-    providers = {read(Path("course/formal") / f"{name}.json").get("provider") for name in FORMAL}
+    rows = [read(Path("course/formal") / f"{name}.json") for name in FORMAL]
+    providers = {row.get("provider") for row in rows}
     if len(providers) != 1 or not providers.issubset(PROVIDERS):
         sys.exit("正式记录缺少有效后端或混用了多个后端")
-    return providers.pop()
+    provider = providers.pop()
+    if provider == "codex" and any(row.get("binding", {}).get("cli") != agent.CLI for row in rows):
+        sys.exit("正式实验必须统一使用 " + agent.CLI)
+    return provider
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--provider", choices=PROVIDERS)
+    parser.add_argument("--out", type=Path, default=Path("course-output"))
     parser.add_argument("--detect-formal", action="store_true")
     parser.add_argument("--formal", action="store_true")
     args = parser.parse_args()
@@ -32,10 +37,11 @@ if __name__ == "__main__":
     if args.provider and args.provider != provider:
         parser.error("指定后端与正式记录不符")
     params = ["--provider", provider, "--replay"]
-    out = Path("course-output")
+    out = args.out
     if args.formal:
         out /= "formal"
-        params += ["course/formal/receipts", "--frozen", "--out", str(out)]
+        params += ["course/formal/receipts", "--frozen"]
+    params += ["--out", str(out)]
     if main(ids + params) == 2:
         sys.exit(2)
     states = set()
