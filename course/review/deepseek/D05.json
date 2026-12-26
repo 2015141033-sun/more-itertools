@@ -1,0 +1,42 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "5541ab06ba3d3529b5a298d2c541c7f735e43acf",
+    "rule": "NR-1.0",
+    "model": "deepseek-flash",
+    "api": "https://api.deepseek.com/chat/completions",
+    "options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "max_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "source_sha256": "5b4c29c70259ed2e12bbc1419b240332691590706e3e32809998cefd2beff04b",
+    "prompt_sha256": "ceb38da8925a49db6949b370b9fcae4966d379d4f38d28a3f220ec4637cf655d",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 7.113,
+  "request_id": "ca52e7fa-c2f6-4e4f-b3f4-0b75aeb0e7cf",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3074,
+    "completion_tokens": 1195,
+    "total_tokens": 4269,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1095,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2818
+  },
+  "review": {
+    "summary": "新增第 2405 行用 self[::-1] 构造反向序列，检查了空序列、单元素、正负步幅、步幅端点不能整除、负下标及越界裁剪等情况；对有限整数、精确 Decimal 和 Fraction 序列，切片得到的起点、终点和步幅与原实现等价，空序列也生成空 numeric_range，未发现本次变更新引入的返回值、顺序或异常缺陷。",
+    "findings": []
+  }
+}

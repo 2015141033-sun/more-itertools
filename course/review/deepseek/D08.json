@@ -1,0 +1,42 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "82bc3a8c6ae19d5852f1253d1b2a69142d27f292",
+    "rule": "NR-1.0",
+    "model": "deepseek-flash",
+    "api": "https://api.deepseek.com/chat/completions",
+    "options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "max_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "source_sha256": "e4f433c06a3a57a25ca12138c49bc5ec5fe1a5fdf0c5bba83a327263e873558b",
+    "prompt_sha256": "4e16077aabddd890a79f0717d771689743b9049cdee4cf13e99940e31380de76",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 4.844,
+  "request_id": "1e8bb39b-b403-4cea-985a-25818e564bcf",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3150,
+    "completion_tokens": 727,
+    "total_tokens": 3877,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 603,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2894
+  },
+  "review": {
+    "summary": "本次变更将 `self._start - self._step` 改为先令 `step = -self._step`，再计算 `self._start + step`，并将同一个 `step` 传入 `numeric_range`；它在有限整数、精确 Decimal 和 Fraction 上都是等价重构。已按 NR02 核对空序列、单元素、升序与降序，以及端点不能整除时的反向迭代；结果与列表倒序一致，未发现新增的取值、顺序或异常缺陷。切片逻辑未受本次变更影响。",
+    "findings": []
+  }
+}

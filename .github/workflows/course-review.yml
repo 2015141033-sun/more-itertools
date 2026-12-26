@@ -1,7 +1,7 @@
 name: Numeric range review
 on:
   push:
-    branches: [course/part2]
+    branches: [course/part2, course/part3]
   workflow_dispatch:
 
 permissions:
@@ -9,6 +9,10 @@ permissions:
 
 jobs:
   development:
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: [deepseek, codex]
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -27,10 +31,16 @@ jobs:
           python -B course/test_review.py
           python -B course/probe.py
       - name: 重跑开发集并核对审查证据
-        run: python -B course/ci.py
+        run: python -B course/ci.py --provider ${{ matrix.provider }}
+      - name: 仅在 C 提交正式记录后复验配对实验
+        if: github.ref == 'refs/heads/course/part3' && matrix.provider == 'deepseek' && hashFiles('course/formal/receipts/*.json') != ''
+        run: |
+          git bundle verify course/holdout/samples.bundle
+          git fetch --no-tags course/holdout/samples.bundle 'refs/heads/samples/*:refs/heads/samples/*'
+          python -B course/ci.py --formal
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: course-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          name: course-${{ matrix.provider }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: course-output/
           if-no-files-found: error

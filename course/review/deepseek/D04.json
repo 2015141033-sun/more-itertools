@@ -1,0 +1,42 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "27fa81a7c57d80cae2285336bab9e437a3b35f3f",
+    "rule": "NR-1.0",
+    "model": "deepseek-flash",
+    "api": "https://api.deepseek.com/chat/completions",
+    "options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "max_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "source_sha256": "fbb0427dc005e7ffaf5babe58bf99c1da7b5a332c04e919f360e3f895efd4b47",
+    "prompt_sha256": "c29dc69b90d4831f880fc4f34831a52cf57159286547d6fd9055b8b71c6a1186",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 3.962,
+  "request_id": "45c3b509-f0db-4c8c-a39c-f5930fcf8bf7",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3126,
+    "completion_tokens": 616,
+    "total_tokens": 3742,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 451,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2870
+  },
+  "review": {
+    "summary": "本次变更仅将 __reversed__ 的空序列判断从捕获 _get_by_index(-1) 的 IndexError 改为使用 if not self，并返回空迭代器。对有限整数、精确 Decimal 和 Fraction 序列，__bool__ 的非空条件分别等价于升序时 _start < _stop、降序时 _start > _stop，而 _len 为 0 恰对应相同条件，因此空序列分支等价。非空时仍由 _get_by_index(-1) 取得末项并构造反向 numeric_range；已核对空序列、单元素、升序、降序及端点不能整除时末项索引，未发现本次变更新引入的返回值、顺序或异常缺陷。",
+    "findings": []
+  }
+}

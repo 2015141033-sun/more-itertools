@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import tempfile
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from check import BASE, digest, git
@@ -14,6 +16,10 @@ FILE = "more_itertools/more.py"
 VERSION = "NR-1.0"
 MODEL = "gpt-6.3-astra"
 CLI = "codex-cli 0.155.1"
+DEEPSEEK = "deepseek-flash"
+API = "https://api.deepseek.com/chat/completions"
+OPTIONS = dict(thinking={"type": "enabled"}, max_tokens=8192,
+               response_format={"type": "json_object"})
 TEXT = {"type": "string"}
 
 
@@ -28,7 +34,7 @@ ITEM = obj(file=dict(type="string", enum=[FILE]), line=dict(type="integer"),
 SCHEMA = obj(summary=TEXT, findings=dict(type="array", items=ITEM))
 
 
-def inputs(sha):
+def inputs(sha, provider="deepseek"):
     if not re.fullmatch("[0-9a-f]{40}", sha) or git("rev-parse", sha + "^@").decode().split() != [BASE]:
         raise ValueError("目标必须是固定基线的独立子提交")
     if git("diff", "--name-only", BASE, sha).decode().splitlines() != [FILE]:
@@ -46,8 +52,15 @@ def inputs(sha):
     skill = (ROOT / "SKILL.md").read_text(encoding="utf8")
     code = "\n".join(f"{i+1}: {lines[i]}" for i in range(start, end))
     prompt = f"{skill}\n变更如下\n{patch}\n目标源码\n{code}"
-    binding = dict(base=BASE, target=sha, rule=VERSION, model=MODEL, effort="medium",
-                   cli=CLI, source_sha256=digest(src), prompt_sha256=digest(prompt.encode()),
+    if provider == "deepseek":
+        config = dict(model=DEEPSEEK, api=API, options=OPTIONS)
+        prompt += f"\n新增行仅限 {sorted(changed)}。只输出符合以下 JSON Schema 的 JSON 对象。\n{json.dumps(SCHEMA)}"
+    elif provider == "codex":
+        config = dict(model=MODEL, effort="medium", cli=CLI)
+    else:
+        raise ValueError("未知审查后端")
+    binding = dict(base=BASE, target=sha, rule=VERSION, **config,
+                   source_sha256=digest(src), prompt_sha256=digest(prompt.encode()),
                    schema_sha256=digest(json.dumps(SCHEMA, sort_keys=True).encode()))
     return binding, prompt, changed
 
@@ -55,10 +68,16 @@ def inputs(sha):
 def validate(receipt, binding, changed):
     if receipt["binding"] != binding:
         raise ValueError("审查证据与提交、规则或模型配置不匹配")
+    if binding["model"] == DEEPSEEK and (receipt["response_model"] != DEEPSEEK or not receipt["request_id"]):
+        raise ValueError("缺少有效的 DeepSeek 返回标识")
     result = receipt["review"]
+    if not isinstance(result, dict) or set(result) != set(SCHEMA["required"]):
+        raise ValueError("审查结果结构错误")
     if not isinstance(result["summary"], str) or not result["summary"].strip() or not isinstance(result["findings"], list):
         raise ValueError("审查结果不完整")
     for row in result["findings"]:
+        if not isinstance(row, dict) or set(row) != set(ITEM["required"]):
+            raise ValueError("发现字段不完整")
         if type(row["line"]) is not int or row["line"] not in changed:
             raise ValueError("发现未定位到新增行")
         for key, spec in ITEM["properties"].items():
@@ -68,7 +87,27 @@ def validate(receipt, binding, changed):
     return result
 
 
-def review(binding, prompt, changed):
+def deepseek(prompt, key):
+    if not key:
+        raise ValueError("缺少 DEEPSEEK_API_KEY")
+    body = dict(model=DEEPSEEK, messages=[dict(role="user", content=prompt)], **OPTIONS)
+    req = urllib.request.Request(API, data=json.dumps(body).encode(), headers={
+        "Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as response:
+            data = json.load(response)
+        choice = data["choices"][0]
+        if choice["finish_reason"] != "stop":
+            raise ValueError("模型未完成审查")
+        return dict(request_id=data["id"], response_model=data["model"], usage=data["usage"],
+                    review=json.loads(choice["message"]["content"]))
+    except urllib.error.HTTPError as error:
+        raise RuntimeError(f"DeepSeek 请求失败 HTTP {error.code}") from None
+    except (KeyError, TypeError, IndexError, json.JSONDecodeError):
+        raise ValueError("DeepSeek 响应格式不完整") from None
+
+
+def codex(prompt):
     with tempfile.TemporaryDirectory() as folder:
         exe = shutil.which("codex")
         if not exe or subprocess.check_output([exe, "--version"], cwd=folder, timeout=15).decode().strip() != CLI:
@@ -78,11 +117,15 @@ def review(binding, prompt, changed):
         cmd = [exe, "exec", "--ephemeral", "--skip-git-repo-check",
                "--sandbox", "read-only", "-m", MODEL, "-c", 'model_reasoning_effort="medium"',
                "--output-schema", "schema.json", "-o", "result.json", "-"]
-        start = time.monotonic()
         proc = subprocess.run(cmd, input=prompt.encode(), cwd=folder, capture_output=True, timeout=180)
         if proc.returncode:
             raise RuntimeError("Codex 执行失败，请检查登录、模型与网络")
-        receipt = dict(binding=binding, seconds=round(time.monotonic()-start, 3),
-                       review=json.loads(out.read_text(encoding="utf8")))
-        validate(receipt, binding, changed)
-        return receipt
+        return dict(review=json.loads(out.read_text(encoding="utf8")))
+
+
+def review(binding, prompt, changed, key):
+    start = time.monotonic()
+    result = deepseek(prompt, key) if binding["model"] == DEEPSEEK else codex(prompt)
+    receipt = dict(binding=binding, seconds=round(time.monotonic()-start, 3), **result)
+    validate(receipt, binding, changed)
+    return receipt

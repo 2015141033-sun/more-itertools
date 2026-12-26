@@ -1,0 +1,51 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "d5adbf8423db568f200c8c92e5e93ac3a7ff5e2c",
+    "rule": "NR-1.0",
+    "model": "deepseek-flash",
+    "api": "https://api.deepseek.com/chat/completions",
+    "options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "max_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "source_sha256": "62d217ec659634560669e224d2a51e46aae985c4a6f1468e49b81efbf49c38d2",
+    "prompt_sha256": "58c02ec42d06d2950042937d849051a69ddacad6e3f8d733d4f43adb3877eb59",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 9.377,
+  "request_id": "50f89e34-4efd-42d7-a59f-ca39c3dc37e4",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3137,
+    "completion_tokens": 1537,
+    "total_tokens": 4674,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1141,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2881
+  },
+  "review": {
+    "summary": "变更将“空序列”判断从捕获索引异常改为 `self._start == self._stop`，但该条件只覆盖起止相等的空范围，无法覆盖方向与步长不一致的空范围。此时 `__reversed__` 会继续调用 `_get_by_index(-1)` 并抛出 `IndexError`，不再等价于返回空迭代器。其他新增逻辑本身未改变非空范围的反向构造。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2405,
+        "kind": "NR02",
+        "severity": "high",
+        "evidence": "对空但起止不相等的范围，条件 `self._start == self._stop` 为假，随后第 2407 行调用 `_get_by_index(-1)`。由于 `_len == 0`，`_get_by_index` 中 `i += self._len` 后 `i` 仍为 `-1`，从而抛出 `IndexError`。可复现输入：`numeric_range(5, 1)`（升序空范围）或 `numeric_range(1, 5, -1)`（降序空范围）。预期：`list(reversed(numeric_range(5, 1))) == []`；实际：调用 `reversed(...)` 时抛出 `IndexError: numeric range object index out of range`。旧实现通过捕获 `IndexError` 返回空迭代器，因此这是本次变更新引入的异常行为。",
+        "verify": "补充反向迭代测试：覆盖 `numeric_range(5, 1)`、`numeric_range(1, 5, -1)`、`numeric_range(0, 0)` 等空范围，确认均返回空迭代器而不抛异常；同时验证非空升降序、单元素及端点不能整除时反向结果与列表倒序一致。"
+      }
+    ]
+  }
+}

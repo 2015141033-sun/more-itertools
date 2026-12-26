@@ -1,6 +1,7 @@
 """门禁的故障注入与集成测试，仅使用开发集。"""
 import copy
 import unittest
+from unittest.mock import patch
 
 from run import agent, check, gate, read
 
@@ -11,7 +12,7 @@ class ReviewTests(unittest.TestCase):
         sha = check.load_json("dev/index.json")[0]["target"]
         cls.binding, cls.prompt, cls.changed = agent.inputs(sha)
         cls.reports = {s: gate.tests(sha, s) for s in ("upstream", "regression")}
-        cls.good = read(agent.ROOT / "D01.json")
+        cls.good = read(agent.ROOT / "deepseek/D01.json")
 
     def setUp(self):
         self.receipt = copy.deepcopy(self.good)
@@ -22,6 +23,30 @@ class ReviewTests(unittest.TestCase):
 
     def test_pass(self):
         self.assertEqual(self.decide()["raw"], "PASS")
+
+    def test_backend_isolation(self):
+        codex = read(agent.ROOT / "D01.json")
+        binding, _, changed = agent.inputs(self.binding["target"], "codex")
+        agent.validate(codex, binding, changed)
+        self.receipt = codex
+        self.assertEqual(self.decide()["final"], "REVIEW")
+        with self.assertRaises(ValueError):
+            agent.validate(self.good, binding, changed)
+
+    def test_wrong_response_model(self):
+        self.receipt["response_model"] = "other"
+        self.assertEqual(self.decide()["raw"], "REVIEW")
+
+    def test_missing_key(self):
+        with self.assertRaises(ValueError):
+            agent.review(self.binding, self.prompt, self.changed, "")
+
+    def test_codex_dispatch(self):
+        old = read(agent.ROOT / "D01.json")
+        with patch.object(agent, "codex", return_value={"review": old["review"]}) as call:
+            receipt = agent.review(*agent.inputs(self.binding["target"], "codex"), "")
+            call.assert_called_once()
+            self.assertEqual(receipt["binding"], old["binding"])
 
     def test_blind(self):
         for word in ["D01", "labels.json", "results.json", "samples/", "R06", "holdout"]:

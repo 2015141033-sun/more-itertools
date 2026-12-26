@@ -1,0 +1,51 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "d0ad0879e78ecc96ca90a0a647348332cbec1f08",
+    "rule": "NR-1.0",
+    "model": "deepseek-flash",
+    "api": "https://api.deepseek.com/chat/completions",
+    "options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "max_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "source_sha256": "488612682d62c2e55541b307cd219c9bc164bb4f45eac714daf1e4d00f07a87a",
+    "prompt_sha256": "d46671c265e776150ff663a2446c2b38af88d40e98599eb3f71514431c6b232f",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 9.591,
+  "request_id": "42073421-dbeb-45d3-8eb1-71ade7927ac8",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3154,
+    "completion_tokens": 1754,
+    "total_tokens": 4908,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1410,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2898
+  },
+  "review": {
+    "summary": "本次变更在切片归一化时用 `key.stop or None`，会错误地将显式零上界改为 None，改变 NR01 切片结果；已核对其余省略边界、负下标、越界裁剪、步幅方向及 NR02 倒序路径，未发现本次变更引入的其他问题。存在高严重度缺陷，需人工复核。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2349,
+        "kind": "NR01",
+        "severity": "high",
+        "evidence": "当切片显式使用 stop=0 时，原逻辑 `slice(key.start, key.stop, key.step).indices(self._len)` 会保留 0 作为边界；新增的 `key.stop or None` 将其替换为 None。反例：`nr = numeric_range(5)`，执行 `list(nr[:0])`，预期是 `[]`，实际得到 `[0, 1, 2, 3, 4]`。同理，`list(nr[4:0:-1])` 预期为 `[4, 3, 2, 1]`，实际会得到 `[4, 3, 2, 1, 0]`，意外包含索引 0。",
+        "verify": "人工复核该归一化逻辑，并针对 `stop=0` 添加切片用例，至少覆盖 `nr[:0]` 与 `nr[4:0:-1]`，核对结果分别等价于列表切片 `[]` 和 `[4, 3, 2, 1]`。"
+      }
+    ]
+  }
+}

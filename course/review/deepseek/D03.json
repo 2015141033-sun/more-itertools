@@ -1,0 +1,51 @@
+{
+  "binding": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "fb1d18d438c3e70f230e2bc36ceaac8058113299",
+    "rule": "NR-1.0",
+    "model": "deepseek-flash",
+    "api": "https://api.deepseek.com/chat/completions",
+    "options": {
+      "thinking": {
+        "type": "enabled"
+      },
+      "max_tokens": 8192,
+      "response_format": {
+        "type": "json_object"
+      }
+    },
+    "source_sha256": "332888467e44b8c83f2a0408e5a62cc17c06826f21ef0b6e44615b8be0bd3900",
+    "prompt_sha256": "c41c3b636f1cb0b82587d2a51d1745821d9d1560cb9a882f3558a17e1a78e24c",
+    "schema_sha256": "c05157c46bfafcc7065b19bcb67b27cc13ee2f8aa764b6d6aa111917a10c79d6"
+  },
+  "seconds": 13.511,
+  "request_id": "78e8c01e-48e8-412e-929d-c494f3dc9db7",
+  "response_model": "deepseek-flash",
+  "usage": {
+    "prompt_tokens": 3129,
+    "completion_tokens": 2413,
+    "total_tokens": 5542,
+    "prompt_tokens_details": {
+      "cached_tokens": 256
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1904,
+      "safety_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 256,
+    "prompt_cache_miss_tokens": 2873
+  },
+  "review": {
+    "summary": "本次仅变更 __reversed__ 的空序列判断和首个元素计算。空序列时，`if not self` 等价于原先通过 `_get_by_index(-1)` 捕获 `IndexError` 的处理。但对于有限整数、Decimal、Fraction 序列，如果终点不能被步长整除，或者序列只有单个元素，`self._stop - self._step` 就不等于最后一个元素。例如 `numeric_range(0, 10, 3)` 的末项是 9，而 `10 - 3 = 7`。这是新增的 NR02 缺陷。本次未改动切片逻辑，因此未发现 NR01 相关问题。未运行测试。",
+    "findings": [
+      {
+        "file": "more_itertools/more.py",
+        "line": 2407,
+        "kind": "NR02",
+        "severity": "high",
+        "evidence": "新增代码把 `self._stop - self._step` 当作最后一个元素，但只有在 `(stop - start)` 能被步长整除，或者最后一步恰好落在 stop 上时，它才等于 `_get_by_index(-1)`。可复现示例 1：`nr = numeric_range(0, 10, 3)`，`list(reversed(nr))` 预期为 `[9, 6, 3, 0]`。实际进入 `numeric_range(7, -3, -3)`，得到 `[7, 4, 1, -2]`：起点错误，元素个数也错误。示例 2（单元素）：`numeric_range(0, 1, 3)` 预期为 `[0]`，实际进入 `numeric_range(-2, -3, -3)`，得到 `[-2]`。负步长方向同样受影响，例如 `numeric_range(10, 0, -3)` 的预期值为 `[10, 7, 4, 1]`，但新起点为 `0 - (-3) = 3`。",
+        "verify": "在非空分支中恢复使用 `self._get_by_index(-1)` 作为倒序起点，或者直接对比 `list(reversed(nr))` 与 `list(nr)[::-1]`。至少覆盖：终止值不能被步长整除的整数、Decimal、Fraction 序列；升序与降序；单元素序列；空序列。无需声称已经运行测试。"
+      }
+    ]
+  }
+}
