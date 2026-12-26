@@ -55,7 +55,7 @@ python -B course/probe.py
 python -B course/run.py D05 --provider codex --replay --human decision.json --out checked-D05
 ```
 
-复核正式 DeepSeek 记录时改用 `--provider deepseek --replay course/formal/receipts`，选择有发现的样例及对应模板。新提交或新审查记录需要重新决定。人工批准不能覆盖测试失败。模型建议与人工判断分开保存，模板本身不算人工签字。正式结果保留原始目录，人工复核结果另存。
+复核正式记录时使用 `--replay course/formal/receipts` 并指定该轮的 `--provider codex` 或 `--provider deepseek`，选择有发现的样例及对应模板。新提交或新审查记录需要重新决定。人工批准不能覆盖测试失败。模型建议与人工判断分开保存，模板本身不算人工签字。正式结果保留原始目录，人工复核结果另存。
 
 **开发阶段的迭代案例**　D05 将 reversed 改为迭代逆向切片。两组测试均未覆盖空区间在极端有限 Decimal 下的额外运算。历史 Codex 审查指出切片仍要算起点。起点等于终点且为 -9E+999999，步长为 9E+999999 时，这步会越过默认 Decimal 最大指数。原实现遇空直接退出。B 新增 [双方向探针](../probe.py) 做独立复验。相同步长正负两种情况基线均得 []，D05 均抛 Overflow。修复建议是在构造倒序切片前先判断区间为空。D04 已有相似处理。探针验证反例并纳入课程自检，不参与 20 项回归计分，以免改变 A 的实验。开发回放中 Codex 为 4 通过、4 阻断、1 待复核，DeepSeek 为 5 通过、4 阻断，唯一分歧为 D05。DeepSeek 把算术等价误推为不会抛出异常。以上是开发观察，正式实验不得挑选较有利的审查结果。
 
@@ -63,18 +63,23 @@ python -B course/run.py D05 --provider codex --replay --human decision.json --ou
 
 ## 给 C 的正式实验流程
 
-从 course/part2 创建 course/part3，保留本分支全部实现与审查记录。正式组统一用 DeepSeek，原测试基线不调用模型。通过 Git 协作，无需另发压缩包。
+从 course/part2 创建 course/part3，保留本分支全部实现与审查记录。C 可以选 Codex 或 DeepSeek，和 B 开发时的选择相互独立。原测试基线不调用模型。同一轮所有样例使用相同后端与配置，避免混合统计。通过 Git 协作，无需另发压缩包。
 
 1. 先完成独立标注、交叉复核与分歧记录。记录规则、测试、模型、输入范围、资源、Git 版本等冻结信息。确认冻结后才导入检验集并完成它的交叉复核。不要根据其结果调整规则。以下命令供这一阶段使用。
-2. 同一机器、同一账号、串行运行。在线试跑可用 `python -B course/run.py D02 --live --out pilot`。正式组以预先确认的样本清单为准，以下命令包括 13 例。若 D05 单列，在统计表中明确排除理由，保留原始记录。
+2. 同一机器、同一账号、串行运行。按上表选择对应模型先试跑 D02。使用 Codex 只需要上文的 Codex CLI 和对应模型权限，无需 DeepSeek 密钥。正式组以预先确认的样本清单为准，以下命令包括 13 例。若 D05 单列，在统计表中明确排除理由，保留原始记录。
 
 ```sh
 git bundle verify course/holdout/samples.bundle
 git fetch --no-tags course/holdout/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
-python -B course/run.py D01 D02 D03 D04 D05 D06 D07 D08 D09 V01 V02 V03 V04 --frozen --live --out course/formal
 ```
 
-3. 保存 course/formal 整个目录。在 course/part3 提交该目录并推送后，DeepSeek CI 检测到正式 receipts 才导入检验集，复验以上 13 个提交，核对模型记录、代码指纹和原始判断。不要提前提交不完整的正式目录。每例的 baseline.raw 和 improved.raw 是两组原始判断，improved.final 是处理人工决定后的状态。自动流程把 REVIEW 和 BLOCK 都算拦截，另报 REVIEW 的比例。漏放率为应阻断中 PASS 的比例，误阻率为应通过中被拦截的比例。保留分子分母。ERROR 单独报告和排查，不能当作正确拦截。发现 agent_valid 为 false 要披露调用故障，保留原始轮次，按统一策略处理。
+下面以 Codex 为例。选择 DeepSeek 时将 `--provider codex` 换成 `--provider deepseek`，按上文配置本机密钥。只运行选定的一种。
+
+```sh
+python -B course/run.py D01 D02 D03 D04 D05 D06 D07 D08 D09 V01 V02 V03 V04 --frozen --live --provider codex --out course/formal
+```
+
+3. 保存 course/formal 整个目录。在 course/part3 提交该目录并推送后，CI 从 13 份正式 JSON 自动识别后端，只有对应任务导入检验集并复验正式记录，核对模型、代码指纹和原始判断。后端混用、证据缺失或过期会导致复验失败。在已导入样例的本地仓库可用 `python -B course/ci.py --formal` 离线复验。不要提前提交不完整的正式目录。每例的 baseline.raw 和 improved.raw 是两组原始判断，improved.final 是处理人工决定后的状态。自动流程把 REVIEW 和 BLOCK 都算拦截，另报 REVIEW 的比例。漏放率为应阻断中 PASS 的比例，误阻率为应通过中被拦截的比例。保留分子分母。ERROR 单独报告和排查，不能当作正确拦截。发现 agent_valid 为 false 要披露调用故障，保留原始轮次，按统一策略处理。
 4. 只统计 mode 为 live 的 baseline.seconds、improved.seconds 的中位数。前者计原测试，后者计两组测试、在线调用及门禁，不计人工等待、公共输入准备和 Actions 排队。两次测试均为独立进程，固定先基线后改进，缓存预热可能影响耗时。agent.seconds 记录在线请求耗时。回放用时不可代替在线成本。
 5. 逐例对照 improved.upstream、regression、agent.review.findings，区分原测试已发现、新测试独立发现及 AI 额外提示。binding、runner、rule_files、ci、attempt 对应证据来源。云端最终任务结论以 Actions 的 run ID 为准。正式复验用原命令去掉 --live，改加 --replay course/formal/receipts 和新的 --out。
 6. 此处交付的是开发期记录，人工签字、留出验证和正式统计由团队后续完成。报告需保留有效发现、难例、额外成本、适用范围和一次修正复验。小样本刻意构造，不能外推到整个仓库。

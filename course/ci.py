@@ -5,19 +5,35 @@ from pathlib import Path
 
 from run import main, read
 
+PROVIDERS = ("deepseek", "codex")
+DEV = [f"D{i:02}" for i in range(1, 10)]
+FORMAL = DEV + [f"V{i:02}" for i in range(1, 5)]
+
+
+def formal_provider():
+    providers = {read(Path("course/formal") / f"{name}.json").get("provider") for name in FORMAL}
+    if len(providers) != 1 or not providers.issubset(PROVIDERS):
+        sys.exit("正式记录缺少有效后端或混用了多个后端")
+    return providers.pop()
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf8")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--provider", choices=["deepseek", "codex"], default="deepseek")
+    parser.add_argument("--provider", choices=PROVIDERS)
+    parser.add_argument("--detect-formal", action="store_true")
     parser.add_argument("--formal", action="store_true")
     args = parser.parse_args()
-    ids = [f"D{i:02}" for i in range(1, 10)]
-    params = ["--provider", args.provider, "--replay"]
+    if args.detect_formal:
+        print(formal_provider())
+        sys.exit(0)
+    ids = FORMAL if args.formal else DEV
+    provider = formal_provider() if args.formal else (args.provider or "deepseek")
+    if args.provider and args.provider != provider:
+        parser.error("指定后端与正式记录不符")
+    params = ["--provider", provider, "--replay"]
     out = Path("course-output")
     if args.formal:
-        if args.provider != "deepseek":
-            parser.error("正式实验仅使用 DeepSeek")
-        ids += [f"V{i:02}" for i in range(1, 5)]
         out /= "formal"
         params += ["course/formal/receipts", "--frozen", "--out", str(out)]
     if main(ids + params) == 2:
@@ -37,4 +53,4 @@ if __name__ == "__main__":
                     or original["improved"]["raw"] != result["raw"]):
                 sys.exit(f"{name} 正式记录与复验不一致")
         states.add(result["raw"])
-    print(args.provider, len(ids), "份审查证据有效。实际状态", sorted(states), "自检成功不代表全部允许合并。")
+    print(provider, len(ids), "份审查证据有效。实际状态", sorted(states), "自检成功不代表全部允许合并。")

@@ -3,7 +3,21 @@ import copy
 import unittest
 from unittest.mock import patch
 
+import ci
 from run import agent, check, gate, read
+
+
+class FormalTests(unittest.TestCase):
+    def test_provider(self):
+        for provider in ci.PROVIDERS:
+            with patch.object(ci, "read", return_value={"provider": provider}):
+                self.assertEqual(ci.formal_provider(), provider)
+
+    def test_mixed_or_missing(self):
+        for last in [{"provider": "deepseek"}, {}]:
+            rows = [{"provider": "codex"}] * (len(ci.FORMAL) - 1) + [last]
+            with patch.object(ci, "read", side_effect=rows), self.assertRaises(SystemExit):
+                ci.formal_provider()
 
 
 class ReviewTests(unittest.TestCase):
