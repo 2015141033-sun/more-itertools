@@ -27,14 +27,35 @@ EXTRA = ('D10', 'D11')
 DEV = tuple(f'D{i:02}' for i in range(1, 10))
 HOLD = ('V01', 'V02', 'V03', 'V04')
 SCHEMA = 'supplement-1.1'
+FREEZE = HERE / 'freeze-v1.1.json'
+TAG = 'course/supplement-freeze-v1.1'
+LABELS = HERE / 'labels.csv'
 
 
 def text_hash(path):
     return check.digest(path.read_text(encoding='utf8').encode())
 
 
+def check_freeze():
+    manifest = read(FREEZE)
+    require(manifest['tag'] == TAG and manifest['version'] == SCHEMA, '补充版本不符')
+    for name, expected in manifest['files_sha256'].items():
+        path = ROOT / name
+        actual = (check.digest(path.read_bytes()) if path.suffix in {'.csv', '.bundle', '.patch'}
+                  else text_hash(path))
+        require(actual == expected, '补充协议校验失败 ' + name)
+    require(text_hash(ROOT / V1['protocol_file']) == V1['protocol_sha256'], '原协议已变化')
+    require(check.git('rev-parse', 'HEAD:course/formal').decode().strip() == manifest['formal_tree']
+            and not check.git('diff', 'HEAD', '--', 'course/formal'), '原批次数据已变化')
+    require(read(E10/'labels.lock.json')['runner'] == manifest['original_runner'], '原冻结版本不符')
+    if check.git('tag', '--list', TAG).strip():
+        require(check.digest(check.git('show', TAG+':course/supplement/'+FREEZE.name))
+                == text_hash(FREEZE), '补充清单与附注标签不符')
+
+
 def prepare():
     """从四份增量包读取对象，不切换工作树，不覆盖本地分支。"""
+    check_freeze()
     for name, expected in V1['files_sha256'].items():
         require(text_hash(ROOT / name) == expected, '冻结文件已变化 ' + name)
     samples = {}
@@ -67,6 +88,7 @@ def prepare():
     hashes = {k: v['source_sha256'] for k, v in samples.items()}
     require(len(set(hashes.values())) == 14 and hashes['D09'] == hashes['V01'],
             '独立源码不足或旧的重复关系改变')
+    read_labels(LABELS, samples)
     print('15 commits, 14 distinct changes. D09 and V01 share one change.')
     return samples
 
@@ -112,6 +134,7 @@ def read_labels(path, samples):
     for name, r in labels.items():
         require(samples[name]['target'] == r['target'], name + ' 标签与提交不符')
     require(labels['D09']['label'] == labels['V01']['label'], '重复项标签冲突')
+    require(path.read_bytes() == LABELS.read_bytes(), '补充标签与冻结文件不一致')
     return labels
 
 
@@ -149,39 +172,105 @@ def environment():
 
 
 def lock_info():
-    return {p.name: text_hash(p) for p in [HERE/'batch.py', HERE/'stats.py', HERE/'samples/index.json']}
+    return {p.name: text_hash(p) for p in [HERE/'batch.py', HERE/'stats.py', HERE/'samples/index.json', FREEZE]}
 
 
 def check_runner(sha):
     require(len(sha) == 40 and all(c in '0123456789abcdef' for c in sha), '补充运行提交无效')
+    if check.git('tag', '--list', TAG).strip():
+        require(sha == check.git('rev-parse', TAG+'^{commit}').decode().strip(), '采集提交与标签不符')
     for name, expected in lock_info().items():
         path = 'course/supplement/' + ('samples/' if name == 'index.json' else '') + name
         require(check.digest(check.git('show', sha + ':' + path)) == expected,
                 '运行器版本不一致 ' + name)
 
 
-def collect(samples, labels_path, out):
+def source_for(folder, name, reason=None):
+    """有效首轮优先。仅有明确故障记录时允许使用第二轮。"""
+    failure = folder/'failures'/(name+'.json')
+    retry = folder/'retry'/name
+    if not failure.exists():
+        require(not retry.exists(), name + ' 无故障记录，禁止补跑')
+        return folder
+    fault = read(failure)
+    require(fault['id'] == name and fault['error'].strip(), name + ' 故障登记不完整')
+    first = folder/(name+'.json')
+    if first.exists():
+        require(not read(first)['improved']['agent_valid'], name + ' 有效首轮禁止补跑')
+    require(not (folder/'receipts'/(name+'.json')).exists(), name + ' 首轮回执冲突')
+    if reason is not None:
+        require(reason.strip(), '须登记故障原因和排除依据')
+        retry.mkdir(parents=True, exist_ok=False)
+        save(retry/'retry.json', dict(id=name, reason=reason,
+             at=datetime.now(timezone.utc).isoformat(), failure_sha256=text_hash(failure)))
+    info = read(retry/'retry.json')
+    require(info['id'] == name and info['reason'].strip()
+            and info['failure_sha256'] == text_hash(failure), name + ' 补跑依据不匹配')
+    return retry
+
+
+def retry_plan(samples, out, runner, reason):
+    """复核已完成项，定位首个故障。只允许继续尚未启动的后续项。"""
+    for index, name in enumerate(EXTRA):
+        if (out/'failures'/(name+'.json')).exists() and not (out/'retry'/name).exists():
+            later = EXTRA[index+1:]
+            for other in later:
+                require(not any(out.rglob(other+'.json')) and not (out/'retry'/other).exists(),
+                        other + ' 已有记录，批次顺序冲突')
+            return [(name, source_for(out, name, reason))] + [(other, out) for other in later]
+        source = source_for(out, name)
+        aligned(read(source/(name+'.json')), name, samples[name], source, runner)
+    raise ValueError('无可补跑的故障样例')
+
+
+def attempt(row, dest, runner):
+    name = row['id']
+    args = argparse.Namespace(provider='codex', live=True, replay_cli=None, human=None, out=dest)
+    try:
+        record = run.run(row, args, '')
+    except (subprocess.TimeoutExpired, TimeoutError, OSError) as error:
+        save(dest/'failures'/(name+'.json'), dict(id=name, error=str(error),
+             at=datetime.now(timezone.utc).isoformat()))
+        raise
+    save(dest/(name+'.json'), record)
+    if not record['improved']['agent_valid']:
+        error = record['improved']['agent'].get('error') or '无效回执'
+        save(dest/'failures'/(name+'.json'), dict(id=name, error=error,
+             at=datetime.now(timezone.utc).isoformat()))
+        raise ValueError(name + ' 审查失败，保留原始记录，暂停采集')
+    aligned(record, name, row, dest, runner)
+    print(run.summary(record), flush=True)
+
+
+def collect(samples, labels_path, out, retry_reason=None):
     require(not os.getenv('GITHUB_ACTIONS'), 'CI 不得在线调用模型')
+    require(out.resolve() == (HERE/'online').resolve(), '采集仅允许使用固定目录 online')
     read_labels(labels_path, samples)
     env = environment()
     require(all(V1['environment'][k] == v for k,v in env.items()),
             '请回到原评测环境执行。当前环境 ' + str(env))
     agent.codex_command(ROOT)
     runner = check.git('rev-parse', 'HEAD').decode().strip()
+    require(runner == check.git('rev-parse', TAG+'^{commit}').decode().strip(),
+            '采集须使用补充冻结提交')
     check_runner(runner)
     require(not check.git('diff','HEAD','--','course/supplement/*.py','course/supplement/samples'),
             '请先固定补充代码版本')
-    out.mkdir(parents=True, exist_ok=False)
     data = labels_path.read_bytes()
-    (out/'labels.csv').write_bytes(data)
-    save(out/'lock.json',dict(version=SCHEMA, runner=runner, env=env, code=lock_info(),
-         labels_sha256=check.digest(data), locked_at=datetime.now(timezone.utc).isoformat()))
-    args = argparse.Namespace(provider='codex', live=True, replay_cli=None, human=None, out=out)
-    for name in EXTRA:
-        record = run.run(samples[name], args, '')
-        save(out/(name+'.json'), record)
-        print(run.summary(record), flush=True)
-        aligned(record, name, samples[name], out, runner)
+    expected = dict(version=SCHEMA, runner=runner, env=env, code=lock_info(),
+                    labels_sha256=check.digest(data))
+    if retry_reason is None:
+        out.mkdir(parents=True, exist_ok=False)
+        (out/'labels.csv').write_bytes(data)
+        save(out/'lock.json', dict(**expected, locked_at=datetime.now(timezone.utc).isoformat()))
+        plan = [(name, out) for name in EXTRA]
+    else:
+        lock = read(out/'lock.json')
+        require(retry_reason.strip() and all(lock[k] == v for k, v in expected.items())
+                and (out/'labels.csv').read_bytes() == data, '补跑理由、环境或版本不符')
+        plan = retry_plan(samples, out, runner, retry_reason)
+    for name, dest in plan:
+        attempt(samples[name], dest, runner)
 
 
 def verify(samples, folder, out):
@@ -198,7 +287,7 @@ def verify(samples, folder, out):
     rows = []
     for name in DEV + HOLD + EXTRA:
         extra = name in EXTRA
-        source = folder if extra else OLD
+        source = source_for(folder, name) if extra else OLD
         record = read(source / (name + '.json'))
         runner = lock['runner'] if extra else frozen
         row = aligned(record, name, samples[name], source, runner)
@@ -232,8 +321,9 @@ def verify(samples, folder, out):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('action', choices=['check','collect','verify'])
-    parser.add_argument('--labels', type=Path, default=HERE/'review.csv')
+    parser.add_argument('action', choices=['check','collect','retry','verify'])
+    parser.add_argument('--reason', help='单例故障的原因和排除依据')
+    parser.add_argument('--labels', type=Path, default=LABELS)
     parser.add_argument('--data', type=Path, default=HERE/'online')
     parser.add_argument('--out', type=Path, default=ROOT/'course-output/supplement')
     args = parser.parse_args()
@@ -241,8 +331,10 @@ def main():
     samples = prepare()
     if args.action == 'check':
         precheck(samples, args.out)
-    elif args.action == 'collect':
-        collect(samples, args.labels, args.data)
+    elif args.action in ('collect', 'retry'):
+        if (args.action == 'retry') != bool(args.reason and args.reason.strip()):
+            parser.error('仅 retry 需要非空 --reason')
+        collect(samples, args.labels, args.data, args.reason if args.action == 'retry' else None)
     else:
         require(not args.out.exists(), '请换一个新的输出目录')
         verify(samples, args.data, args.out)

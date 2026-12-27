@@ -1,0 +1,33 @@
+{
+  "version": "supplement-1.1",
+  "tag": "course/supplement-freeze-v1.1",
+  "branch": "course/supplement",
+  "source_commit": "3ce47335033fa7fb2f81b51762671bb07d1455ea",
+  "original_tag": "course/part3-freeze-v1",
+  "original_runner": "7f5bc6ecb3e191d4bd27483c46179e08c5dc577c",
+  "formal_tree": "2555b3394f3f4f52a05962d29f77f7e29db2770a",
+  "order": [
+    "D10",
+    "D11"
+  ],
+  "files_sha256": {
+    ".github/workflows/course-supplement.yml": "75d0aaefc830c7c0d71c9e733ec3070f23eab461e957fcdd3296d8877f91cf0f",
+    "course/evaluation/freeze-v1.json": "56070592b8a0cfd6173341bcc5029673cdfa3a4de12c068098850f85b240969d",
+    "course/report/evidence/E10/labels.csv": "0c1d2c01bd57b636ae08618cced4947ef43c9aebf061664379e62fe588a6e412",
+    "course/report/evidence/E10/labels.lock.json": "4896f740b65f5a41fde71c2bdc529498b928cebd48f58e699af001ea00adea3b",
+    "course/report/evidence/E12/guard.py": "4824df08c313a3abc11482623287ab5b68ab73d5546e6fbd65c8b41a75d9b8db",
+    "course/supplement/batch.py": "ae031c68888207f773d92992e62bd5277d65b6c1a6ed0493237eaaea0282310b",
+    "course/supplement/labels.csv": "308768c40b3a51e242ad2f5bcc6d398060bd02087397028b2c02732871416eda",
+    "course/supplement/precheck/D10.json": "4d368d07ee879750d7cb7e69f1db2f738de844937e02b6c5b0bf17890358a59d",
+    "course/supplement/precheck/D11.json": "57bbd5fa59501ad1a118bd204e03b229479e8bc8adb6279ea939e10271e57c81",
+    "course/supplement/review.csv": "93d035abc204ee088514138db237c203d6ae27afe00265b4d645915eed0a6eff",
+    "course/supplement/samples/D10.patch": "9237327ea5eef8eff7458ffdf4facd40715495e5e3779381870980160f99724c",
+    "course/supplement/samples/D11.patch": "b5de0000d8ba5ffefaa32f3da227e124eca49c4b6bcb440c78625868aa3112b6",
+    "course/supplement/samples/index.json": "f94a735e2555c2d922bd83208ceb07cb4d6c8d33a1c61acb611f39510e3488f4",
+    "course/supplement/samples/samples.bundle": "c0c53d0311fcbbbb67bc34ca17796190b7f2e9fa8b841c0c4c5db4f467d2dbf7",
+    "course/supplement/stats.py": "d85da09c97227718441b74a152e1caf9cb598ab7d6b473cca07f60c0e13a2555",
+    "course/supplement/test_batch.py": "0a6528465e38b56f19428e302d27f71e2665bb408f2dfeafc2449127c2541139",
+    "course/supplement/test_stats.py": "0b6d9de04fa3a0378c463d181a3438d4e32a9f6c6d0bc2ed8c56c8ccf9229292",
+    "course/supplement/实验规则补充协议.md": "f7e408889f3c84c76f99bc58bf35b7ffaacaf58f91393f8abe5f3e33477b2915"
+  }
+}
