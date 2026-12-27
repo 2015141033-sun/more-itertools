@@ -1,166 +1,170 @@
-"""用经核对的两张 CSV 绘制报告图 3–5。依赖 Pillow、Microsoft YaHei。"""
+"""Draw report figures 3–5 from independently verified live observations."""
 import argparse
-import csv
-from decimal import Decimal as D, ROUND_HALF_UP
 from functools import lru_cache
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
-home = Path(__file__).resolve().parents[1] / 'evidence/E11'
-S = 2
-ink, muted, rule = '#142F45', '#4D6476', '#D7E2E8'
-blue, teal, pale, amber = '#426396', '#007568', '#8DCEC1', '#A44D0C'
-bg = '#F1F5F8'
+from final_statistics import NAMES, compute, two
 
-
-def read(name):
-    with (home / name).open(encoding='utf-8-sig', newline='') as f:
-        return list(csv.DictReader(f))
+INK, MUTED, LINE = "#132F49", "#486178", "#D8E2EA"
+BLUE, TEAL, LIGHT = "#395FA7", "#00786D", "#9DD6CA"
+AMBER, PALE, GREY = "#9A480C", "#DCF4ED", "#F2F6FA"
 
 
 @lru_cache(None)
 def font(size, bold):
-    return ImageFont.truetype(str(args.bold_font if bold else args.font), size*S)
+    return ImageFont.truetype(str(args.bold_font if bold else args.font), size * S)
 
 
-def box(x, y, w, h, fill):
-    draw.rectangle(tuple(round(z*S) for z in (x,y,x+w,y+h)), fill)
+def box(x, y, w, h, fill, radius=0):
+    bounds = tuple(round(z * S) for z in (x, y, x+w, y+h))
+    draw.rounded_rectangle(bounds, radius=radius*S, fill=fill)
 
 
-def txt(x, y, content, size=19, color=ink, bold=False, align='l'):
-    draw.text((round(x*S),round(y*S)), str(content), font=font(size,bold), fill=color, anchor=align+'m')
+def text(x, y, value, size=19, color=INK, bold=False, align="l"):
+    draw.text((round(x*S), round(y*S)), str(value), font=font(size, bold),
+              fill=color, anchor=align + "m")
 
 
-def point(x,y,col,r=6):
-    draw.ellipse([(x-r)*S,(y-r)*S,(x+r)*S,(y+r)*S],fill=col)
+def dot(x, y, radius, fill):
+    draw.ellipse(tuple(round(z*S) for z in (x-radius, y-radius, x+radius, y+radius)), fill)
 
 
-def init(height,title,sub):
-    global im, draw
-    im = Image.new('RGB',(1200*S,height*S),'white')
-    draw = ImageDraw.Draw(im)
-    box(36,29,7,32,teal)
-    txt(59,43,title,30,ink,True)
-    txt(36,91,sub,20,muted)
+def start(height, number, title, caption):
+    global canvas, draw
+    canvas = Image.new("RGB", (1200*S, height*S), "white")
+    draw = ImageDraw.Draw(canvas)
+    box(40, 35, 6, 70, TEAL, 3)
+    text(65, 49, title, 32, INK, True)
+    text(65, 92, caption, 18, MUTED)
+    text(1160, 51, f"图  {number:02}", 21, TEAL, True, "r")
 
 
-def finish(name,foot):
-    bottom = im.height//S
-    box(36,bottom-64,1128,1,rule)
-    txt(36,bottom-33,foot,18,muted)
-    im.save(out / (name+'.png'),dpi=(200,200))
+def finish(name, note):
+    y = canvas.height // S - 73
+    box(40, y, 1120, 1, LINE)
+    text(40, y+34, note, 18, MUTED)
+    canvas.save(args.out / (name + ".png"))
 
 
-def fmt(value):
-    return str(D(value).quantize(D('0.01'),rounding=ROUND_HALF_UP))
-
-
-def rate_chart():
-    init(580,'两组在应阻断样例中的漏放率','横轴为漏放率，括号内为漏放数 / 应阻断数。右列为改进组相对基线组的降幅。')
-    x0,w = 270,650
-    for i in range(6):
-        x = x0+i*w/5
-        box(x,156,1,331,rule)
-        txt(x,135,f'{i*20}%',18,muted,False,'m')
-    txt(1086,135,'降低（百分点）',18,muted,False,'m')
-    for i,(key,name) in enumerate([('all','总体'),('dev','开发集'),('holdout','留出集')]):
-        y = 207+114*i
-        a,b = [next(r for r in metrics if r['split']==key and r['group']==g) for g in ('baseline','improved')]
-        txt(36,y-13,name,23,ink,True)
-        txt(36,y+17,'n = '+a['n'],18,muted)
-        if i: box(36,y-57,1128,1,rule)
-        for j,(r,label,col) in enumerate([(a,'基线组',blue),(b,'改进组',teal)]):
-            rate = float(r['miss_rate'])*100
-            cy = y-20+40*j
-            txt(246,cy,label,20,col,True,'r')
-            length = w*rate/100
-            if length:
-                box(x0,cy-11,length,22,col)
+def rates(metrics):
+    start(682, 3, "缺陷变更的漏放率", "分母为各范围内的应阻断变更数。条形越短，漏放越少。")
+    x0, w = 232, 514
+    for j, (label, color) in enumerate([("基线组", BLUE), ("改进组", TEAL)]):
+        box(42+j*127, 137, 25, 14, color, 3)
+        text(78+j*127, 143, label, 19, color, True)
+    text(901, 143, "漏放率（例数）", 18, MUTED, True, "m")
+    text(1083, 143, "降幅（百分点）", 18, MUTED, True, "m")
+    for j in range(6):
+        x = x0 + w*j/5
+        box(x, 176, 0.6, 378, LINE)
+        text(x, 576, f"{j*20}%", 17, MUTED, False, "m")
+    for j, scope in enumerate(("distinct", "distinct_dev", "holdout")):
+        y = 239 + j*126
+        base, improved = (metrics[scope, g] for g in ("baseline", "improved"))
+        text(42, y-15, NAMES[scope], 23, INK, True)
+        text(42, y+20, f"{base['n']} 项变更", 18, MUTED)
+        for dy, row, color in [(-21, base, BLUE), (21, improved, TEAL)]:
+            rate = row["miss_rate"]
+            if rate:
+                box(x0, y+dy-12, w*float(rate), 24, color, 3)
             else:
-                box(x0-1,cy-11,3,22,col)
-            box(x0+length+6,cy-15,146,30,'white')
-            txt(x0+length+12,cy,f"{rate:.2f}%  ({r['FN']}/{r['should_block']})",19,col,True)
-        delta = 100*(D(a['miss_rate'])-D(b['miss_rate']))
-        txt(1086,y,fmt(delta),26,teal,True,'m')
-    finish('miss-rates','总体包含开发集和留出集。留出集仅有 2 个应阻断样例，其中 1 例的判断发生变化。')
+                dot(x0, y+dy, 5, color)
+            text(894, y+dy, two(rate*100)+"%", 23, color, True, "r")
+            text(980, y+dy, f"{row['FN']} / {row['should_block']}", 19, MUTED, False, "r")
+        delta = (base["miss_rate"] - improved["miss_rate"])*100
+        box(1010, y-27, 148, 54, PALE, 8)
+        text(1084, y, two(delta), 25, TEAL, True, "m")
+        if j < 2:
+            box(40, y+63, 1120, 0.5, LINE)
+    finish("miss-rates", "去重开发集与原留出集合计 14 项独立变更。D10、D11 均应通过，未增加漏放率的分母。")
 
 
-def positions():
-    for i,r in enumerate(cases):
-        yield r, 188+i*43+(14 if i>=9 else 0)
+def case_rows(rows):
+    for j, r in enumerate(rows):
+        y = 211 + 45*j + 16*(j >= 9) + 16*(j >= 13)
+        if j in (0, 9, 13):
+            count, label = {0: (9, "原开发集"), 9: (4, "原留出集"), 13: (2, "补充批次")}[j]
+            box(40, y-22, 106, count*45-1, GREY, 5)
+            text(93, y+(count-1)*22.5, label, 18, MUTED, True, "m")
+        key = r["id"]
+        text(199, y, key, 19, INK, True, "m")
+        if key == "D09":
+            text(222, y-4, "*", 18, MUTED, True)
+        box(153, y+22, 1007, 0.5, LINE)
+        yield y, r
 
 
-def rowbase(r,y):
-    if r['id']=='V01':
-        box(36,y-29,1128,2,'#AEC5D1')
-    txt(43,y,'开发集' if r['split']=='dev' else '留出集',18,muted)
-    txt(167,y,r['id'],20,ink,True,'m')
+def decisions(rows):
+    start(986, 4, "逐例判定与测试证据", "15 个目标提交  /  每例 19 项原有测试、20 项回归检查及 1 份 AI 审查回执")
+    box(40, 129, 1120, 47, INK, 6)
+    columns = [(93, "范围"), (199, "编号"), (309, "人工标签"), (437, "基线组"),
+               (562, "原测试失败"), (690, "回归失败"), (802, "AI 提示"), (924, "改进组"), (1080, "结果")]
+    for x, label in columns:
+        text(x, 152, label, 18, "white", True, "m")
+    for y, r in case_rows(rows):
+        positive = r["label"] == "BLOCK"
+        b, i = r["baseline"], r["improved"]
+        text(309, y, "应阻断" if positive else "应通过", 18, INK, False, "m")
+        for x, mode in [(437, b), (924, i)]:
+            text(x, y, mode, 18, INK if mode == "BLOCK" else MUTED, mode == "BLOCK", "m")
+        for x, n in [(562, 19-r["upstream_passed"]), (690, 20-r["regression_passed"]),
+                     (802, r["findings"])]:
+            text(x, y, n, 19, INK if n else "#637689", bool(n), "m")
+        outcome, fg, bg = {
+            ("PASS", "PASS", "PASS"): ("均放行", MUTED, GREY),
+            ("BLOCK", "BLOCK", "BLOCK"): ("均拦截", BLUE, "#E7EEFC"),
+            ("BLOCK", "PASS", "BLOCK"): ("新增拦截", TEAL, PALE),
+            ("BLOCK", "PASS", "PASS"): ("仍漏放", AMBER, "#FFE9CF"),
+        }[r["label"], b, i]
+        box(1011, y-16, 138, 32, bg, 5)
+        text(1080, y, outcome, 18, fg, True, "m")
+    finish("paired-decisions", "* D09 与 V01 变更相同，合并去重保留 V01。失败与提示列按项计数，判定列保留门禁原始结果。")
 
 
-def case_chart():
-    init(821,'逐例判断与拦截依据','上游与回归两列为失败项数，AI 列为高风险提示数。两组均无 REVIEW。')
-    xs = [167,288,424,555,676,787,912,1082]
-    box(36,122,1128,42,ink)
-    txt(43,142,'子集',19,'white',True)
-    for x,t in zip(xs,['编号','行为标签','基线组','上游 / 19','回归 / 20','AI 提示','改进组','配对结果']):
-        txt(x,142,t,19,'white',True,'m')
-    for r,y in positions():
-        changed = r['baseline'] != r['improved']
-        missed = r['improved']!=r['label']
-        color = amber if missed else teal if changed else ink
-        if missed or changed:
-            box(36,y-21,1128,42,'#FFF1DF' if missed else '#E4F5F0')
-            box(36,y-21,4,42,color)
-        rowbase(r,y)
-        state = '仍漏放' if missed else '新增拦截' if changed else '均拦截' if r['label']=='BLOCK' else '均放行'
-        data = ['应阻断' if r['label']=='BLOCK' else '应通过',r['baseline'],
-                19-int(r['upstream_passed']),20-int(r['regression_passed']),int(r['findings']),r['improved'],state]
-        for k,(x,t) in enumerate(zip(xs[1:],data)):
-            txt(x,y,t,19,color if k>=5 else muted if t==0 else ink,k>=5 or isinstance(t,int) and t>0,'m')
-        box(36,y+21,1128,0.5,rule)
-    finish('paired-decisions','D09 与 V01 的代码变更相同。6 项 AI 提示均对应回归测试失败，人工复核决定均为 BLOCK。')
+def times(rows):
+    start(986, 5, "在线检查耗时与构成", "单位为秒  /  条形全长表示改进组总耗时，圆点表示同一提交的基线组耗时。")
+    x0, w = 259, 555
+    dot(53, 141, 6, BLUE)
+    text(71, 140, "基线组", 18, BLUE, True)
+    box(173, 133, 25, 15, TEAL, 2)
+    text(209, 140, "AI 调用", 18, TEAL, True)
+    box(319, 133, 25, 15, LIGHT, 2)
+    text(355, 140, "改进组其余耗时", 18, MUTED, True)
+    for j in range(5):
+        x = x0 + w*j/4
+        text(x, 175, j*5, 16, MUTED, False, "m")
+        box(x, 191, 0.5, 702, LINE)
+    columns = [(922, "基线组", "baseline_seconds", BLUE), (1037, "改进组", "improved_seconds", INK),
+               (1156, "AI 调用", "ai_seconds", TEAL)]
+    for x, label, _, color in columns:
+        text(x, 157, label, 18, color, True, "r")
+    for y, r in case_rows(rows):
+        def length(field):
+            return w*float(r[field])/20
+        if r["improved_seconds"] > 20:
+            raise ValueError("Time outside chart scale")
+        box(x0, y-3, length("improved_seconds"), 16, LIGHT)
+        box(x0, y-3, length("ai_seconds"), 16, TEAL)
+        dot(x0 + length("baseline_seconds"), y-11, 5, BLUE)
+        for x, _, field, color in columns:
+            text(x, y, two(r[field]), 19, color, True, "r")
+    finish("online-time", "* D09 仅在合并去重时排除。AI 调用已计入改进组总耗时，两组均不含人工等待、CI 排队和离线复验。")
 
 
-def time_chart():
-    init(821,'逐例在线检查耗时','改进组的总耗时包含 AI 调用。图中横轴与右侧数值的单位均为秒。')
-    for x,col,t in [(551,blue,'基线组'),(712,teal,'AI 调用'),(874,pale,'改进组其他环节')]:
-        if col==blue: point(x,45,col,7)
-        else: box(x-8,37,16,16,col)
-        txt(x+18,44,t,19,ink,True)
-    x0,w = 234,575
-    for r,y in positions():
-        if int(r['id'][1:])%2: box(36,y-21,1128,42,'#F6F9FB')
-    for i in range(5):
-        x = x0+w*i/4
-        box(x,161,1,583,rule)
-        txt(x,139,i*5,18,muted,False,'m')
-    for x,t in zip([920,1034,1158],['基线组','改进组','其中 AI']):
-        txt(x,139,t,19,ink,True,'r')
-    txt(43,139,'子集',19,ink,True)
-    txt(167,139,'编号',19,ink,True,'m')
-    for r,y in positions():
-        rowbase(r,y)
-        b,m,a = [float(r[k+'_seconds']) for k in ('baseline','improved','agent')]
-        box(x0,y-4,w*m/20,16,pale)
-        box(x0,y-4,w*a/20,16,teal)
-        point(x0+w*b/20,y-12,blue,6)
-        for x,v,c in zip([920,1034,1158],[b,m,a],[blue,ink,teal]):
-            txt(x,y,fmt(v),19,c,True,'r')
-    finish('online-time','每个提交各有 1 次有效在线观测。基线组先执行，耗时均不含输入准备、人工等待、CI 排队与离线复验。')
-
-
-if __name__ == '__main__':
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out', type=Path, required=True, help='输出到新目录')
-    parser.add_argument('--font', type=Path, default=Path('C:/Windows/Fonts/msyh.ttc'))
-    parser.add_argument('--bold-font', type=Path, default=Path('C:/Windows/Fonts/msyhbd.ttc'))
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--font", type=Path, default=Path("C:/Windows/Fonts/msyh.ttc"))
+    parser.add_argument("--bold-font", type=Path, default=Path("C:/Windows/Fonts/msyhbd.ttc"))
+    parser.add_argument("--scale", type=int, choices=(1, 2), default=2)
     args = parser.parse_args()
     if not args.font.is_file() or not args.bold_font.is_file():
-        parser.error('请用 --font 和 --bold-font 指定常规与粗体中文字体路径')
-    cases = read('逐例明细.csv')
-    metrics = read('分组统计.csv')
-    out = args.out
-    out.mkdir(parents=True, exist_ok=False)
-    rate_chart()
-    case_chart()
-    time_chart()
+        parser.error("请用 --font 和 --bold-font 指定常规与粗体中文字体路径")
+    S = args.scale
+    observations, metrics = compute()
+    args.out.mkdir(parents=True, exist_ok=False)
+    rates(metrics)
+    decisions(observations)
+    times(observations)

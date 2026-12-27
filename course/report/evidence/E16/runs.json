@@ -1,0 +1,125 @@
+{
+  "sha": "1295ad0227d58822a05045f3cc712c9e431ec9bb",
+  "workflow_runs": [
+    {
+      "id": 52059678952,
+      "name": "Course supplement D10 D11",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2,
+      "jobs_url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/runs/52059678952/jobs",
+      "logs_url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/runs/52059678952/logs",
+      "workflow_id": 469843572
+    },
+    {
+      "id": 52059678861,
+      "name": "Python package",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 12,
+      "jobs_url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/runs/52059678861/jobs",
+      "logs_url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/runs/52059678861/logs",
+      "workflow_id": 468911252
+    }
+  ],
+  "jobs": [
+    {
+      "id": 160969585997,
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52059678952,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check the two new commits and their independence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify frozen rules and supplementary statistics",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Replay the original 13 pairs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Replay supplementary receipts when submitted",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 17955348113,
+      "name": "supplement-52059678952-1",
+      "size_in_bytes": 47508,
+      "url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/artifacts/17955348113",
+      "archive_download_url": "https://api.github.com/repos/2015141033-sun/more-itertools/actions/artifacts/17955348113/zip",
+      "expired": false,
+      "created_at": "2026-12-27T04:57:41Z",
+      "expires_at": "2027-03-27T04:57:09Z",
+      "updated_at": "2026-12-27T04:57:41Z",
+      "digest": "sha256:244fedc132c5793a554c84f91f9957d5cf31d808d1312008612012133a92208b",
+      "workflow_run": {
+        "id": 52059678952,
+        "repository_id": 1511054720,
+        "head_repository_id": 1511054720,
+        "head_branch": "course/supplement",
+        "head_sha": "1295ad0227d58822a05045f3cc712c9e431ec9bb"
+      }
+    }
+  ],
+  "upstream_error": "2026-12-27T04:57:20.1277452Z ##[error]The version '3.14.0-rc.2' with architecture 'x64' was not found for Ubuntu 26.04."
+}

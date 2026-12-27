@@ -1,0 +1,18 @@
+{
+  "version": "supplement-1.1",
+  "runner": "a9ad25de8a91c5715c6947ab31551067572bdc30",
+  "env": {
+    "python": "3.14.10",
+    "system": "Windows-11-10.0.26300-SP0",
+    "git": "2.56.0.windows.4",
+    "node": "26.13.0"
+  },
+  "code": {
+    "batch.py": "ae031c68888207f773d92992e62bd5277d65b6c1a6ed0493237eaaea0282310b",
+    "stats.py": "d85da09c97227718441b74a152e1caf9cb598ab7d6b473cca07f60c0e13a2555",
+    "index.json": "f94a735e2555c2d922bd83208ceb07cb4d6c8d33a1c61acb611f39510e3488f4",
+    "freeze-v1.1.json": "f57808d65735b80aff48b1efbb6f848f9cf44b5cb9a8520460a975149645a0c3"
+  },
+  "labels_sha256": "308768c40b3a51e242ad2f5bcc6d398060bd02087397028b2c02732871416eda",
+  "locked_at": "2026-12-27T05:00:34.114314+00:00"
+}

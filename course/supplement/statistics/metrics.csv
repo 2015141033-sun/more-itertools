@@ -1,0 +1,13 @@
+﻿split,group,n,TP,FP,TN,FN,miss_rate,false_block_rate,review_count,review_rate,median_seconds
+original,baseline,13,2,0,6,5,0.7142857142857143,0.0,0,0.0,0.5907
+original,improved,13,6,0,6,1,0.14285714285714285,0.0,0,0.0,14.6998
+additional,baseline,2,0,0,2,0,,0.0,0,0.0,0.53835
+additional,improved,2,0,0,2,0,,0.0,0,0.0,13.03825
+distinct,baseline,14,2,0,7,5,0.7142857142857143,0.0,0,0.0,0.58975
+distinct,improved,14,6,0,7,1,0.14285714285714285,0.0,0,0.0,14.1625
+distinct_dev,baseline,10,1,0,5,4,0.8,0.0,0,0.0,0.58975
+distinct_dev,improved,10,4,0,5,1,0.2,0.0,0,0.0,14.1625
+holdout,baseline,4,1,0,2,1,0.5,0.0,0,0.0,0.5973999999999999
+holdout,improved,4,2,0,2,0,0.0,0.0,0,0.0,14.10355
+unseen_holdout,baseline,3,1,0,1,1,0.5,0.0,0,0.0,0.6122
+unseen_holdout,improved,3,2,0,1,0,0.0,0.0,0,0.0,15.1882

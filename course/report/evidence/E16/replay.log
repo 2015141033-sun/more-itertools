@@ -1,0 +1,43 @@
+2026-12-27T04:57:16.0068269Z  * [new tag]         course/supplement-freeze-v1.1 -> course/supplement-freeze-v1.1
+2026-12-27T04:57:16.0161471Z 1295ad0227d58822a05045f3cc712c9e431ec9bb
+2026-12-27T04:57:16.0758378Z 1295ad0227d58822a05045f3cc712c9e431ec9bb
+2026-12-27T04:57:26.4021847Z 15 commits, 14 distinct changes. D09 and V01 share one change.
+2026-12-27T04:57:26.4023046Z D10 cac6ea106a8de7c3566e2e43b81ebaebb619e15c upstream 19/19, regression 20/20, Decimal 6/6 (no model)
+2026-12-27T04:57:26.4024226Z D11 ef10f8595db5046d8fcfd46f8d4fef80feb5ffb3 upstream 19/19, regression 20/20, Decimal 6/6 (no model)
+2026-12-27T04:57:27.2462812Z Ran 19 tests in 0.587s
+2026-12-27T04:57:27.2463164Z OK
+2026-12-27T04:57:27.3923064Z Ran 2 tests in 0.000s
+2026-12-27T04:57:27.3923710Z OK
+2026-12-27T04:57:27.5420629Z Ran 3 tests in 0.004s
+2026-12-27T04:57:27.5420899Z OK
+2026-12-27T04:57:28.1081522Z Ran 9 tests in 0.313s
+2026-12-27T04:57:28.1081774Z OK
+2026-12-27T04:57:28.1085898Z 15 commits, 14 distinct changes. D09 and V01 share one change.
+2026-12-27T04:57:29.1431711Z ### 🟢 D01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:29.1433302Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T04:57:30.0620451Z ### 🔴 D02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:30.0621898Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+2026-12-27T04:57:31.0085675Z ### 🔴 D03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:31.0086512Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20
+2026-12-27T04:57:31.9261536Z ### 🟢 D04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:31.9262106Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T04:57:32.8603434Z ### 🟢 D05 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:32.8604059Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T04:57:33.7856954Z ### 🔴 D06 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:33.7857830Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 16/20
+2026-12-27T04:57:34.7136923Z ### 🔴 D07 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:34.7137505Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+2026-12-27T04:57:35.6356703Z ### 🟢 D08 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:35.6364172Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T04:57:36.5533873Z ### 🟢 D09 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:36.5534477Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T04:57:37.4826586Z ### 🟢 V01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:37.4827167Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T04:57:38.4034247Z ### 🔴 V02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:38.4035330Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 14/20
+2026-12-27T04:57:39.3283611Z ### 🔴 V03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:39.3284194Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 19/20
+2026-12-27T04:57:40.2423798Z ### 🟢 V04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T04:57:40.2424376Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T04:57:40.2463962Z codex 13 份审查证据有效。实际状态 ['BLOCK', 'PASS'] 自检成功不代表全部允许合并。
+2026-12-27T04:57:41.7484485Z Artifact download URL: https://github.com/2015141033-sun/more-itertools/actions/runs/52059678952/artifacts/17955348113

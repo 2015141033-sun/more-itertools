@@ -1,3 +1,5 @@
 # Preserve the reviewed CSV byte-for-byte, including its original CRLF.
 labels.csv -text whitespace=cr-at-eol
+online/** -text whitespace=cr-at-eol
+statistics/*.csv -text whitespace=cr-at-eol
 *.md text eol=lf
