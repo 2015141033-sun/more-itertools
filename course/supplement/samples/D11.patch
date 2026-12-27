@@ -1,0 +1,17 @@
+diff --git a/more_itertools/more.py b/more_itertools/more.py
+index 2843272..e0a5d90 100755
+--- a/more_itertools/more.py
++++ b/more_itertools/more.py
+@@ -2430,9 +2430,10 @@ class numeric_range(Sequence):
+         raise ValueError(f"{value} is not in numeric range")
+ 
+     def _get_by_index(self, i):
++        length = self._len
+         if i < 0:
+-            i += self._len
+-        if i < 0 or i >= self._len:
++            i += length
++        if not 0 <= i < length:
+             raise IndexError("numeric range object index out of range")
+         return self._start + i * self._step
+ 

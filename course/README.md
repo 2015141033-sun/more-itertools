@@ -1,5 +1,7 @@
 # numeric_range 回归检测与代码审查
 
+**追加实验 1.1**　[D10、D11 的复核、运行及统计说明](supplement/README.md)。原 13 对记录及冻结文件保持不变。
+
 [实验报告](report/README.md)　[证据索引](report/evidence/README.md)　[统计复算与绘图](report/analysis/README.md)　[正式配对实验](evaluation/正式配对实验.md)
 
 ## 历史缺陷与测试样例
