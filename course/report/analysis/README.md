@@ -1,6 +1,6 @@
 # 正式实验复算与图表
 
-[实验报告](../README.md) · [证据索引](../evidence/README.md) · [冻结协议](../../evaluation/实验规则冻结协议.md)
+[实验报告](../README.md) · [证据索引](../evidence/README.md) · [实验协议](../../evaluation/实验协议.md)
 
 ## 数据与口径
 

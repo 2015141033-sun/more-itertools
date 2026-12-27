@@ -4,7 +4,7 @@
 
 **小组成员**　孙靖博、欧阳子乐、李斯
 
-[项目仓库](https://github.com/2015141033-sun/more-itertools/tree/course/part3)　[规则冻结版本](evidence/E01/冻结标签.txt)　[正式实验数据](https://github.com/2015141033-sun/more-itertools/tree/eddac83e362e407c0ebc7eb8f02ff599c1507f9c/course/formal)　[证据索引](evidence/README.md)　[复验指南](#verification)　[统计复算与绘图](analysis/README.md)
+[项目仓库](https://github.com/2015141033-sun/more-itertools/tree/course/supplement)　[实验协议](../evaluation/实验协议.md)　[原批次冻结记录](evidence/E01/冻结标签.txt)　[正式实验数据](https://github.com/2015141033-sun/more-itertools/tree/eddac83e362e407c0ebc7eb8f02ff599c1507f9c/course/formal)　[证据索引](evidence/README.md)　[复验指南](#verification)　[统计复算与绘图](analysis/README.md)
 
 ## 摘要
 
@@ -28,7 +28,7 @@ more-itertools 的两次历史修复暴露了同一类质量问题。负步长�
 
 基线组只执行 `NumericRangeTests`，范围限于目标类的 19 个上游测试方法。本文的 PASS 表示通过该范围内的检查，不代表仓库全部测试通过或维护者已同意合并。
 
-研究对象　[团队仓库](https://github.com/2015141033-sun/more-itertools)　[共同父提交 1806a75](https://github.com/2015141033-sun/more-itertools/commit/1806a75b836b9eff4a7885a96ece6183f5fb6409)　[冻结协议 1.0](https://github.com/2015141033-sun/more-itertools/blob/7f5bc6ecb3e191d4bd27483c46179e08c5dc577c/course/evaluation/实验规则冻结协议.md)　证据 E01、E02　[证据索引](evidence/README.md)
+研究对象　[团队仓库](https://github.com/2015141033-sun/more-itertools)　[共同父提交 1806a75](https://github.com/2015141033-sun/more-itertools/commit/1806a75b836b9eff4a7885a96ece6183f5fb6409)　[实验协议](../evaluation/实验协议.md)　证据 E01、E02　[证据索引](evidence/README.md)
 
 ## 二、历史缺陷与测试覆盖
 
@@ -197,7 +197,7 @@ D09 属于开发集补充样例，留出集在规则冻结后启用。[标签锁
 
 按组保留计数和分母，分母为零时不计算比率。改进组计时包含两套测试、模型调用、回执写入与门禁。两组上游测试的失败明细须一致，异常配对不得直接计分。
 
-方法依据　[实验规则冻结协议](https://github.com/2015141033-sun/more-itertools/blob/7f5bc6ecb3e191d4bd27483c46179e08c5dc577c/course/evaluation/实验规则冻结协议.md)　[统计程序](https://github.com/2015141033-sun/more-itertools/blob/7f5bc6ecb3e191d4bd27483c46179e08c5dc577c/course/evaluation/analyze.py)　证据 E01
+方法依据　[实验协议](../evaluation/实验协议.md)　[统计程序](https://github.com/2015141033-sun/more-itertools/blob/7f5bc6ecb3e191d4bd27483c46179e08c5dc577c/course/evaluation/analyze.py)　证据 E01
 
 ## 六、正式配对实验结果
 
@@ -461,7 +461,7 @@ D01 和 D02 的审查调用分别耗时 13.358 秒和 17.748 秒。两项观测�
 以下命令适用于新建的验收目录。已有完整仓库的读者可从导入样例开始。运行报告脚本需保留当前分支的报告目录。仓库的 `course/part3-freeze-v1` 标签固定运行器，`eddac83` 另含正式回执与配对记录。
 
 ```sh
-git clone --branch course/part3 https://github.com/2015141033-sun/more-itertools.git review-check
+git clone --branch course/supplement https://github.com/2015141033-sun/more-itertools.git review-check
 cd review-check
 git rev-parse HEAD
 git rev-parse "course/part3-freeze-v1^{}"
@@ -470,7 +470,7 @@ git fetch --no-tags course/review/extra/samples.bundle "refs/heads/samples/*:ref
 git fetch --no-tags course/holdout/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
 ```
 
-正式数据提交为 `eddac83e362e407c0ebc7eb8f02ff599c1507f9c`，报告所在提交另由 `git rev-parse HEAD` 标识。冻结标签解析结果应为 `7f5bc6ecb3e191d4bd27483c46179e08c5dc577c`。三个样例包提供各目标提交的 Git 对象。命令从仓库根目录运行，各次复验使用新的输出目录。
+正式数据提交为 `eddac83e362e407c0ebc7eb8f02ff599c1507f9c`，报告所在提交另由 `git rev-parse HEAD` 标识。冻结标签解析结果应为 `7f5bc6ecb3e191d4bd27483c46179e08c5dc577c`。上述三个样例包提供原批次 13 个目标提交的 Git 对象。[补充批次离线预检](../supplement/README.md)可同时导入四个样例包。命令从仓库根目录运行，各次复验使用新的输出目录。
 
 ### B.2　通过与阻断样例
 

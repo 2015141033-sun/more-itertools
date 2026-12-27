@@ -1,55 +1,41 @@
-# D10、D11 追加实验 · 协议 1.1
+# D10、D11 补充开发批次
 
-此目录在 course/part3 的 1c5d209 上追加。保留 [v1 冻结协议](../evaluation/实验规则冻结协议.md)、原 13 对在线记录和 15 个冻结文件。新入口直接复用 run.run、agent、gate、R01–R20 与原有指标函数。旧 run.py、ci.py 和 analyze.py 的编号范围只服务于原批次，**追加两例统一使用 batch.py**。
+[项目导航](../README.md) · [实验协议](../evaluation/实验协议.md) · [交叉复核标签](labels.csv) · [离线预检记录](precheck/) · [版本校验清单](freeze-v1.1.json)
 
-## 1. 复核与版本依据
+本目录提供两个补充变更的样例、复核证据、预检和分组统计程序。原批次数据见 [13 对正式实验记录](../formal/)。D10 与 D11 仅计入补充开发批次，独立性及统计范围见实验协议第 6 节。
 
-[补充协议 1.1](实验规则补充协议.md)及[版本清单](freeze-v1.1.json)绑定新增样例、[交叉复核标签](labels.csv)、规则版本和统计口径。冻结标签为 `course/supplement-freeze-v1.1`。D10 与 D11 属于补充开发样例，复核前已知初标，按知情交叉复核记录。[原始空表](review.csv)仅作格式参考。
+## 离线预检
 
-## 2. 安装和离线核对
-
-在一份新克隆中，从仓库根目录执行。需要完整 Git 历史，下载 GitHub ZIP 或浅克隆不能代替。离线检查推荐 Python 3.12 或 3.13，使用标准库。Python 3.10 对旧门禁单元测试中的 Z 时区解析支持不完整。
+从包含完整 Git 历史的仓库根目录执行，输出路径须为新目录。以下命令只读取本地 Git 对象和存档证据。
 
 ```sh
-git clone -b course/supplement https://github.com/2015141033-sun/more-itertools.git course-add
-cd course-add
-python -B course/supplement/batch.py check --out course-output/precheck
+python -B course/supplement/batch.py check --out ../supplement-precheck
 python -B course/supplement/test_batch.py
 python -B course/supplement/test_stats.py
 ```
 
-脚本从四个 Git bundle 导入样例到 refs/course-samples/，核对唯一父提交、源码摘要和冻结清单。独立样例以代码内容去重。check 只运行 19 项上游、20 项回归与 6 项 E12 极端 Decimal 复查，不生成 AI 结论，不调用在线模型。E12 不参与冻结门禁。原批次可另运行 `python -B course/ci.py --formal --provider codex --out course-output/v1`。
+[样例清单](samples/index.json)给出父提交、目标提交、补丁及源码摘要。预检核对 15 个提交和 14 项独立变更，分项运行 19 项上游测试、20 项回归测试及 6 项 E12 极端 Decimal 检查。原 13 对回执可按[正式批次说明](../evaluation/正式配对实验.md)单独复验。
 
-## 3. 在线采集与离线复验
+## 证据与统计
 
-在线采集须单独授权，且仅限原实验操作者在补充冻结标签对应提交上执行。使用相同机器、账号和 [冻结环境](../evaluation/freeze-v1.json)（Windows、Python 3.14.10、Git 2.56.0.windows.4、Node 26.13.0）。按 [原安装说明](../review/README.md) 指定 COURSE_CODEX_BIN，使用 codex-cli 0.180.0、gpt-6.3-astra、medium。只在本地登录，CI 不读取密钥。首次采集的正常请求数为两次。
+| 文件 | 核查内容 |
+| --- | --- |
+| [D10](samples/D10.patch)、[D11](samples/D11.patch) | 相对于同一基线的两项独立变更 |
+| [复核表](labels.csv)与[空白模板](review.csv) | 目标提交、人工判断、复核人、日期及行为依据 |
+| [离线预检](precheck/) | 仅包含测试证据，不进入在线计分 |
+| [批次核验程序](batch.py) | 版本绑定、回执校验、单例故障恢复及离线回放 |
+| [分组统计](stats.py) | 原批次、补充批次、合并去重、去重开发集、原留出集及未见留出变更 |
 
-```sh
-python -B course/supplement/batch.py collect
-```
-
-采集固定使用 `course/supplement/online/`，按 D10、D11 顺序执行，已有目录拒绝覆盖。采集输入为冻结的 `labels.csv`，原始 `reviewed.csv` 仅在字节完全一致时可通过 `--labels` 显式指定。标签不进入模型输入。
-
-仅限首轮故障有记录且原因已排除时，使用 `python -B course/supplement/batch.py retry --reason "故障原因及排除依据"`，引号内须填写实际情况。仅故障样例可补跑一次，证据另存于 `online/retry/<编号>/`。已完成的有效配对不得重跑，未启动项按原顺序首次执行。补跑仍无效时暂停统计。
-
-如有风险发现，先将有效轮次的 pending/ 下的相应模板复制到 online/decisions/ 同名文件，由人工填写 reviewer、at（含时区的 ISO 时间）、decision（PASS 或 BLOCK）和 reason。保留原 target 和 review_sha256，再执行 verify。人工批准不能覆盖测试失败。没有风险发现无需创建决定。
-
-以下离线复验要求两份补充在线证据齐备。
+补充配对的原始证据目录为 `course/supplement/online/`。采集锁为 `lock.json`，风险决定归档于 `decisions/`。全部在线证据齐备后，以下命令离线核对 15 对记录，输出 `statistics/pairs.csv`、`metrics.csv` 和 `summary.md`。
 
 ```sh
-python -B course/supplement/batch.py verify --out course-output/additional
+python -B course/supplement/batch.py verify --out ../supplement-replay
 ```
 
-verify 不调用模型，会读取原 13 份记录和 2 份新增在线证据，校验绑定、复算门禁、回放新增回执。输出路径须为新目录。把 course-output/additional/statistics 的 summary.md、pairs.csv、metrics.csv 一起作为报告附录。保留原始 13 对和追加 2 对，单列合并去重 14 项、去重开发 10 项、原留出 4 项及未见留出 3 项。按实际复核标签计算，两个批次不能描述为单次连续实验。
+[补充 CI](../../.github/workflows/course-supplement.yml) 在无补充在线记录时仅执行预检、单元测试及原批次复验。存在该目录时额外核验补充回执与统计结果。
 
-## 4. 证据归档与 CI
+## 版本追溯
 
-复核原始表与分歧处理记录另行归档。核对 online 无密钥等敏感信息后，可在本分支提交正式补充记录。提交补充证据前须完成本地核验。发布分支时须一并提供补充冻结标签。
+清单中的历史文件名按 `course/supplement-freeze-v1.1` 对应的提交解析。交付分支直接核验冻结原文与采集程序的 Git 对象，其余受控文件从当前工作树核验。常规离线复验无需切换分支。
 
-```sh
-git add course/supplement/online
-git commit -m "Archive D10 and D11 paired records and review decisions"
-git push origin course/supplement refs/tags/course/supplement-freeze-v1.1
-```
-
-补充 CI 在无 online 目录时只做离线预检、单元测试及旧 13 对复验，有该目录后再验证两份补充记录。保留工作流链接、提交号、操作人和日志。若 Actions 没有启动，按上面命令本地复验并核对工作流是否已启用。交付材料应将补充源码、含原始提交的 samples.bundle、标签与证据、统计及报告附录加入三人同一份交付包，更新文件清单并统一说明新增分支与复现方式。旧压缩包不含此次补充。
+在线采集仅限已获授权的实验执行人，在冻结标签对应的独立工作副本中按冻结时的运行说明执行。可用 `git show course/supplement-freeze-v1.1:course/supplement/README.md` 查看说明。该操作消耗模型额度。禁止覆盖已完成的有效配对。

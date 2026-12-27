@@ -1,37 +1,36 @@
-# numeric_range 回归检测与代码审查
+# 项目 4　numeric_range 回归检测与代码审查
 
-**追加实验 1.1**　[D10、D11 的复核、运行及统计说明](supplement/README.md)。原 13 对记录及冻结文件保持不变。
+**研究对象**　more-itertools 11.0.2 的切片与反向迭代　·　**交付分支**　`course/supplement`
 
-[实验报告](report/README.md)　[证据索引](report/evidence/README.md)　[统计复算与绘图](report/analysis/README.md)　[正式配对实验](evaluation/正式配对实验.md)
+[实验协议](evaluation/实验协议.md) · [实验报告](report/README.md) · [证据索引](report/evidence/README.md) · [复验指南](report/README.md#verification)
 
-## 历史缺陷与测试样例
+## 交付材料
 
-课程项目 4 的 Python 测试与样例。共同基线为 more-itertools 11.0.2 的 `1806a75b836b9eff4a7885a96ece6183f5fb6409`。所有改动都以该提交为唯一父提交，不要把补丁叠加。先单独查看 dev 和 holdout 目录内的 .patch 文件，填写各自的独立复核表，完成独立判断后再运行测试、核对初标。
+| 内容 | 文件入口 |
+| --- | --- |
+| 问题与设计 | [历史缺陷与基线](report/evidence/E02/) · [系统设计与实验报告](report/README.md) |
+| 源码与规则 | [目标源码](../more_itertools/more.py) · [Review Skill](review/SKILL.md) · [模型接口](review/agent.py) · [门禁](review/gate.py) · [回归测试](cases.py) · [环境说明](review/README.md) |
+| 样例与标签 | [D01–D08](dev/) · [D09](review/extra/) · [D10、D11](supplement/samples/) · [V01–V04](holdout/) · [原批次标签](report/evidence/E10/labels.csv) · [补充标签](supplement/labels.csv) |
+| 实验记录 | [原批次数据](formal/) · [审查回执](formal/receipts/) · [人工决定](report/evidence/E10/decisions/) · [补充离线预检](supplement/precheck/) |
+| 统计与案例 | [原批次统计与绘图](report/analysis/README.md) · [跨批次统计](supplement/stats.py) · [D05 修正复验](report/evidence/E12/README.md) |
+| 复现与体验评估 | [课程 CI](../.github/workflows/course-review.yml) · [补充 CI](../.github/workflows/course-supplement.yml) · [复验与界面证据](report/evidence/E13/README.md) |
 
-## 问题与历史证据
+## 样本与结果范围
 
-开发者或 Agent 提交变更 → 上游 CI 运行测试 → 维护者审阅。原测试漏掉倒序边界时，用户可能拿到空结果或遇到异常。
+全部 15 个目标提交均以 `1806a75b836b9eff4a7885a96ece6183f5fb6409` 为唯一父提交。D09 与 V01 的代码内容相同，合并去重后为 14 个独立变更。原始记录保留两项，去重分析保留 V01。原留出集中 V02–V04 为开发阶段未见变更。
 
-- [PR 1128](https://github.com/more-itertools/more-itertools/pull/1128) 修复负步长切片。旧版 numeric_range(0, 10, 2)[::-1] 返回空区间。修复后依次为 8、6、4、2、0。
-- [PR 1153](https://github.com/more-itertools/more-itertools/pull/1153) 修复空区间倒序。对 numeric_range(0) 调用 reversed 应得到空迭代器，旧版抛出 IndexError。
+[正式配对实验](evaluation/正式配对实验.md)及报告中的实测结果覆盖原 13 对记录。D10、D11 为补充开发样例，现有证据范围为交叉复核和离线预检。补充结果须以两项有效在线回执为依据。两批的执行条件、统计分组和冻结依据统一见[实验协议](evaluation/实验协议.md)。
 
-## 运行
+## 离线复验
 
-在仓库根目录运行 `python -B course/demo.py`。实测 Python 3.10.13，仅需标准库。离线演示使用 snapshots.zip 重放两次历史修复和 8 个开发样例，生成 course/results.json。上游统计只包含 NumericRangeTests。新增 20 条检查见 cases.py，参照 Python 内置 range 与列表操作。演示不运行 4 个留出样例，也不代表正式 AI 审查效果。
-
-## 导入独立提交
-
-团队确认规则已冻结。dev 为 D01–D08，holdout 为 V01–V04。两个 bundle 都是 Git 增量包，需要含共同基线的完整 Git 仓库。先切换到 course/part1 分支，执行以下命令。
+在包含完整 Git 历史的仓库根目录执行。需要 Git 和 Python 3.13 或 3.14，使用标准库。以下命令无需模型账号。每次运行使用新的输出路径。
 
 ```sh
-git bundle verify ./course/dev/samples.bundle
-git bundle verify ./course/holdout/samples.bundle
-git fetch --no-tags ./course/dev/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
-git fetch --no-tags ./course/holdout/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
-git diff 1806a75b samples/D01 -- more_itertools/more.py
-python -B course/check.py --commit 531188650a16ec32a2480965a0ad794da9848223
+python -B course/supplement/batch.py check --out ../numeric-range-precheck
+python -B course/ci.py --formal --provider codex --out ../numeric-range-formal
+python -B course/report/analysis/verify_statistics.py
 ```
 
-把最后一行的参数替换为对应目录 index.json 的完整 target。只执行可信代码。退出码 0 表示通过，1 表示行为检查失败，2 表示执行或参数错误。审查时验证返回的 target 和 source，保留命令及 JSON。两套工作流使用相同的提交。留出集仅用于冻结后的评测，不再用来调规则。
+第一条命令从四个本地 Git bundle 导入样例至 `refs/course-samples/`，核验冻结记录、目标提交和源码，运行 D10、D11 离线预检。第二条命令复用原批次回执，核对 13 对判断。第三条命令独立复算原批次指标。预期阻断与复验失败分别记录。
 
-初始标注单独放在 course/answers 分支。独立复核时只下载当前分支。请勿将答案、历史测试结果或复核记录作为模型输入。
+[单例复现](report/README.md#verification) · [历史缺陷演示](demo.py) · [原批次统计](evaluation/README.md) · [补充批次核验](supplement/README.md)

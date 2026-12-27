@@ -29,6 +29,7 @@ HOLD = ('V01', 'V02', 'V03', 'V04')
 SCHEMA = 'supplement-1.1'
 FREEZE = HERE / 'freeze-v1.1.json'
 TAG = 'course/supplement-freeze-v1.1'
+FROZEN_RUNNER = 'a9ad25de8a91c5715c6947ab31551067572bdc30'
 LABELS = HERE / 'labels.csv'
 
 
@@ -36,21 +37,33 @@ def text_hash(path):
     return check.digest(path.read_text(encoding='utf8').encode())
 
 
+def frozen_hash(commit, name):
+    """按采集时的路径核对历史文本，保留交付分支的统一文档。"""
+    return check.digest(check.git('show', f'{commit}:{name}').replace(b'\r\n', b'\n'))
+
+
 def check_freeze():
     manifest = read(FREEZE)
     require(manifest['tag'] == TAG and manifest['version'] == SCHEMA, '补充版本不符')
+    require(frozen_hash(FROZEN_RUNNER, 'course/supplement/'+FREEZE.name) == text_hash(FREEZE),
+            '补充清单与冻结提交不符')
+    if check.git('tag', '--list', TAG).strip():
+        require(check.git('rev-parse', TAG+'^{commit}').decode().strip() == FROZEN_RUNNER,
+                '补充标签与冻结提交不符')
     for name, expected in manifest['files_sha256'].items():
         path = ROOT / name
-        actual = (check.digest(path.read_bytes()) if path.suffix in {'.csv', '.bundle', '.patch'}
-                  else text_hash(path))
+        if name in {'course/supplement/实验规则补充协议.md', 'course/supplement/batch.py'}:
+            actual = frozen_hash(FROZEN_RUNNER, name)
+        elif path.suffix in {'.csv', '.bundle', '.patch'}:
+            actual = check.digest(path.read_bytes())
+        else:
+            actual = text_hash(path)
         require(actual == expected, '补充协议校验失败 ' + name)
-    require(text_hash(ROOT / V1['protocol_file']) == V1['protocol_sha256'], '原协议已变化')
+    require(frozen_hash(manifest['original_runner'], V1['protocol_file']) == V1['protocol_sha256'],
+            '原协议摘要不符')
     require(check.git('rev-parse', 'HEAD:course/formal').decode().strip() == manifest['formal_tree']
             and not check.git('diff', 'HEAD', '--', 'course/formal'), '原批次数据已变化')
     require(read(E10/'labels.lock.json')['runner'] == manifest['original_runner'], '原冻结版本不符')
-    if check.git('tag', '--list', TAG).strip():
-        require(check.digest(check.git('show', TAG+':course/supplement/'+FREEZE.name))
-                == text_hash(FREEZE), '补充清单与附注标签不符')
 
 
 def prepare():
@@ -172,13 +185,14 @@ def environment():
 
 
 def lock_info():
-    return {p.name: text_hash(p) for p in [HERE/'batch.py', HERE/'stats.py', HERE/'samples/index.json', FREEZE]}
+    # 采集锁记录的是冻结运行器的摘要，交付分支只负责离线复验。
+    hashes = {p.name: text_hash(p) for p in [HERE/'stats.py', HERE/'samples/index.json', FREEZE]}
+    hashes['batch.py'] = read(FREEZE)['files_sha256']['course/supplement/batch.py']
+    return hashes
 
 
 def check_runner(sha):
-    require(len(sha) == 40 and all(c in '0123456789abcdef' for c in sha), '补充运行提交无效')
-    if check.git('tag', '--list', TAG).strip():
-        require(sha == check.git('rev-parse', TAG+'^{commit}').decode().strip(), '采集提交与标签不符')
+    require(sha == FROZEN_RUNNER, '采集提交与冻结版本不符')
     for name, expected in lock_info().items():
         path = 'course/supplement/' + ('samples/' if name == 'index.json' else '') + name
         require(check.digest(check.git('show', sha + ':' + path)) == expected,

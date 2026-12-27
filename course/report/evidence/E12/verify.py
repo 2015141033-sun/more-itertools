@@ -67,7 +67,8 @@ def validate_inputs():
     require(tag == FREEZE, '冻结标签不匹配')
     manifest = json.loads(git('show', FREEZE + ':course/evaluation/freeze-v1.json'))
     files = dict(manifest['files_sha256'])
-    files[manifest['protocol_file']] = manifest['protocol_sha256']
+    protocol = git('show', FREEZE + ':' + manifest['protocol_file'])
+    require(digest(protocol.replace(b'\r\n', b'\n')) == manifest['protocol_sha256'], '冻结协议摘要不符')
     for path, expected in files.items():
         require(digest(Path(path).read_bytes().replace(b'\r\n', b'\n')) == expected, path)
     label_file = HERE.parent / 'E03/dev_labels.csv'

@@ -1,4 +1,6 @@
-# 样例复核与配对统计
+# 原批次样例复核与配对统计
+
+[实验协议](实验协议.md) · [正式数据说明](正式配对实验.md) · [补充批次核验](../supplement/README.md)
 
 从仓库根目录执行，使用 Python 标准库和 Git。开发期只导入 D01–D09。个人复核完成前不要查看模型输出、初标或 CI 摘要。
 
@@ -29,7 +31,7 @@ python -B course/evaluation/analyze.py ../replay-ds ../check-ds
 
 原始测试为 19 个 NumericRangeTests 方法，改进流程重跑这些方法并增加 20 项回归检查及 AI 审查。回放耗时不用于估算在线成本。
 
-## 正式统计
+## 原批次正式统计
 
 先完成开发集交叉复核，记录冻结时间、规则、环境、输入范围和后端，再导入并交叉复核四个留出样例。按正式协议运行 13 例，使用同一在线后端，保留全部原始证据。在正式实验的仓库版本中执行。正式结果目录与课程 CI 的输出目录均应使用全新路径。
 
@@ -37,7 +39,7 @@ python -B course/evaluation/analyze.py ../replay-ds ../check-ds
 
 ```sh
 python -B course/ci.py --formal
-python -B course/evaluation/analyze.py course/formal ../formal-stats --labels ../labels.csv
+python -B course/evaluation/analyze.py course/formal ../formal-stats --labels course/report/evidence/E10/labels.csv
 ```
 
 脚本按编号与提交匹配，不接受缺例、混合模式、混合配置、异常审查或人工覆盖后的记录作为正式主数据。出现故障保留原始轮次和错误详情，按冻结前约定处置。输出 pairs.csv 和 metrics.csv。正式组别使用 baseline.raw、improved.raw，REVIEW 计入拦截，同时单列比例。指标按总体、开发集和留出集分别计算，零分母留空。每组分别取原始 seconds 中位数。CI 排队和人工等待不在计时范围内。

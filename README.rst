@@ -2,6 +2,8 @@
 More Itertools
 ==============
 
+**课程项目 4 · numeric_range 回归检测与代码审查**　`项目导航 <course/README.md>`_ · `实验协议 <course/evaluation/实验协议.md>`_ · `实验报告 <course/report/README.md>`_
+
 .. image:: https://readthedocs.org/projects/more-itertools/badge/?version=latest
   :target: https://more-itertools.readthedocs.io/en/stable/
 

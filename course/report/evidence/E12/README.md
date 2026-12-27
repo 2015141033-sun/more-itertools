@@ -32,6 +32,10 @@ Import-Csv (Join-Path $out 'results.csv') | Format-Table id, label, before, fail
 - [D05](results/D05.json) 原判断为 PASS。S01–S04 抛出 Overflow，S05、S06 返回空列表，补充判定为 BLOCK。其余八项原始判断不变，四个应通过提交无误阻。
 - [共同父提交](results/parent.json)及[临时修复副本](results/repair.json)各通过 19 项上游测试、20 项原回归检查和 6 项补充检查。两项控制只检验行为，不生成 AI 判定。
 
+## 版本追溯
+
+归档清单中的脚本摘要对应[生成本组证据的原始脚本](https://github.com/2015141033-sun/more-itertools/blob/1c5d20925adf2578edc3d3faf5f4cd55b0800499/course/report/evidence/E12/verify.py)。交付版脚本从冻结提交读取原协议并核验摘要，15 个实验文件仍从工作树核验。测试、反例、修复与判定标准见[实验协议](../../../evaluation/实验协议.md)及本页验收条件。
+
 ## 结果字段与范围
 
 每份开发样例 JSON 的 `tests` 为重新执行的原测试明细，`review` 为正式回执的审查内容，`before.raw` 为冻结版离线判断，`supplemental.cases` 包含参数、期望、实际结果或异常栈，`after` 为附加检查后的独立判定。`results.csv` 中 `upstream`、`regression` 为原有两套测试的通过数，`failed` 只列补充检查失败编号。空白表示六项补充检查均通过。

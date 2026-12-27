@@ -1,13 +1,13 @@
 # numeric_range 审查与证据门禁
 
-**独立标注者请先停在这里。** 在 course/part1 分支查看 course/dev 的 8 份补丁与独立复核表，另看本分支补充样例 [D09](extra/D09.patch)，按一致的行为约定独立填写判断、反例或等价理由。交叉复核前不要阅读本页后文、审查记录或 Actions 摘要。检验集单独管理。不要把整个仓库交给模型。
+**独立标注者请先停在这里。** 在[开发样例目录](../dev/)查看 8 份补丁与独立复核表，另看本分支补充样例 [D09](extra/D09.patch)，按一致的行为约定独立填写判断、反例或等价理由。交叉复核前不要阅读本页后文、审查记录或 Actions 摘要。检验集单独管理。不要把整个仓库交给模型。
 
 ## 复验入口
 
-在团队 fork 的完整 Git 仓库根目录执行。首次使用可运行以下命令。已在 course/part3 分支时，从导入开发样例开始即可。仅运行可信的课程样例，独立子进程没有安全隔离作用。
+在团队 fork 的完整 Git 仓库根目录执行。首次使用可运行以下命令。已在交付分支时，从导入开发样例开始即可。仅运行可信的课程样例，独立子进程没有安全隔离作用。
 
 ```sh
-git clone --branch course/part3 https://github.com/2015141033-sun/more-itertools.git
+git clone --branch course/supplement https://github.com/2015141033-sun/more-itertools.git
 cd more-itertools
 git fetch --no-tags course/dev/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
 git fetch --no-tags course/review/extra/samples.bundle "refs/heads/samples/*:refs/heads/samples/*"
