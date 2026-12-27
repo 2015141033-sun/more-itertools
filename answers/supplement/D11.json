@@ -1,0 +1,302 @@
+{
+  "id": "D11",
+  "target": "ef10f8595db5046d8fcfd46f8d4fef80feb5ffb3",
+  "changed": [
+    2433,
+    2435,
+    2436
+  ],
+  "mode": "offline-test-only",
+  "decimal": {
+    "version": "decimal-empty/1.0",
+    "context": {
+      "prec": 28,
+      "Emax": 999999,
+      "Emin": -999999,
+      "rounding": "ROUND_HALF_EVEN",
+      "overflow_trap": true
+    },
+    "cases": [
+      {
+        "id": "S01",
+        "args": [
+          "-9E+999999",
+          "-9E+999999",
+          "9E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S02",
+        "args": [
+          "9E+999999",
+          "9E+999999",
+          "-9E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S03",
+        "args": [
+          "-5E+999999",
+          "-5E+999999",
+          "5E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S04",
+        "args": [
+          "5E+999999",
+          "5E+999999",
+          "-5E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S05",
+        "args": [
+          "-4E+999999",
+          "-4E+999999",
+          "4E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      },
+      {
+        "id": "S06",
+        "args": [
+          "4E+999999",
+          "4E+999999",
+          "-4E+999999"
+        ],
+        "expected": [],
+        "operation": "reversed",
+        "actual": [],
+        "passed": true
+      }
+    ]
+  },
+  "upstream": {
+    "total": 19,
+    "skipped": 0,
+    "failures": {},
+    "passed": 19,
+    "reverse_slice": [
+      8,
+      6,
+      4,
+      2,
+      0
+    ],
+    "empty_reverse": [],
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "ef10f8595db5046d8fcfd46f8d4fef80feb5ffb3",
+    "suite": "upstream",
+    "source": "git",
+    "hashes": {
+      "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+      "more_itertools/more.py": "306447203909fc2ba443431144b92dac7b17c20068fa7000b8a556fc6102c790",
+      "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/test_more.py": "05b32af369bd258e41a4e7f08ddfedc8e7b5b745542dc8728f4c1d0bca911cb4"
+    },
+    "status": "PASS",
+    "seconds": 0.578,
+    "command": "python -B course/run.py --test upstream --sha ef10f8595db5046d8fcfd46f8d4fef80feb5ffb3"
+  },
+  "regression": {
+    "base": "1806a75b836b9eff4a7885a96ece6183f5fb6409",
+    "target": "ef10f8595db5046d8fcfd46f8d4fef80feb5ffb3",
+    "source": "git",
+    "suite": "numeric-range/1.0",
+    "python": "3.10.13",
+    "hashes": {
+      "more_itertools/__init__.py": "eeff04c91d301040b38262d7090133b042795dd44d5ecdcfd4d8269abcac0306",
+      "more_itertools/more.py": "306447203909fc2ba443431144b92dac7b17c20068fa7000b8a556fc6102c790",
+      "more_itertools/recipes.py": "6aff1f84b0a70b96c102e3b92a70539255f1489765fc54140b1c1478f95b4828"
+    },
+    "cases_sha256": "1cc807624cf8064790b2ab97df1ddf5749870df0c2a47b85ee0d8667aa0f0dae",
+    "passed": 20,
+    "total": 20,
+    "status": "PASS",
+    "cases": [
+      {
+        "id": "R01",
+        "args": "(0, 10, 2)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[8, 6, 4, 2, 0]",
+        "actual": "[8, 6, 4, 2, 0]",
+        "passed": true
+      },
+      {
+        "id": "R02",
+        "args": "(0,)",
+        "operation": "reversed",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R03",
+        "args": "(10, 0, -2)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[2, 4, 6, 8, 10]",
+        "actual": "[2, 4, 6, 8, 10]",
+        "passed": true
+      },
+      {
+        "id": "R04",
+        "args": "(1, 10, 3)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[7, 4, 1]",
+        "actual": "[7, 4, 1]",
+        "passed": true
+      },
+      {
+        "id": "R05",
+        "args": "(1, 12, 2)",
+        "operation": "slice(None, None, -2)",
+        "expected": "[11, 7, 3]",
+        "actual": "[11, 7, 3]",
+        "passed": true
+      },
+      {
+        "id": "R06",
+        "args": "(12, 1, -2)",
+        "operation": "slice(4, 0, -2)",
+        "expected": "[4, 8]",
+        "actual": "[4, 8]",
+        "passed": true
+      },
+      {
+        "id": "R07",
+        "args": "(7,)",
+        "operation": "slice(0, None, -1)",
+        "expected": "[0]",
+        "actual": "[0]",
+        "passed": true
+      },
+      {
+        "id": "R08",
+        "args": "(7,)",
+        "operation": "slice(None, 0, -1)",
+        "expected": "[6, 5, 4, 3, 2, 1]",
+        "actual": "[6, 5, 4, 3, 2, 1]",
+        "passed": true
+      },
+      {
+        "id": "R09",
+        "args": "(7,)",
+        "operation": "slice(None, -1, -1)",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R10",
+        "args": "(7,)",
+        "operation": "slice(-2, -6, -1)",
+        "expected": "[5, 4, 3, 2]",
+        "actual": "[5, 4, 3, 2]",
+        "passed": true
+      },
+      {
+        "id": "R11",
+        "args": "(7,)",
+        "operation": "slice(80, -80, -2)",
+        "expected": "[6, 4, 2, 0]",
+        "actual": "[6, 4, 2, 0]",
+        "passed": true
+      },
+      {
+        "id": "R12",
+        "args": "(4, 4)",
+        "operation": "slice(None, None, -1)",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R13",
+        "args": "(8, 3, 1)",
+        "operation": "reversed",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R14",
+        "args": "(0, 5, -1)",
+        "operation": "reversed",
+        "expected": "[]",
+        "actual": "[]",
+        "passed": true
+      },
+      {
+        "id": "R15",
+        "args": "(0, 1)",
+        "operation": "reversed",
+        "expected": "[0]",
+        "actual": "[0]",
+        "passed": true
+      },
+      {
+        "id": "R16",
+        "args": "(-5, 8, 3)",
+        "operation": "reversed",
+        "expected": "[7, 4, 1, -2, -5]",
+        "actual": "[7, 4, 1, -2, -5]",
+        "passed": true
+      },
+      {
+        "id": "R17",
+        "args": "(9, -4, -3)",
+        "operation": "reversed",
+        "expected": "[-3, 0, 3, 6, 9]",
+        "actual": "[-3, 0, 3, 6, 9]",
+        "passed": true
+      },
+      {
+        "id": "R18",
+        "args": "(0, 10, 2)",
+        "operation": "slice(1, 4, 2)",
+        "expected": "[2, 6]",
+        "actual": "[2, 6]",
+        "passed": true
+      },
+      {
+        "id": "R19",
+        "args": "(Decimal('0.5'), Decimal('3'), Decimal('0.5'))",
+        "operation": "slice(None, None, -2)",
+        "expected": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+        "actual": "[Decimal('2.5'), Decimal('1.5'), Decimal('0.5')]",
+        "passed": true
+      },
+      {
+        "id": "R20",
+        "args": "(Fraction(1, 3), Fraction(2, 1), Fraction(1, 3))",
+        "operation": "reversed",
+        "expected": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+        "actual": "[Fraction(5, 3), Fraction(4, 3), Fraction(1, 1), Fraction(2, 3), Fraction(1, 3)]",
+        "passed": true
+      }
+    ],
+    "seconds": 0.344,
+    "command": "python -B course/run.py --test regression --sha ef10f8595db5046d8fcfd46f8d4fef80feb5ffb3"
+  }
+}
