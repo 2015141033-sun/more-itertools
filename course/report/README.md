@@ -320,7 +320,7 @@ D09 属于原开发集，V01 属于原留出集。[标签锁定记录](evidence/
 
 [课程 CI 正式复验](https://github.com/2015141033-sun/more-itertools/actions/runs/51980336344/job/160715100350)覆盖原批次 13 个提交，使用已登记的 Codex 回执。在线、离线与云端的 26 条原始判断逐项一致。[逐例核对表](evidence/E10/逐例核对.csv)保留各提交的云端结果。DeepSeek 任务仅覆盖开发集历史回放，不参与本次对照。
 
-[补充工作流第 2 次运行](evidence/E16/README.md)检出 `1295ad0`。[日志摘录](evidence/E16/replay.log)记录了 D10、D11 的预检及原批次 13 例回放。该版本不含补充批次正式回执。全部 15 对记录的一致性结论来自 E14 本地统一复验。
+[补充工作流第 2 次运行](evidence/E16/README.md)检出 `1295ad0`。[日志摘录](evidence/E16/replay.log)记录了 D10、D11 的预检及原批次 13 例回放。该版本不含补充批次正式回执。[数据提交 1c75ab6 的课程任务](evidence/E17/README.md)覆盖全部 15 对记录。第 6 步回放原批次 13 份回执，第 7 步复验 D10、D11 并核对两批统计输入。[云端日志](evidence/E17/replay.log)确认 15 对记录核验通过。
 
 原批次数据提交 `eddac83` 触发的[上游 Python 工作流](https://github.com/2015141033-sun/more-itertools/actions/runs/51980336313/job/160715100591)因 Ubuntu 26.04 无法安装 Python 3.14.0-rc.2 而中止。全仓库测试未完成。课程 CI 的复验结论限于本实验定义的检查范围。[正式任务记录与故障说明](evidence/E10/正式复验报告.md)
 
@@ -466,7 +466,7 @@ python -B course/run.py --test regression --sha fb1d18d438c3e70f230e2bc36ceaac80
 
 原批次中，20 项边界回归检查足以解释全部 4 次新增拦截。AI 审查补充了代码位置、失效条件和验证建议，其调用耗时占原批次改进组累计耗时的 93.64%。D10 和 D11 在两组均获放行。按 14 个独立变更计，误阻率均为 0/7，AI 调用占改进组累计耗时的 93.61%。在需要可复验结论的边界问题上，可将已确认的反例纳入确定性测试，保留 AI 意见供维护者核查。D05 表明测试全过且模型未报告风险时，仍可能遗漏合法输入上的异常。
 
-复验一致性与缺陷检出能力应分别评价。课程 CI 复现了原批次的 26 条判断。两批统一离线复验重现了全部 30 条判断，包括 D05 的漏放。三项界面核验表明，维护者可以从摘要识别变更状态、重跑回归检查并拒绝错配记录。跨批次标识与字段级错误提示仍有改进空间。
+复验一致性与缺陷检出能力应分别评价。课程 CI 对两批共 15 对记录的复验均通过。两批统一离线复验重现了全部 30 条判断，包括 D05 的漏放。三项界面核验表明，维护者可以从摘要识别变更状态、重跑回归检查并拒绝错配记录。跨批次标识与字段级错误提示仍有改进空间。
 
 **样例独立性与结果解释。** 原批次 13 个提交对应 12 个独立变更，其中 5 个应通过、7 个应阻断。按课程“同一批”要求，独立应通过变更少 1 个。两批合并去重后应通过与应阻断各 7 个。补充批次扩展了等价重构的覆盖范围，原批次的样本构成与留出条件保持不变。D09 与 V01 在两组中均获放行，重复项不影响漏放率。原留出集的 4 个样例中，仅 V02–V04 的变更未在开发阶段出现，其中应通过 1 个、应阻断 2 个。该子集的误阻率仅有 1 个应通过样例作为分母。
 
@@ -480,7 +480,7 @@ python -B course/run.py --test regression --sha fb1d18d438c3e70f230e2bc36ceaac80
 | --- | --- | --- |
 | 孙靖博（SSS） | 仓库选择、两条历史缺陷复现、测试快照、原始 12 个样例、20 项回归检查、D10 与 D11 及补充批次程序 | [3ce4733](https://github.com/2015141033-sun/more-itertools/commit/3ce47335033fa7fb2f81b51762671bb07d1455ea) · [ee14dc1](https://github.com/2015141033-sun/more-itertools/commit/ee14dc10b13302cfa294369a4764dc5d3c8157c7) · [历史复现结果](evidence/E02/history.json) |
 | 欧阳子乐（Pre-rice） | NR-1.0 审查规则、Codex 与 DeepSeek 接口、证据门禁、课程 CI、D09 和 Decimal 探针 | [1b04933](https://github.com/2015141033-sun/more-itertools/commit/1b049333dd5bbe02084ad2170eb61173c70f20e1) · [3df7cfb](https://github.com/2015141033-sun/more-itertools/commit/3df7cfb055391a5933d1d9af41b56a399a822f49) · [90b8ed4](https://github.com/2015141033-sun/more-itertools/commit/90b8ed4508946fddec1188cc7f61f27db046fe23) · [cc18312](https://github.com/2015141033-sun/more-itertools/commit/cc18312b5c538faa3db9847b24332751c3eaf887) |
-| 李斯（lisi） | 两批交叉复核与标签锁定、客户端兼容、规则冻结、在线配对与统计、人工复核、修正验证、界面评估、统一离线复验和报告整合 | [8151002](https://github.com/2015141033-sun/more-itertools/commit/8151002ad8e87c3ea276c21c76a9f95d6d53e3bd) · [52fc3e3](https://github.com/2015141033-sun/more-itertools/commit/52fc3e38585dc206887b033d9927143cc180be30) · [7f5bc6e](https://github.com/2015141033-sun/more-itertools/commit/7f5bc6ecb3e191d4bd27483c46179e08c5dc577c) · [eddac83](https://github.com/2015141033-sun/more-itertools/commit/eddac83e362e407c0ebc7eb8f02ff599c1507f9c) · [a9ad25d](https://github.com/2015141033-sun/more-itertools/commit/a9ad25de8a91c5715c6947ab31551067572bdc30) · [E10–E16](evidence/README.md) |
+| 李斯（lisi） | 两批交叉复核与标签锁定、客户端兼容、规则冻结、在线配对与统计、人工复核、修正验证、界面评估、统一离线复验和报告整合 | [8151002](https://github.com/2015141033-sun/more-itertools/commit/8151002ad8e87c3ea276c21c76a9f95d6d53e3bd) · [52fc3e3](https://github.com/2015141033-sun/more-itertools/commit/52fc3e38585dc206887b033d9927143cc180be30) · [7f5bc6e](https://github.com/2015141033-sun/more-itertools/commit/7f5bc6ecb3e191d4bd27483c46179e08c5dc577c) · [eddac83](https://github.com/2015141033-sun/more-itertools/commit/eddac83e362e407c0ebc7eb8f02ff599c1507f9c) · [a9ad25d](https://github.com/2015141033-sun/more-itertools/commit/a9ad25de8a91c5715c6947ab31551067572bdc30) · [E10–E17](evidence/README.md) |
 
 ## 附录 A　预实验与历史回放（不计入正式统计）
 

@@ -109,3 +109,7 @@ E10 与 E11 对应原批次 13 对在线记录及其统计。E14 核对两批共
 
 - [运行范围与版本](E16/README.md) · [任务及制品元数据](E16/runs.json) · [日志摘录](E16/replay.log)
 - [样例清单](../../supplement/samples/index.json) · [知情交叉复核表](../../supplement/labels.csv) · [D10 离线检查](../../supplement/precheck/D10.json) · [D11 离线检查](../../supplement/precheck/D11.json) · [采集锁](../../supplement/online/lock.json)
+
+## E17　两批正式记录的云端复验
+
+- [核验范围与制品摘要](E17/README.md) · [任务元数据](E17/run.json) · [云端日志摘录](E17/replay.log)

@@ -43,7 +43,7 @@ python -B course/supplement/test_stats.py
 python -B course/supplement/batch.py verify --out ../supplement-replay
 ```
 
-[补充 CI](../../.github/workflows/course-supplement.yml) 在无补充在线记录时仅执行预检、单元测试及原批次复验。存在该目录时额外核验补充回执与统计结果。[第 2 次运行记录](../report/evidence/E16/README.md)对应预检与原批次回放，正式补充回执的本地复验见 [E14](../report/evidence/E14/README.md)。
+[补充 CI](../../.github/workflows/course-supplement.yml) 在无补充在线记录时仅执行预检、单元测试及原批次复验。存在该目录时额外核验补充回执与统计结果。[第 2 次运行记录](../report/evidence/E16/README.md)对应预检与原批次回放，正式补充回执的本地复验见 [E14](../report/evidence/E14/README.md)，云端复验见 [E17](../report/evidence/E17/README.md)。
 
 ## 版本追溯
 

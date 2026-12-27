@@ -13,7 +13,7 @@
 | 样例与标签 | [D01–D08](dev/) · [D09](review/extra/) · [D10、D11](supplement/samples/) · [V01–V04](holdout/) · [原批次标签](report/evidence/E10/labels.csv) · [补充标签](supplement/labels.csv) |
 | 实验记录 | [原批次数据](formal/) · [原审查回执](formal/receipts/) · [人工决定](report/evidence/E10/decisions/) · [补充批次记录](supplement/online/) · [补充回执](supplement/online/receipts/) |
 | 统计与案例 | [分组指标与耗时](report/evidence/E15/metrics.csv) · [逐例明细](report/evidence/E15/observations.csv) · [复算与绘图](report/analysis/README.md) · [D05 修正复验](report/evidence/E12/README.md) |
-| 复现与体验评估 | [课程 CI](../.github/workflows/course-review.yml) · [补充 CI](../.github/workflows/course-supplement.yml) · [原批次 CI 记录](report/evidence/E10/正式复验报告.md) · [补充 CI 预检](report/evidence/E16/README.md) · [复验与界面证据](report/evidence/E13/README.md) |
+| 复现与体验评估 | [课程 CI](../.github/workflows/course-review.yml) · [补充 CI](../.github/workflows/course-supplement.yml) · [原批次 CI 记录](report/evidence/E10/正式复验报告.md) · [补充 CI 预检](report/evidence/E16/README.md) · [15 对云端复验](report/evidence/E17/README.md) · [复验与界面证据](report/evidence/E13/README.md) |
 
 ## 样本与结果范围
 

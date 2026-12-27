@@ -1,0 +1,84 @@
+{
+  "commit": "1c75ab6c71bfa05b4d2f66f9677557dc94f6d312",
+  "branch": "course/supplement",
+  "run_id": 52063269244,
+  "attempt": 1,
+  "url": "https://github.com/2015141033-sun/more-itertools/actions/runs/52063269244",
+  "job": {
+    "id": 160980982427,
+    "name": "check",
+    "status": "completed",
+    "conclusion": "success",
+    "run_id": 52063269244,
+    "logs_url": null,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Check the two new commits and their independence",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Verify frozen rules and supplementary statistics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Replay the original 13 pairs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Replay supplementary receipts when submitted",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "Run actions/upload-artifact@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Post Run actions/setup-python@v5",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 15
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 16
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17
+      }
+    ]
+  },
+  "upstream_failure": "2026-12-27T05:32:32.7589586Z ##[error]The version '3.14.0-rc.2' with architecture 'x64' was not found for Ubuntu 26.04."
+}

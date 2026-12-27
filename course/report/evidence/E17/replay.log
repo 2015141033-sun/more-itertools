@@ -1,0 +1,45 @@
+2026-12-27T05:32:28.1976372Z 1c75ab6c71bfa05b4d2f66f9677557dc94f6d312
+2026-12-27T05:32:28.2560517Z 1c75ab6c71bfa05b4d2f66f9677557dc94f6d312
+2026-12-27T05:32:39.2604533Z 15 commits, 14 distinct changes. D09 and V01 share one change.
+2026-12-27T05:32:39.2605498Z D10 cac6ea106a8de7c3566e2e43b81ebaebb619e15c upstream 19/19, regression 20/20, Decimal 6/6 (no model)
+2026-12-27T05:32:39.2606669Z D11 ef10f8595db5046d8fcfd46f8d4fef80feb5ffb3 upstream 19/19, regression 20/20, Decimal 6/6 (no model)
+2026-12-27T05:32:40.0927939Z Ran 19 tests in 0.580s
+2026-12-27T05:32:40.2427601Z Ran 2 tests in 0.000s
+2026-12-27T05:32:40.3905453Z Ran 3 tests in 0.004s
+2026-12-27T05:32:40.9534293Z Ran 9 tests in 0.310s
+2026-12-27T05:32:40.9538096Z 15 commits, 14 distinct changes. D09 and V01 share one change.
+2026-12-27T05:32:40.9738765Z ##[group]Run python -B course/ci.py --formal --provider codex --out course-output/v1
+2026-12-27T05:32:40.9739384Z python -B course/ci.py --formal --provider codex --out course-output/v1
+2026-12-27T05:32:41.9848684Z ### 🟢 D01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:41.9849725Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T05:32:42.8933155Z ### 🔴 D02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:42.8933762Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+2026-12-27T05:32:43.8110905Z ### 🔴 D03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:43.8111583Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 18/20
+2026-12-27T05:32:44.7293169Z ### 🟢 D04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:44.7293737Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T05:32:45.6434535Z ### 🟢 D05 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:45.6435092Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T05:32:46.5436311Z ### 🔴 D06 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:46.5436936Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 16/20
+2026-12-27T05:32:47.4570547Z ### 🔴 D07 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:47.4571477Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 18/20
+2026-12-27T05:32:48.3743963Z ### 🟢 D08 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:48.3745029Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T05:32:49.2897055Z ### 🟢 D09 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:49.2897817Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T05:32:50.1923424Z ### 🟢 V01 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:50.1923974Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T05:32:51.1037580Z ### 🔴 V02 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:51.1038543Z 基线判断 BLOCK ｜ 自动判断 BLOCK ｜ 原测试 18/19 ｜ 回归 14/20
+2026-12-27T05:32:52.0145315Z ### 🔴 V03 · BLOCK · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:52.0146229Z 基线判断 PASS ｜ 自动判断 BLOCK ｜ 原测试 19/19 ｜ 回归 19/20
+2026-12-27T05:32:52.9387984Z ### 🟢 V04 · PASS · NR-1.0 · gpt-6.3-astra · codex-cli 0.180.0 · replay
+2026-12-27T05:32:52.9388575Z 基线判断 PASS ｜ 自动判断 PASS ｜ 原测试 19/19 ｜ 回归 20/20
+2026-12-27T05:32:52.9429162Z codex 13 份审查证据有效。实际状态 ['BLOCK', 'PASS'] 自检成功不代表全部允许合并。
+2026-12-27T05:32:52.9617021Z   python -B course/supplement/batch.py verify --out course-output/recheck
+2026-12-27T05:32:55.2141086Z 15 commits, 14 distinct changes. D09 and V01 share one change.
+2026-12-27T05:32:55.2141596Z 15 paired records verified. See course-output/recheck/statistics
+2026-12-27T05:32:56.0874106Z SHA256 digest of uploaded artifact zip is d9218cf3174a7c7041a918a22e10e3b319c71c9357e0e86aa01fcfae309ac01f
+2026-12-27T05:32:56.4529898Z Artifact supplement-52063269244-1.zip successfully finalized. Artifact ID 17957102281
+2026-12-27T05:32:56.4539258Z Artifact download URL: https://github.com/2015141033-sun/more-itertools/actions/runs/52063269244/artifacts/17957102281
